@@ -1931,6 +1931,230 @@
     }
 
     /* ==========================================================================
+       4D. KAWAII VINYL YOUTUBE MUSIC PLAYER
+       ========================================================================== */
+    .music-card {
+      padding: 13px 14px;
+      background: linear-gradient(135deg, rgba(255, 252, 254, 0.96) 0%, rgba(255, 236, 245, 0.95) 100%);
+      border: 2.5px solid #ffb3c6;
+    }
+
+    .music-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .vinyl-disc {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background:
+        radial-gradient(circle at center, #ffffff 0 4px, #ff4d8d 4px 12px, #3d294f 12px 14px, #2b1a3b 14px 19px, #3d294f 19px 21px, #241533 21px 100%);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 5px 14px rgba(255, 77, 141, 0.28);
+      animation: spinVinyl 5.2s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .music-card.is-playing .vinyl-disc {
+      animation-play-state: running;
+    }
+
+    .vinyl-disc::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.36) 0%, transparent 48%, rgba(255, 179, 198, 0.22) 100%);
+      pointer-events: none;
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .music-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .music-kicker-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 1px;
+    }
+
+    .music-kicker {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--accent-hot);
+    }
+
+    .music-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+
+    .music-eq span {
+      display: block;
+      width: 2.8px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--accent-hot);
+      transition: height 0.2s ease;
+    }
+
+    .music-card.is-playing .music-eq span {
+      animation: eqBounce 0.75s ease-in-out infinite;
+    }
+
+    .music-card.is-playing .music-eq span:nth-child(2) { animation-delay: 0.18s; }
+    .music-card.is-playing .music-eq span:nth-child(3) { animation-delay: 0.36s; }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 3px; }
+      50%      { height: 11px; }
+    }
+
+    .music-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-plum);
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+
+    .music-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin: 1px 0 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .music-play-btn {
+      background: linear-gradient(135deg, #ff7aa2 0%, #ff4d8d 100%);
+      color: #ffffff;
+      border: 2.5px solid #ffffff;
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 5px 14px rgba(255, 77, 141, 0.3);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.16s ease;
+    }
+
+    .music-play-btn:active { transform: scale(0.93); }
+
+    .music-video-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid #ffc2d4;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--accent-hot);
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+
+    .music-video-btn:active { transform: scale(0.9); }
+
+    .music-fallback-link {
+      display: none;
+      margin-top: 9px;
+      text-align: center;
+    }
+
+    .music-fallback-link.is-shown {
+      display: block;
+    }
+
+    .music-fallback-link a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      color: var(--accent-hot);
+      border: 1.5px solid var(--border-pink);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* YouTube IFrame container: keeps >=200x200 rendered off-attention when tucked,
+       or smoothly expands inline inside the music card when user taps the video icon */
+    .yt-frame-shell {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      width: 200px;
+      height: 200px;
+      opacity: 0.001;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .yt-frame-shell.is-expanded {
+      position: relative;
+      right: auto;
+      bottom: auto;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 2;
+      margin-top: 11px;
+      border-radius: 14px;
+      border: 2px solid #ffb3c6;
+      background: #1a1026;
+      box-shadow: 0 8px 18px rgba(89, 41, 65, 0.16);
+    }
+
+    .yt-frame-shell iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* ==========================================================================
        6. KUROMI NIGHT DARK THEME ([data-theme="dark"])
        Velvety midnight plum & glowing sakura pink palette
        ========================================================================== */
@@ -2296,6 +2520,33 @@
       box-shadow: 0 4px 12px rgba(255, 117, 181, 0.28);
     }
 
+    /* Dark Mode: Kawaii Vinyl Music Player */
+    [data-theme="dark"] .music-card {
+      background: linear-gradient(135deg, rgba(44, 26, 66, 0.96) 0%, rgba(30, 17, 48, 0.96) 100%);
+      border-color: rgba(216, 180, 254, 0.55);
+    }
+
+    [data-theme="dark"] .vinyl-disc {
+      border-color: #f5d0fe;
+      box-shadow: 0 5px 16px rgba(255, 117, 181, 0.35);
+    }
+
+    [data-theme="dark"] .music-video-btn {
+      background: #2b1842;
+      border-color: #c084fc;
+      color: #f5d0fe;
+    }
+
+    [data-theme="dark"] .music-fallback-link a {
+      background: #2b1842;
+      color: #ff99c8;
+      border-color: #ff75b5;
+    }
+
+    [data-theme="dark"] .yt-frame-shell.is-expanded {
+      border-color: #ff75b5;
+    }
+
     /* Reduced motion accessibility */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -2472,10 +2723,10 @@
     <span id="theme-label">Kuromi Dark</span>
   </button>
 
-  <!-- Sound Toggle Button (Music Box Chime) -->
-  <button id="sound-toggle" type="button" aria-label="Toggle music box chime">
+  <!-- Sound Toggle Button (Music & Chime) -->
+  <button id="sound-toggle" type="button" aria-label="Toggle music and sound effects">
     <span id="sound-icon">🎵</span>
-    <span id="sound-label">Chime On</span>
+    <span id="sound-label">Sound On</span>
   </button>
 
   <!-- ========================================================================
@@ -2530,6 +2781,38 @@
         <h1 class="hero-title">For You, Zinia!</h1>
         <span class="hero-pill">Filled with lots of love &amp; cute vibes 🎀</span>
       </header>
+
+      <!-- 1B. KAWAII YOUTUBE SONG PLAYER -->
+      <section class="card-box music-card" id="music-player-card" aria-label="Background song player">
+        <div class="music-row">
+          <div class="vinyl-disc" aria-hidden="true"></div>
+          <div class="music-meta">
+            <div class="music-kicker-row">
+              <span class="music-kicker" id="music-kicker">Song for Zinia</span>
+              <span class="music-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+            </div>
+            <p class="music-title" id="music-title">Our Special Song 💗</p>
+            <p class="music-sub" id="music-sub">Tap Play to listen while you explore ✨</p>
+          </div>
+          <div class="music-actions">
+            <button class="music-play-btn" id="music-play-btn" type="button" aria-label="Play or pause song">
+              <span id="music-play-icon">▶</span>
+              <span id="music-play-label">Play</span>
+            </button>
+            <button class="music-video-btn" id="music-video-btn" type="button" aria-label="Show or hide YouTube video" title="Show / Hide Video">
+              🎬
+            </button>
+          </div>
+        </div>
+        <div class="music-fallback-link" id="music-fallback-link">
+          <a href="https://youtu.be/1vteGDqi4fU?si=HIwGw_JF7KjKr5W_" target="_blank" rel="noopener noreferrer">
+            Open Song on YouTube ↗
+          </a>
+        </div>
+        <div class="yt-frame-shell" id="yt-frame-shell">
+          <div id="yt-player-slot"></div>
+        </div>
+      </section>
 
       <!-- 2. HEARTFELT LETTER STATIONERY CARD -->
       <section class="card-box letter-card" aria-label="Letter from Joy to Zinia">
@@ -3059,8 +3342,9 @@
         e.stopPropagation();
         isMuted = !isMuted;
         soundIcon.textContent = isMuted ? '🔇' : '🎵';
-        soundLabel.textContent = isMuted ? 'Muted' : 'Chime On';
-        showToast(isMuted ? 'Chime muted' : 'Music-box chime on! 🎵');
+        soundLabel.textContent = isMuted ? 'Muted' : 'Sound On';
+        syncMusicMute(isMuted);
+        showToast(isMuted ? 'Sound & music muted 🔇' : 'Sound & music on! 🎵');
       });
 
       /* ----------------------------------------------------------------------
@@ -3181,6 +3465,7 @@
         navigator.vibrate?.(30);
         envelopeTrigger.classList.add('opening');
         playChimeMelody();
+        startBackgroundSong();
 
         setTimeout(() => {
           launchConfettiBurst(68);
@@ -3347,7 +3632,7 @@
          ---------------------------------------------------------------------- */
       document.addEventListener('click', (e) => {
         if (!mainCard.classList.contains('is-visible')) return;
-        if (e.target.closest('#kawaii-game-card') || e.target.closest('#claw-machine-card')) return;
+        if (e.target.closest('#kawaii-game-card') || e.target.closest('#claw-machine-card') || e.target.closest('#music-player-card')) return;
         const icons = ['💗', '✨', '🌸', '💕'];
         for (let i = 0; i < 3; i++) {
           const spark = document.createElement('span');
@@ -5971,6 +6256,209 @@
         }
 
         requestAnimationFrame(clawTick);
+      })();
+
+      /* ----------------------------------------------------------------------
+         KAWAII YOUTUBE BACKGROUND SONG PLAYER (Video ID: 1vteGDqi4fU)
+         Uses the official YouTube IFrame API with seamless envelope-tap start,
+         automatic looping, mute sync, expandable video view & fallback link.
+         ---------------------------------------------------------------------- */
+      const YT_VIDEO_ID = '1vteGDqi4fU';
+      const musicCard = document.getElementById('music-player-card');
+      const musicKicker = document.getElementById('music-kicker');
+      const musicTitle = document.getElementById('music-title');
+      const musicSub = document.getElementById('music-sub');
+      const musicPlayBtn = document.getElementById('music-play-btn');
+      const musicPlayIcon = document.getElementById('music-play-icon');
+      const musicPlayLabel = document.getElementById('music-play-label');
+      const musicVideoBtn = document.getElementById('music-video-btn');
+      const musicFallback = document.getElementById('music-fallback-link');
+      const ytFrameShell = document.getElementById('yt-frame-shell');
+
+      let ytPlayer = null;
+      let ytReady = false;
+      let ytPlaying = false;
+      let wantSongPlay = false;
+      let ytEmbedBlocked = false;
+
+      function updateMusicUI(playing, customSub) {
+        ytPlaying = playing;
+        if (musicCard) musicCard.classList.toggle('is-playing', playing);
+        if (musicKicker) musicKicker.textContent = playing ? 'Now Playing' : 'Song for Zinia';
+        if (musicPlayIcon) musicPlayIcon.textContent = playing ? '⏸' : '▶';
+        if (musicPlayLabel) musicPlayLabel.textContent = playing ? 'Pause' : 'Play';
+        if (musicSub) {
+          if (customSub) {
+            musicSub.textContent = customSub;
+          } else {
+            musicSub.textContent = playing
+              ? (isMuted ? 'Playing (muted via top Sound button)' : 'Playing softly • Loops automatically 🎵')
+              : 'Tap Play to listen while you explore ✨';
+          }
+        }
+      }
+
+      function refreshVideoTitle() {
+        try {
+          if (ytPlayer && typeof ytPlayer.getVideoData === 'function') {
+            const data = ytPlayer.getVideoData();
+            if (data && data.title && musicTitle) {
+              musicTitle.textContent = data.title;
+            }
+          }
+        } catch (e) {}
+      }
+
+      function startBackgroundSong() {
+        if (ytEmbedBlocked) return;
+        wantSongPlay = true;
+        if (ytReady && ytPlayer) {
+          try {
+            if (isMuted) ytPlayer.mute();
+            else {
+              ytPlayer.unMute();
+              ytPlayer.setVolume(72);
+            }
+            ytPlayer.playVideo();
+          } catch (e) {}
+        } else {
+          updateMusicUI(false, 'Loading your song... 🎵');
+        }
+      }
+
+      function syncMusicMute(muted) {
+        if (!ytReady || !ytPlayer) return;
+        try {
+          if (muted) ytPlayer.mute();
+          else {
+            ytPlayer.unMute();
+            ytPlayer.setVolume(72);
+          }
+          if (ytPlaying) updateMusicUI(true);
+        } catch (e) {}
+      }
+
+      function createYouTubePlayer() {
+        if (ytPlayer || !window.YT || !window.YT.Player || !document.getElementById('yt-player-slot')) return;
+        const pVars = {
+          autoplay: 0,
+          controls: 1,
+          loop: 1,
+          playlist: YT_VIDEO_ID,
+          playsinline: 1,
+          rel: 0,
+          modestbranding: 1,
+          enablejsapi: 1
+        };
+        if (window.location && /^https?:$/i.test(window.location.protocol)) {
+          pVars.origin = window.location.origin;
+        }
+
+        ytPlayer = new window.YT.Player('yt-player-slot', {
+          width: '200',
+          height: '200',
+          videoId: YT_VIDEO_ID,
+          playerVars: pVars,
+          events: {
+            onReady: () => {
+              ytReady = true;
+              refreshVideoTitle();
+              try { ytPlayer.setVolume(72); } catch (e) {}
+              if (wantSongPlay) {
+                startBackgroundSong();
+              } else {
+                updateMusicUI(false);
+              }
+            },
+            onStateChange: (ev) => {
+              refreshVideoTitle();
+              if (!window.YT || !window.YT.PlayerState) return;
+              if (ev.data === window.YT.PlayerState.PLAYING) {
+                updateMusicUI(true);
+              } else if (ev.data === window.YT.PlayerState.PAUSED) {
+                updateMusicUI(false, 'Paused • Tap Play anytime 🎀');
+              } else if (ev.data === window.YT.PlayerState.BUFFERING) {
+                updateMusicUI(false, 'Buffering song... ✨');
+              } else if (ev.data === window.YT.PlayerState.ENDED) {
+                try {
+                  ytPlayer.seekTo(0, true);
+                  ytPlayer.playVideo();
+                } catch (e) {}
+              }
+            },
+            onError: (ev) => {
+              ytEmbedBlocked = true;
+              updateMusicUI(false, 'Tap below to open song on YouTube 🎵');
+              if (musicFallback) musicFallback.classList.add('is-shown');
+              // Note: Error 153 / 150 can occur when opening directly via file:// instead of GitHub Pages HTTPS
+              if (window.location && window.location.protocol === 'file:' && (ev.data === 150 || ev.data === 153 || ev.data === 101)) {
+                updateMusicUI(false, 'Plays inline on GitHub Pages (or open below) 🎵');
+              }
+            }
+          }
+        });
+      }
+
+      if (musicPlayBtn) {
+        musicPlayBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (ytEmbedBlocked) {
+            if (musicFallback) musicFallback.classList.add('is-shown');
+            showToast('Tap "Open Song on YouTube ↗" to play! 🎵');
+            return;
+          }
+          if (!ytReady || !ytPlayer) {
+            wantSongPlay = true;
+            updateMusicUI(false, 'Loading your song... 🎵');
+            showToast('Loading your song... 🎵');
+            return;
+          }
+          try {
+            if (ytPlaying) {
+              wantSongPlay = false;
+              ytPlayer.pauseVideo();
+            } else {
+              if (isMuted) {
+                isMuted = false;
+                soundIcon.textContent = '🎵';
+                soundLabel.textContent = 'Sound On';
+              }
+              ytPlayer.unMute();
+              ytPlayer.setVolume(72);
+              wantSongPlay = true;
+              ytPlayer.playVideo();
+            }
+          } catch (err) {
+            if (musicFallback) musicFallback.classList.add('is-shown');
+          }
+        });
+      }
+
+      if (musicVideoBtn && ytFrameShell) {
+        musicVideoBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          playTinyPop();
+          const expanded = ytFrameShell.classList.toggle('is-expanded');
+          musicVideoBtn.setAttribute('aria-pressed', expanded ? 'true' : 'false');
+          showToast(expanded ? 'Mini video player opened 🎬' : 'Mini video tucked away 🎵');
+        });
+      }
+
+      // Load official YouTube IFrame API asynchronously
+      (function loadYouTubeApi() {
+        const prevReady = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => {
+          if (typeof prevReady === 'function') prevReady();
+          createYouTubePlayer();
+        };
+        if (window.YT && window.YT.Player) {
+          createYouTubePlayer();
+        } else {
+          const tag = document.createElement('script');
+          tag.src = 'https://www.youtube.com/iframe_api';
+          tag.async = true;
+          document.head.appendChild(tag);
+        }
       })();
 
       // Boot ambient hearts on load
