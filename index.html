@@ -2287,6 +2287,196 @@
     }
 
     /* ==========================================================================
+       4F. "OPEN WHEN..." MOOD CARE-PACKAGE PILLS
+       ========================================================================== */
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 13px;
+    }
+
+    .mood-pill {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 11px;
+      border-radius: 18px;
+      border: 2px solid #ffc2d4;
+      background: linear-gradient(160deg, #fff9fc 0%, #ffe8f1 100%);
+      color: var(--text-plum);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: left;
+      line-height: 1.2;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(255, 77, 141, 0.12);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .mood-pill:active {
+      transform: scale(0.95);
+    }
+
+    .mood-pill.is-kuromi {
+      background: linear-gradient(160deg, #fbf7ff 0%, #efe2ff 100%);
+      border-color: #d8b4fe;
+      color: var(--kuromi-dark);
+    }
+
+    .mood-pill.is-spicy {
+      background: linear-gradient(160deg, #fff7f7 0%, #ffe0e0 100%);
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .mood-pill.is-active {
+      border-color: var(--accent-hot);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 18px rgba(255, 77, 141, 0.26), 0 0 0 2px rgba(255, 77, 141, 0.18);
+    }
+
+    .mood-pill.is-kuromi.is-active {
+      border-color: #7e22ce;
+      box-shadow: 0 8px 18px rgba(126, 34, 206, 0.24), 0 0 0 2px rgba(216, 180, 254, 0.45);
+    }
+
+    .mood-pill.is-spicy.is-active {
+      border-color: #dc2626;
+      box-shadow: 0 8px 18px rgba(220, 38, 38, 0.24), 0 0 0 2px rgba(252, 165, 165, 0.45);
+    }
+
+    .mood-emoji {
+      font-size: 1.25rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .mood-label {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mood-seal {
+      font-size: 0.72rem;
+      opacity: 0.72;
+      flex-shrink: 0;
+    }
+
+    .mood-note-panel {
+      background: linear-gradient(180deg, #fffafc 0%, #ffeff6 100%);
+      border: 2px dashed var(--border-pink);
+      border-radius: 20px;
+      padding: 15px 15px 14px;
+      text-align: center;
+      transition: transform 0.25s ease, opacity 0.25s ease, border-color 0.25s ease;
+    }
+
+    .mood-note-panel.is-kuromi {
+      background: linear-gradient(180deg, #fcf9ff 0%, #f3e8ff 100%);
+      border-color: #c084fc;
+    }
+
+    .mood-note-panel.is-spicy {
+      background: linear-gradient(180deg, #fffafa 0%, #ffe6e6 100%);
+      border-color: #f87171;
+    }
+
+    .mood-note-panel.is-popping {
+      transform: scale(0.95);
+      opacity: 0.35;
+    }
+
+    .mood-placeholder {
+      margin: 6px 0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+
+    .mood-opened-content.is-hidden {
+      display: none;
+    }
+
+    .mood-note-head {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .mood-note-sticker {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .mood-note-badge {
+      display: inline-block;
+      background: #ffffff;
+      color: var(--accent-hot);
+      border: 1.5px solid #ffb3c6;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .mood-note-panel.is-kuromi .mood-note-badge {
+      color: #6b21a8;
+      border-color: #d8b4fe;
+    }
+
+    .mood-note-panel.is-spicy .mood-note-badge {
+      color: #dc2626;
+      border-color: #fca5a5;
+    }
+
+    .mood-note-body {
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: var(--text-plum);
+      line-height: 1.65;
+      margin: 0 0 8px;
+    }
+
+    .mood-note-sign {
+      font-family: 'Pacifico', cursive;
+      font-size: 1rem;
+      color: var(--accent-hot);
+      margin: 0;
+    }
+
+    .mood-action-btn {
+      display: none;
+      margin: 10px auto 0;
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 5px 12px rgba(220, 38, 38, 0.28);
+      cursor: pointer;
+      transition: transform 0.16s ease;
+    }
+
+    .mood-action-btn.is-shown {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mood-action-btn:active { transform: scale(0.94); }
+
+    /* ==========================================================================
        6. KUROMI NIGHT DARK THEME ([data-theme="dark"])
        Velvety midnight plum & glowing sakura pink palette
        ========================================================================== */
@@ -2721,6 +2911,72 @@
     [data-theme="dark"] .tray-btn.spicy-btn {
       background: linear-gradient(180deg, #4f1d2d 0%, #361321 100%);
       border-color: rgba(255, 130, 130, 0.55);
+    }
+
+    /* Dark Mode: Open When Mood Pills */
+    [data-theme="dark"] .mood-pill {
+      background: linear-gradient(160deg, #392254 0%, #2a1740 100%);
+      border-color: rgba(255, 117, 181, 0.45);
+      color: #fce7f3;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.34);
+    }
+
+    [data-theme="dark"] .mood-pill.is-kuromi {
+      background: linear-gradient(160deg, #321d52 0%, #44256e 100%);
+      border-color: #c084fc;
+      color: #f5edff;
+    }
+
+    [data-theme="dark"] .mood-pill.is-spicy {
+      background: linear-gradient(160deg, #4f1d2d 0%, #381421 100%);
+      border-color: rgba(255, 130, 130, 0.58);
+      color: #ffe4e6;
+    }
+
+    [data-theme="dark"] .mood-pill.is-active {
+      border-color: #ff75b5;
+      box-shadow: 0 8px 18px rgba(255, 77, 141, 0.32), 0 0 0 2px rgba(255, 117, 181, 0.35);
+    }
+
+    [data-theme="dark"] .mood-pill.is-kuromi.is-active {
+      border-color: #e9d5ff;
+      box-shadow: 0 8px 18px rgba(192, 132, 252, 0.34);
+    }
+
+    [data-theme="dark"] .mood-pill.is-spicy.is-active {
+      border-color: #fb7185;
+      box-shadow: 0 8px 18px rgba(244, 63, 94, 0.34);
+    }
+
+    [data-theme="dark"] .mood-note-panel {
+      background: linear-gradient(180deg, #2d1b45 0%, #221336 100%);
+      border-color: rgba(255, 117, 181, 0.55);
+    }
+
+    [data-theme="dark"] .mood-note-panel.is-kuromi {
+      background: linear-gradient(180deg, #2c194a 0%, #3b2061 100%);
+      border-color: #c084fc;
+    }
+
+    [data-theme="dark"] .mood-note-panel.is-spicy {
+      background: linear-gradient(180deg, #3f1827 0%, #2c111d 100%);
+      border-color: #fb7185;
+    }
+
+    [data-theme="dark"] .mood-note-badge {
+      background: #1b102b;
+      color: #ff99c8;
+      border-color: #ff75b5;
+    }
+
+    [data-theme="dark"] .mood-note-panel.is-kuromi .mood-note-badge {
+      color: #e9d5ff;
+      border-color: #c084fc;
+    }
+
+    [data-theme="dark"] .mood-note-panel.is-spicy .mood-note-badge {
+      color: #fda4af;
+      border-color: #fb7185;
     }
 
     /* Reduced motion accessibility */
@@ -3342,6 +3598,54 @@
         </div>
       </section>
 
+      <!-- 5B. "OPEN WHEN..." MOOD CARE-PACKAGE PILLS -->
+      <section class="card-box jump-target" id="open-when-card" aria-label="Open When mood notes for Zinia">
+        <h2 class="section-title">Open When… 💌</h2>
+        <p class="section-sub">Tap however you're feeling right now for a note from Joy</p>
+
+        <div class="mood-grid" role="group" aria-label="Choose your current mood">
+          <button class="mood-pill" type="button" data-mood="tired" aria-pressed="false">
+            <span class="mood-emoji">😴</span>
+            <span class="mood-label">Feeling Tired</span>
+            <span class="mood-seal" aria-hidden="true">💌</span>
+          </button>
+          <button class="mood-pill is-kuromi" type="button" data-mood="stressed" aria-pressed="false">
+            <span class="mood-emoji">😤</span>
+            <span class="mood-label">Stressed / Rough Day</span>
+            <span class="mood-seal" aria-hidden="true">💌</span>
+          </button>
+          <button class="mood-pill is-spicy" type="button" data-mood="noodles" aria-pressed="false">
+            <span class="mood-emoji">🔥</span>
+            <span class="mood-label">Craving Spicy Noodles</span>
+            <span class="mood-seal" aria-hidden="true">💌</span>
+          </button>
+          <button class="mood-pill" type="button" data-mood="smile" aria-pressed="false">
+            <span class="mood-emoji">🌧️</span>
+            <span class="mood-label">Need a Smile</span>
+            <span class="mood-seal" aria-hidden="true">💌</span>
+          </button>
+        </div>
+
+        <div class="mood-note-panel" id="mood-note-panel" aria-live="polite">
+          <p class="mood-placeholder" id="mood-placeholder">
+            Pick a sealed mood envelope above to pop open Joy's note for you ✨
+          </p>
+          <div class="mood-opened-content is-hidden" id="mood-opened-content">
+            <div class="mood-note-head">
+              <svg class="sticker-svg mood-note-sticker" viewBox="0 0 100 100">
+                <use id="mood-note-svg" href="#svg-kitty" />
+              </svg>
+              <span class="mood-note-badge" id="mood-note-badge">Open When You're Tired 🌙</span>
+            </div>
+            <p class="mood-note-body" id="mood-note-body"></p>
+            <p class="mood-note-sign">— Always here for you, Joy 💗</p>
+            <button class="mood-action-btn" id="mood-noodle-jump-btn" type="button">
+              Claim My Spicy Noodle Pass 🎟️
+            </button>
+          </div>
+        </div>
+      </section>
+
       <!-- 6. SWEET SURPRISE NOTE GENERATOR -->
       <section class="card-box" aria-label="Sweet note generator">
         <h2 class="section-title">Little Notes for You</h2>
@@ -3860,7 +4164,7 @@
          ---------------------------------------------------------------------- */
       document.addEventListener('click', (e) => {
         if (!mainCard.classList.contains('is-visible')) return;
-        if (e.target.closest('#zinia-arcade-card') || e.target.closest('#quick-nav') || e.target.closest('#music-player-card')) return;
+        if (e.target.closest('#zinia-arcade-card') || e.target.closest('#quick-nav') || e.target.closest('#music-player-card') || e.target.closest('#open-when-card')) return;
         const icons = ['💗', '✨', '🌸', '💕'];
         for (let i = 0; i < 3; i++) {
           const spark = document.createElement('span');
@@ -3875,6 +4179,103 @@
           setTimeout(() => spark.remove(), 900);
         }
       });
+
+      /* ----------------------------------------------------------------------
+         "Open When..." Mood Care-Package Pills
+         ---------------------------------------------------------------------- */
+      const MOOD_NOTES = {
+        tired: {
+          theme: '',
+          svg: '#svg-kitty',
+          badge: "Open When You're Tired 🌙",
+          body: "Hey Zinia — pause everything for a minute, take a slow deep breath, drink some water, and let yourself actually rest. You don't have to carry the whole world today. Even doing your best quietly is already more than enough. Soft blankets & cozy naps only! 💗",
+          effect: 'heart',
+          showNoodleBtn: false
+        },
+        stressed: {
+          theme: 'is-kuromi',
+          svg: '#svg-kuromi',
+          badge: 'Kuromi Anti-Stress Zone 💜',
+          body: "Official decree: whatever stressed you out today is officially canceled. Text Joy, rant for as long as you want with zero judgment, and let's laugh it off. Remember you're way stronger (and way cooler) than any rough day! 💜✨",
+          effect: 'kuromi',
+          showNoodleBtn: false
+        },
+        noodles: {
+          theme: 'is-spicy',
+          svg: '#svg-spicy-noodles',
+          badge: 'Emergency Spice Craving 🔥',
+          body: "Stop scrolling immediately — this is your sign to have a steaming bowl of PRAN Mr. Noodles Korean Super Spicy! (Don't forget a cold drink so you survive the heat 😂). Better yet, tap below and cash in your Noodle Treat Pass with Joy! 🔥🍜",
+          effect: 'spicy-noodles',
+          showNoodleBtn: true
+        },
+        smile: {
+          theme: '',
+          svg: '#svg-heart',
+          badge: 'Instant Smile Delivery 💗',
+          body: "Just in case nobody reminded you today: you are genuinely kind, hilarious, radiant, and so deeply appreciated. The world is noticeably brighter with you in it, Zinia — and Joy is always, always cheering for you! 🎀💗",
+          effect: 'confetti',
+          showNoodleBtn: false
+        }
+      };
+
+      const moodPills = Array.from(document.querySelectorAll('.mood-pill'));
+      const moodPanel = document.getElementById('mood-note-panel');
+      const moodPlaceholder = document.getElementById('mood-placeholder');
+      const moodOpenedContent = document.getElementById('mood-opened-content');
+      const moodNoteSvg = document.getElementById('mood-note-svg');
+      const moodNoteBadge = document.getElementById('mood-note-badge');
+      const moodNoteBody = document.getElementById('mood-note-body');
+      const moodNoodleJumpBtn = document.getElementById('mood-noodle-jump-btn');
+
+      moodPills.forEach((pill) => {
+        pill.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const key = pill.dataset.mood;
+          const data = MOOD_NOTES[key];
+          if (!data || !moodPanel) return;
+
+          playTinyPop();
+          navigator.vibrate?.(20);
+
+          moodPills.forEach((p) => {
+            const active = p === pill;
+            p.classList.toggle('is-active', active);
+            p.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          const seal = pill.querySelector('.mood-seal');
+          if (seal) seal.textContent = '✨';
+
+          moodPanel.classList.add('is-popping');
+          setTimeout(() => {
+            moodPanel.classList.remove('is-kuromi', 'is-spicy');
+            if (data.theme) moodPanel.classList.add(data.theme);
+            if (moodPlaceholder) moodPlaceholder.style.display = 'none';
+            if (moodOpenedContent) moodOpenedContent.classList.remove('is-hidden');
+            if (moodNoteSvg) moodNoteSvg.setAttribute('href', data.svg);
+            if (moodNoteBadge) moodNoteBadge.textContent = data.badge;
+            if (moodNoteBody) moodNoteBody.textContent = data.body;
+            if (moodNoodleJumpBtn) moodNoodleJumpBtn.classList.toggle('is-shown', !!data.showNoodleBtn);
+            moodPanel.classList.remove('is-popping');
+          }, 160);
+
+          if (data.effect === 'confetti') {
+            launchConfettiBurst(34);
+          } else {
+            launchStickerShower(data.effect);
+          }
+        });
+      });
+
+      if (moodNoodleJumpBtn) {
+        moodNoodleJumpBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          playTinyPop();
+          const passesSec = document.getElementById('section-passes');
+          if (passesSec && typeof passesSec.scrollIntoView === 'function') {
+            passesSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      }
 
       /* ----------------------------------------------------------------------
          Quick-Jump Nav Bar & Unified "Zinia's Arcade" 2-Tab Switcher
