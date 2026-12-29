@@ -244,8 +244,8 @@
     /* Quick Jump Strip */
     .quick-nav {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 5px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
       padding: 5px;
       background: var(--surface);
       border: 2px solid #d8b4fe;
@@ -262,7 +262,7 @@
       border-radius: 999px;
       padding: 8px 2px;
       font-family: 'Fredoka', sans-serif;
-      font-size: 0.7rem;
+      font-size: 0.67rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -828,6 +828,422 @@
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* ==========================================================================
+       7B. NEW STUDY TOOLS: PLANNER, CUSTOM FLASHCARD DECK, AUDIO & LOOKUP
+       ========================================================================== */
+    /* Exam Countdown & Study Checklist */
+    .exam-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #fff5fa 0%, #f3e8ff 100%);
+      border: 2px dashed #d8b4fe;
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .exam-text {
+      flex: 1;
+      min-width: 0;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--kuromi-dark);
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .mini-chip-btn {
+      flex-shrink: 0;
+      background: #ffffff;
+      color: var(--accent-hot);
+      border: 1.5px solid #ffb3c6;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+
+    .mini-chip-btn:active { transform: scale(0.93); }
+
+    .exam-form {
+      display: none;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #ffd1e3;
+      border-radius: 16px;
+      padding: 11px;
+      margin-bottom: 11px;
+      gap: 8px;
+      flex-direction: column;
+    }
+
+    .exam-form.is-open { display: flex; }
+
+    .kawaii-field {
+      width: 100%;
+      background: #ffffff;
+      border: 2px solid #ffc2d4;
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-plum);
+      outline: none;
+    }
+
+    .kawaii-field:focus {
+      border-color: var(--accent-hot);
+      box-shadow: 0 0 0 3px rgba(255, 77, 141, 0.14);
+    }
+
+    .exam-form-row {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .todo-input-row {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .todo-add-btn {
+      flex-shrink: 0;
+      padding: 8px 15px;
+      font-size: 0.82rem;
+    }
+
+    .todo-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .todo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #ffd6e8;
+      border-radius: 15px;
+      padding: 9px 10px;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .todo-item.is-done {
+      border-color: #d8b4fe;
+      background: rgba(245, 237, 255, 0.72);
+    }
+
+    .todo-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--border-pink);
+      background: #ffffff;
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .todo-item.is-done .todo-check {
+      background: linear-gradient(135deg, #c084fc 0%, #ff5c97 100%);
+      border-color: transparent;
+    }
+
+    .todo-text {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-plum);
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .todo-item.is-done .todo-text {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+
+    .todo-del {
+      background: transparent;
+      border: none;
+      color: var(--text-soft);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 4px 6px;
+      cursor: pointer;
+      opacity: 0.65;
+    }
+
+    .todo-del:active { opacity: 1; transform: scale(0.9); }
+
+    /* Custom Personal Flashcard Deck */
+    .deck-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .deck-filters {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .deck-filter-btn {
+      background: #ffffff;
+      border: 1.5px solid #e9d5ff;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+
+    .deck-filter-btn.is-active {
+      background: linear-gradient(135deg, #c084fc 0%, #ff5c97 100%);
+      color: #ffffff;
+      border-color: #ffffff;
+    }
+
+    .deck-flip-stage {
+      perspective: 900px;
+      margin-bottom: 10px;
+    }
+
+    .deck-card {
+      position: relative;
+      width: 100%;
+      min-height: 158px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.52s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .deck-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .deck-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      padding: 16px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 10px 22px rgba(255, 77, 141, 0.16);
+    }
+
+    .deck-front {
+      background: linear-gradient(160deg, #fff8fc 0%, #ffe6f2 100%);
+    }
+
+    .deck-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(155deg, #f7eeff 0%, #ffe4f1 100%);
+      border-color: #d8b4fe;
+    }
+
+    .deck-face-tag {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--accent-hot);
+      margin-bottom: 6px;
+    }
+
+    .deck-face-text {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-plum);
+      line-height: 1.45;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .deck-face-hint {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      opacity: 0.8;
+      margin-top: 8px;
+    }
+
+    .deck-nav-row {
+      display: grid;
+      grid-template-columns: auto 1fr 1fr auto;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .deck-nav-btn {
+      background: #ffffff;
+      border: 2px solid #ffd1e3;
+      border-radius: 14px;
+      padding: 8px 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-plum);
+      cursor: pointer;
+    }
+
+    .deck-nav-btn.is-mastered-btn {
+      background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+      border-color: #4ade80;
+      color: #166534;
+    }
+
+    .deck-nav-btn.is-review-btn {
+      background: linear-gradient(135deg, #fff5fa 0%, #ffe3ee 100%);
+      border-color: #ff9ebb;
+      color: var(--accent-hot);
+    }
+
+    .deck-nav-btn:active { transform: scale(0.95); }
+
+    .deck-add-form {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px dashed #d8b4fe;
+      border-radius: 16px;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .deck-add-form.is-open { display: flex; }
+
+    /* Study Focus Soundscape inside Pomodoro */
+    .ambience-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 2px dashed rgba(255, 143, 171, 0.42);
+      text-align: center;
+    }
+
+    .ambience-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin: 0 0 8px;
+    }
+
+    .ambience-btns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .ambience-vol-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .ambience-slider {
+      width: 140px;
+      accent-color: #ff4d8d;
+      cursor: pointer;
+    }
+
+    /* Searchable 118-Element Lookup Mode */
+    .chem-mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px;
+      padding: 4px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid #e9d5ff;
+      border-radius: 999px;
+      margin-bottom: 11px;
+    }
+
+    .chem-mode-btn {
+      border: 2px solid transparent;
+      background: transparent;
+      color: var(--text-soft);
+      border-radius: 999px;
+      padding: 7px 6px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .chem-mode-btn.is-active {
+      background: linear-gradient(135deg, #c084fc 0%, #ff5c97 100%);
+      color: #ffffff;
+      border-color: #ffffff;
+    }
+
+    .chem-subpanel.is-hidden { display: none; }
+
+    .elem-tiles.is-lookup {
+      max-height: 224px;
+      overflow-y: auto;
+      padding: 4px 2px;
+      align-content: flex-start;
+    }
+
+    .lookup-count {
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin: -4px 0 8px;
+    }
+
+    /* ==========================================================================
        8. KUROMI NIGHT DARK THEME ([data-theme="dark"])
        ========================================================================== */
     [data-theme="dark"] {
@@ -962,6 +1378,63 @@
       background: #47256b;
       border-color: #ff75b5;
     }
+
+    /* Dark Mode: Planner, Custom Deck, Focus Audio & Element Lookup */
+    [data-theme="dark"] .exam-banner,
+    [data-theme="dark"] .deck-add-form {
+      background: linear-gradient(135deg, #2f1b4b 0%, #3d215e 100%);
+      border-color: #c084fc;
+    }
+
+    [data-theme="dark"] .exam-form,
+    [data-theme="dark"] .todo-item,
+    [data-theme="dark"] .kawaii-field,
+    [data-theme="dark"] .mini-chip-btn,
+    [data-theme="dark"] .deck-filter-btn,
+    [data-theme="dark"] .deck-nav-btn {
+      background: #241438;
+      border-color: rgba(216, 180, 254, 0.45);
+      color: #fce7f3;
+    }
+
+    [data-theme="dark"] .todo-item.is-done {
+      background: rgba(54, 30, 82, 0.72);
+      border-color: #c084fc;
+    }
+
+    [data-theme="dark"] .todo-check {
+      background: #1b102b;
+      border-color: #ff75b5;
+    }
+
+    [data-theme="dark"] .deck-front {
+      background: linear-gradient(160deg, #361f52 0%, #27153d 100%);
+      border-color: rgba(216, 180, 254, 0.48);
+    }
+
+    [data-theme="dark"] .deck-back {
+      background: linear-gradient(155deg, #432366 0%, #31194d 100%);
+      border-color: #ff75b5;
+    }
+
+    [data-theme="dark"] .deck-nav-btn.is-mastered-btn {
+      background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+      border-color: #4ade80;
+      color: #dcfce7;
+    }
+
+    [data-theme="dark"] .deck-nav-btn.is-review-btn {
+      background: linear-gradient(135deg, #4f1d3a 0%, #3a1530 100%);
+      border-color: #ff75b5;
+      color: #ffb3d9;
+    }
+
+    [data-theme="dark"] .chem-mode-tabs {
+      background: rgba(22, 12, 36, 0.88);
+      border-color: rgba(216, 180, 254, 0.42);
+    }
+
+    [data-theme="dark"] .chem-mode-btn { color: #d7b8df; }
   </style>
 </head>
 <body>
@@ -1069,11 +1542,44 @@
 
     <!-- QUICK JUMP NAV -->
     <nav class="quick-nav" aria-label="Jump to study tools">
-      <button class="quick-nav-btn" type="button" data-jump="sec-subjects">📚 Formulas</button>
-      <button class="quick-nav-btn" type="button" data-jump="sec-practice">✏️ Practice</button>
-      <button class="quick-nav-btn" type="button" data-jump="sec-timer">⏱️ Timer</button>
-      <button class="quick-nav-btn" type="button" data-jump="sec-chem">🧪 Elements</button>
+      <button class="quick-nav-btn" type="button" data-jump="sec-planner">📝 Plan</button>
+      <button class="quick-nav-btn" type="button" data-jump="sec-subjects">📚 Notes</button>
+      <button class="quick-nav-btn" type="button" data-jump="sec-practice">✏️ Drill</button>
+      <button class="quick-nav-btn" type="button" data-jump="sec-deck">🃏 Deck</button>
+      <button class="quick-nav-btn" type="button" data-jump="sec-chem">🧪 Chem</button>
     </nav>
+
+    <!-- FEATURE #2: KAWAII STUDY CHECKLIST & EXAM COUNTDOWN -->
+    <section class="card-box" id="sec-planner" aria-label="Study checklist and exam countdown">
+      <h2 class="section-title">Today's Study Goals 📝✨</h2>
+      <p class="section-sub">Check off goals to earn +10 XP &amp; track your upcoming exam!</p>
+
+      <div class="exam-banner">
+        <p class="exam-text" id="exam-display">📅 Set an upcoming exam date to start a cozy countdown!</p>
+        <button class="mini-chip-btn" id="exam-edit-btn" type="button">Set Exam ✏️</button>
+      </div>
+
+      <form class="exam-form" id="exam-form">
+        <input class="kawaii-field" id="exam-name-input" type="text" maxlength="36" placeholder="Exam name (e.g. Chemistry Midterm)" aria-label="Exam name" />
+        <div class="exam-form-row">
+          <input class="kawaii-field" id="exam-date-input" type="date" aria-label="Exam date" />
+          <button class="btn-primary-pill todo-add-btn" type="submit">Save 💗</button>
+          <button class="mini-chip-btn" id="exam-clear-btn" type="button">Clear</button>
+        </div>
+      </form>
+
+      <form class="todo-input-row" id="todo-form">
+        <input class="kawaii-field" id="todo-input" type="text" maxlength="60" placeholder="Add study goal (e.g. Bio ch. 4 notes)..." aria-label="New study goal" />
+        <button class="btn-primary-pill todo-add-btn" type="submit">+ Add</button>
+      </form>
+
+      <div class="todo-meta-row">
+        <span id="todo-progress">0 / 0 Done ✨</span>
+        <button class="mini-chip-btn" id="todo-clear-done" type="button">Clear Done</button>
+      </div>
+
+      <div class="todo-list" id="todo-list"></div>
+    </section>
 
     <!-- MODULE 1: 4-SUBJECT FUNNY & EASY STUDY CARDS -->
     <section class="card-box" id="sec-subjects" aria-label="Funny and easy science formulas">
@@ -1112,6 +1618,56 @@
       <div class="prac-opts" id="prac-options"></div>
       <div class="prac-solution" id="prac-solution"></div>
       <button class="btn-primary-pill prac-next-btn" id="prac-next-btn" type="button">Next Practice Problem → ✨</button>
+    </section>
+
+    <!-- FEATURE #3: ZINIA'S OWN CUSTOM FLASHCARD DECK -->
+    <section class="card-box" id="sec-deck" aria-label="Zinia's custom flashcard deck">
+      <h2 class="section-title">Zinia's Own Flashcards 🃏💗</h2>
+      <p class="section-sub">Save your own class notes &amp; quiz yourself anytime (stored on your phone!)</p>
+
+      <div class="deck-top-bar">
+        <div class="deck-filters" role="group" aria-label="Filter flashcards">
+          <button class="deck-filter-btn is-active" type="button" data-deck-filter="all">All</button>
+          <button class="deck-filter-btn" type="button" data-deck-filter="review">Review 🔁</button>
+          <button class="deck-filter-btn" type="button" data-deck-filter="mastered">Mastered ✓</button>
+        </div>
+        <button class="mini-chip-btn" id="deck-add-toggle" type="button">+ New Card</button>
+      </div>
+
+      <form class="deck-add-form" id="deck-add-form">
+        <input class="kawaii-field" id="deck-front-input" type="text" maxlength="100" placeholder="Front: Question, term, or formula name..." aria-label="Flashcard front" required />
+        <input class="kawaii-field" id="deck-back-input" type="text" maxlength="180" placeholder="Back: Answer, definition, or memory trick..." aria-label="Flashcard back" required />
+        <div class="exam-form-row">
+          <button class="btn-primary-pill todo-add-btn" type="submit" style="flex:1;">Save to My Deck 💗</button>
+          <button class="mini-chip-btn" id="deck-cancel-btn" type="button">Cancel</button>
+        </div>
+      </form>
+
+      <div class="deck-flip-stage">
+        <div class="deck-card" id="deck-card" role="button" tabindex="0" aria-label="Flip flashcard">
+          <div class="deck-face deck-front">
+            <span class="deck-face-tag" id="deck-counter">Card 1 / 3 • Question</span>
+            <p class="deck-face-text" id="deck-front-text">Loading deck...</p>
+            <span class="deck-face-hint">tap card to flip ✨</span>
+          </div>
+          <div class="deck-face deck-back">
+            <span class="deck-face-tag">Answer / Note 💡</span>
+            <p class="deck-face-text" id="deck-back-text"></p>
+            <span class="deck-face-hint">tap to flip back</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="deck-nav-row">
+        <button class="deck-nav-btn" id="deck-prev-btn" type="button" aria-label="Previous card">◀</button>
+        <button class="deck-nav-btn is-review-btn" id="deck-review-btn" type="button">🔁 Review</button>
+        <button class="deck-nav-btn is-mastered-btn" id="deck-master-btn" type="button">✓ Mastered</button>
+        <button class="deck-nav-btn" id="deck-next-btn" type="button" aria-label="Next card">▶</button>
+      </div>
+
+      <div style="text-align:center;">
+        <button class="mini-chip-btn" id="deck-del-btn" type="button">🗑️ Remove Current Card</button>
+      </div>
     </section>
 
     <!-- MODULE 3: KAWAII "STUDY WITH ME" POMODORO TIMER -->
@@ -1154,25 +1710,65 @@
       </div>
 
       <div class="pomo-sessions" id="pomo-sessions">🏆 Study Sessions Completed: 0</div>
+
+      <!-- FEATURE #4: GENTLE STUDY FOCUS SOUNDSCAPE (Rain / Brown Noise) -->
+      <div class="ambience-box">
+        <p class="ambience-title">🎧 Study Focus Ambience (Works Offline!)</p>
+        <div class="ambience-btns" role="group" aria-label="Study background ambience">
+          <button class="mode-chip is-active" type="button" data-ambience="off">🔇 Off</button>
+          <button class="mode-chip" type="button" data-ambience="rain">🌧️ Soft Rain</button>
+          <button class="mode-chip" type="button" data-ambience="brown">☁️ Brown Noise</button>
+        </div>
+        <div class="ambience-vol-row">
+          <span>🔈</span>
+          <input class="ambience-slider" id="ambience-vol" type="range" min="1" max="100" value="42" aria-label="Focus sound volume" />
+          <span>🔊</span>
+        </div>
+      </div>
     </section>
 
-    <!-- MODULE 4: 118-ELEMENT PERIODIC TABLE WORD SPELLER -->
-    <section class="card-box" id="sec-chem" aria-label="Periodic Table Word Speller">
-      <h2 class="section-title">Periodic Table Word Speller 🧪💗</h2>
-      <p class="section-sub">Spell words with all 118 real elements &amp; tap any tile for fun chemistry facts!</p>
+    <!-- MODULE 4 + FEATURE #5: 118-ELEMENT PERIODIC LAB (Word Speller + Search Lookup) -->
+    <section class="card-box" id="sec-chem" aria-label="Periodic Table Lab">
+      <h2 class="section-title">Periodic Table Lab 🧪💗</h2>
+      <p class="section-sub">Spell cute words OR search all 118 elements by name, symbol, or atomic #!</p>
 
-      <div class="elem-presets" role="group" aria-label="Preset periodic words">
-        <button class="elem-preset-btn is-active" type="button" data-word="CuTe">Cu·Te</button>
-        <button class="elem-preset-btn" type="button" data-word="GeNiUS">Ge·Ni·U·S</button>
-        <button class="elem-preset-btn" type="button" data-word="SPICY">S·P·I·C·Y 🔥</button>
-        <button class="elem-preset-btn" type="button" data-word="PHySiCs">P·H·Y·Si·Cs</button>
-        <button class="elem-preset-btn" type="button" data-word="BiO">Bi·O</button>
-        <button class="elem-preset-btn" type="button" data-word="BRaInY">B·Ra·In·Y</button>
+      <div class="chem-mode-tabs" role="tablist" aria-label="Periodic table mode">
+        <button class="chem-mode-btn is-active" type="button" role="tab" aria-selected="true" data-chem-mode="speller">✨ Word Speller</button>
+        <button class="chem-mode-btn" type="button" role="tab" aria-selected="false" data-chem-mode="lookup">🔎 Search 118 Elements</button>
       </div>
 
-      <input class="elem-input" id="elem-input" type="text" maxlength="16" value="CuTe" placeholder="Type any word (e.g. cute, physics, icon)..." aria-label="Type word to spell with Periodic Table elements" />
+      <!-- Mode A: Word Speller -->
+      <div class="chem-subpanel" id="chem-panel-speller">
+        <div class="elem-presets" role="group" aria-label="Preset periodic words">
+          <button class="elem-preset-btn is-active" type="button" data-word="CuTe">Cu·Te</button>
+          <button class="elem-preset-btn" type="button" data-word="GeNiUS">Ge·Ni·U·S</button>
+          <button class="elem-preset-btn" type="button" data-word="SPICY">S·P·I·C·Y 🔥</button>
+          <button class="elem-preset-btn" type="button" data-word="PHySiCs">P·H·Y·Si·Cs</button>
+          <button class="elem-preset-btn" type="button" data-word="BiO">Bi·O</button>
+          <button class="elem-preset-btn" type="button" data-word="BRaInY">B·Ra·In·Y</button>
+        </div>
 
-      <div class="elem-tiles" id="elem-tiles" aria-live="polite"></div>
+        <input class="elem-input" id="elem-input" type="text" maxlength="16" value="CuTe" placeholder="Type any word (e.g. cute, physics, icon)..." aria-label="Type word to spell with Periodic Table elements" />
+
+        <div class="elem-tiles" id="elem-tiles" aria-live="polite"></div>
+      </div>
+
+      <!-- Mode B: Searchable 118-Element Lookup -->
+      <div class="chem-subpanel is-hidden" id="chem-panel-lookup">
+        <input class="elem-input" id="elem-search-input" type="text" maxlength="24" placeholder="Search 79, Gold, Au, Halogen, Noble..." aria-label="Search Periodic Table elements" />
+
+        <div class="elem-presets" role="group" aria-label="Filter elements by family">
+          <button class="elem-preset-btn is-active" type="button" data-elem-cat="all">All 118</button>
+          <button class="elem-preset-btn" type="button" data-elem-cat="nonmetal">Nonmetals</button>
+          <button class="elem-preset-btn" type="button" data-elem-cat="metal">Metals</button>
+          <button class="elem-preset-btn" type="button" data-elem-cat="metalloid">Metalloids</button>
+          <button class="elem-preset-btn" type="button" data-elem-cat="halogen">Halogens</button>
+          <button class="elem-preset-btn" type="button" data-elem-cat="noble">Noble Gases</button>
+        </div>
+
+        <p class="lookup-count" id="lookup-count">Showing 118 elements • Tap any tile!</p>
+        <div class="elem-tiles is-lookup" id="elem-lookup-tiles" aria-live="polite"></div>
+      </div>
 
       <div class="elem-detail" id="elem-detail">
         <p class="elem-detail-head" id="elem-detail-head">29 • Copper (Cu)</p>
@@ -1334,6 +1930,7 @@
       soundToggle?.addEventListener('click', () => {
         isMuted = !isMuted;
         if (soundIcon) soundIcon.textContent = isMuted ? '🔇' : '🎵';
+        if (typeof syncAmbienceGain === 'function') syncAmbienceGain();
         showToast(isMuted ? 'Sound muted 🔇' : 'Sound on 🎵');
       });
 
@@ -2139,7 +2736,7 @@
       const elemHead = document.getElementById('elem-detail-head');
       const elemMeta = document.getElementById('elem-detail-meta');
       const elemFact = document.getElementById('elem-detail-fact');
-      const elemPresetBtns = Array.from(document.querySelectorAll('.elem-preset-btn'));
+      const elemPresetBtns = Array.from(document.querySelectorAll('.elem-preset-btn[data-word]'));
 
       function spellWord(raw) {
         const clean = (raw || '').replace(/[^a-zA-Z]/g, '');
@@ -2222,6 +2819,567 @@
       });
 
       renderElemWord('CuTe');
+
+      /* ----------------------------------------------------------------------
+         FEATURE #5: SEARCHABLE 118-ELEMENT PERIODIC TABLE LOOKUP
+         ---------------------------------------------------------------------- */
+      const chemModeBtns = Array.from(document.querySelectorAll('.chem-mode-btn[data-chem-mode]'));
+      const chemSpellerPanel = document.getElementById('chem-panel-speller');
+      const chemLookupPanel = document.getElementById('chem-panel-lookup');
+      const elemSearchInput = document.getElementById('elem-search-input');
+      const elemCatBtns = Array.from(document.querySelectorAll('.elem-preset-btn[data-elem-cat]'));
+      const lookupCountEl = document.getElementById('lookup-count');
+      const elemLookupTiles = document.getElementById('elem-lookup-tiles');
+
+      let activeElemCat = 'all';
+
+      function renderElementLookup() {
+        if (!elemLookupTiles) return;
+        const q = (elemSearchInput ? elemSearchInput.value : '').trim().toLowerCase();
+        const matches = RAW_ELEMENTS
+          .map(([num, sym, name, mass, cat]) => ({ num, sym, name, mass, cat }))
+          .filter((el) => {
+            if (activeElemCat !== 'all' && el.cat !== activeElemCat) return false;
+            if (!q) return true;
+            return (
+              String(el.num) === q ||
+              String(el.num).startsWith(q) ||
+              el.sym.toLowerCase().includes(q) ||
+              el.name.toLowerCase().includes(q) ||
+              (CAT_LABELS[el.cat] || '').toLowerCase().includes(q)
+            );
+          });
+
+        if (lookupCountEl) {
+          lookupCountEl.textContent = matches.length
+            ? `Showing ${matches.length} element${matches.length === 1 ? '' : 's'} • Tap any tile!`
+            : 'No matching element found — try "79", "Gold", or "Au" 🧪';
+        }
+
+        elemLookupTiles.innerHTML = '';
+        matches.forEach((el, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `elem-tile cat-${el.cat}`;
+          btn.innerHTML = `<span class="elem-num">${el.num}</span><span class="elem-sym">${el.sym}</span><span class="elem-name">${el.name}</span>`;
+          btn.addEventListener('click', () => {
+            playPop();
+            elemLookupTiles.querySelectorAll('.elem-tile').forEach((t) => t.classList.remove('is-selected'));
+            btn.classList.add('is-selected');
+            showElem(el);
+          });
+          if (idx === 0 && q) {
+            btn.classList.add('is-selected');
+            showElem(el);
+          }
+          elemLookupTiles.appendChild(btn);
+        });
+      }
+
+      chemModeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playPop();
+          const mode = btn.dataset.chemMode || 'speller';
+          chemModeBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          chemSpellerPanel?.classList.toggle('is-hidden', mode !== 'speller');
+          chemLookupPanel?.classList.toggle('is-hidden', mode !== 'lookup');
+          if (mode === 'lookup') renderElementLookup();
+        });
+      });
+
+      elemCatBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playPop();
+          activeElemCat = btn.dataset.elemCat || 'all';
+          elemCatBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          renderElementLookup();
+        });
+      });
+
+      elemSearchInput?.addEventListener('input', renderElementLookup);
+
+      /* ----------------------------------------------------------------------
+         FEATURE #4: STUDY FOCUS SOUNDSCAPE (Soft Rain & Cozy Brown Noise)
+         Pure Web Audio API procedural synthesis — works 100% offline!
+         ---------------------------------------------------------------------- */
+      const ambienceBtns = Array.from(document.querySelectorAll('.mode-chip[data-ambience]'));
+      const ambienceVolEl = document.getElementById('ambience-vol');
+
+      let ambienceMode = 'off';
+      let ambienceSource = null;
+      let ambienceGain = null;
+
+      function stopAmbience() {
+        try {
+          if (ambienceSource) {
+            ambienceSource.stop();
+            ambienceSource.disconnect();
+          }
+        } catch (e) {}
+        ambienceSource = null;
+      }
+
+      function getTargetAmbienceLevel() {
+        if (isMuted || ambienceMode === 'off') return 0;
+        const pct = ambienceVolEl ? Number(ambienceVolEl.value) / 100 : 0.42;
+        return Math.max(0.01, pct * (ambienceMode === 'rain' ? 0.16 : 0.24));
+      }
+
+      function syncAmbienceGain() {
+        if (!ambienceGain || !audioCtx) return;
+        try {
+          ambienceGain.gain.setTargetAtTime(getTargetAmbienceLevel(), audioCtx.currentTime, 0.08);
+        } catch (e) {}
+      }
+
+      function startAmbience(mode) {
+        stopAmbience();
+        ambienceMode = mode;
+        ambienceBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.ambience === mode));
+        if (mode === 'off') {
+          syncAmbienceGain();
+          return;
+        }
+        const ctx = ensureAudioCtx();
+        if (!ctx || typeof ctx.createBuffer !== 'function') {
+          showToast(isMuted ? 'Unmute top Sound button to hear focus audio 🎵' : 'Focus ambience ready 🎧');
+          return;
+        }
+        try {
+          const sampleRate = ctx.sampleRate || 44100;
+          const length = sampleRate * 3; // 3-second seamless loop buffer
+          const buffer = ctx.createBuffer(1, length, sampleRate);
+          const data = buffer.getChannelData(0);
+
+          if (mode === 'rain') {
+            // Soft pink-weighted rain noise
+            let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+            for (let i = 0; i < length; i++) {
+              const white = Math.random() * 2 - 1;
+              b0 = 0.99886 * b0 + white * 0.0555179;
+              b1 = 0.99332 * b1 + white * 0.0750759;
+              b2 = 0.96900 * b2 + white * 0.1538520;
+              b3 = 0.86650 * b3 + white * 0.3104856;
+              b4 = 0.55000 * b4 + white * 0.5329522;
+              b5 = -0.7616 * b5 - white * 0.0168980;
+              data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.09;
+              b6 = white * 0.115926;
+            }
+          } else {
+            // Velvety deep brown noise
+            let lastOut = 0;
+            for (let i = 0; i < length; i++) {
+              const white = Math.random() * 2 - 1;
+              lastOut = (lastOut + 0.025 * white) / 1.025;
+              data[i] = Math.max(-1, Math.min(1, lastOut * 3.2));
+            }
+          }
+
+          // Crossfade buffer endpoints slightly for clickless looping
+          const fadeSamples = Math.min(800, Math.floor(length / 10));
+          for (let i = 0; i < fadeSamples; i++) {
+            const t = i / fadeSamples;
+            data[length - fadeSamples + i] = data[length - fadeSamples + i] * (1 - t) + data[i] * t;
+          }
+
+          const src = ctx.createBufferSource();
+          src.buffer = buffer;
+          src.loop = true;
+
+          const filter = ctx.createBiquadFilter();
+          if (mode === 'rain') {
+            filter.type = 'bandpass';
+            filter.frequency.value = 1150;
+            filter.Q.value = 0.48;
+          } else {
+            filter.type = 'lowpass';
+            filter.frequency.value = 340;
+          }
+
+          if (!ambienceGain) {
+            ambienceGain = ctx.createGain();
+            ambienceGain.connect(ctx.destination);
+          }
+          ambienceGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+          ambienceGain.gain.setTargetAtTime(getTargetAmbienceLevel(), ctx.currentTime, 0.12);
+
+          src.connect(filter);
+          filter.connect(ambienceGain);
+          src.start();
+          ambienceSource = src;
+          showToast(mode === 'rain' ? '🌧️ Soft Rain focus audio on!' : '☁️ Cozy Brown Noise on!');
+        } catch (err) {}
+      }
+
+      ambienceBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.ambience || 'off';
+          if (mode === 'off') playPop();
+          startAmbience(mode);
+        });
+      });
+
+      ambienceVolEl?.addEventListener('input', syncAmbienceGain);
+
+      /* ----------------------------------------------------------------------
+         FEATURE #2: KAWAII STUDY CHECKLIST & EXAM COUNTDOWN
+         ---------------------------------------------------------------------- */
+      const EXAM_KEY = 'zinia_exam_goal_v1';
+      const TODO_KEY = 'zinia_study_todos_v1';
+
+      const examDisplay = document.getElementById('exam-display');
+      const examEditBtn = document.getElementById('exam-edit-btn');
+      const examForm = document.getElementById('exam-form');
+      const examNameInput = document.getElementById('exam-name-input');
+      const examDateInput = document.getElementById('exam-date-input');
+      const examClearBtn = document.getElementById('exam-clear-btn');
+
+      const todoForm = document.getElementById('todo-form');
+      const todoInput = document.getElementById('todo-input');
+      const todoListEl = document.getElementById('todo-list');
+      const todoProgressEl = document.getElementById('todo-progress');
+      const todoClearDoneBtn = document.getElementById('todo-clear-done');
+
+      let examGoal = null;
+      try {
+        const rawExam = window.localStorage.getItem(EXAM_KEY);
+        if (rawExam) examGoal = JSON.parse(rawExam);
+      } catch (e) {}
+
+      function renderExam() {
+        if (!examDisplay) return;
+        if (!examGoal || !examGoal.name || !examGoal.date) {
+          examDisplay.textContent = '📅 Set an upcoming exam date to start a cozy countdown!';
+          if (examEditBtn) examEditBtn.textContent = 'Set Exam ✏️';
+          return;
+        }
+        const parts = examGoal.date.split('-').map(Number);
+        const target = new Date(parts[0], parts[1] - 1, parts[2]);
+        const nowDate = new Date();
+        const today = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate());
+        const diffDays = Math.round((target.getTime() - today.getTime()) / 86400000);
+
+        if (examEditBtn) examEditBtn.textContent = 'Edit ✏️';
+        if (diffDays > 1) {
+          examDisplay.textContent = `📅 ${examGoal.name} — ${diffDays} days left! You’ve got this, Zinia! 💪💗`;
+        } else if (diffDays === 1) {
+          examDisplay.textContent = `📅 ${examGoal.name} is TOMORROW! Deep breaths & good sleep tonight ✨💗`;
+        } else if (diffDays === 0) {
+          examDisplay.textContent = `🎉 ${examGoal.name} is TODAY! Go crush it, Future Scientist!! 👑💗`;
+        } else {
+          examDisplay.textContent = `🏆 ${examGoal.name} complete! Set your next exam anytime ✨`;
+        }
+      }
+
+      examEditBtn?.addEventListener('click', () => {
+        playPop();
+        const opening = examForm?.classList.toggle('is-open');
+        if (opening && examGoal) {
+          if (examNameInput) examNameInput.value = examGoal.name || '';
+          if (examDateInput) examDateInput.value = examGoal.date || '';
+        }
+      });
+
+      examForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = (examNameInput?.value || '').trim();
+        const date = (examDateInput?.value || '').trim();
+        if (!name || !date) {
+          showToast('Enter both exam name and date! 📅');
+          return;
+        }
+        examGoal = { name, date };
+        try { window.localStorage.setItem(EXAM_KEY, JSON.stringify(examGoal)); } catch (err) {}
+        examForm.classList.remove('is-open');
+        playPop();
+        renderExam();
+        showToast('Exam countdown saved! 📅✨');
+      });
+
+      examClearBtn?.addEventListener('click', () => {
+        examGoal = null;
+        try { window.localStorage.removeItem(EXAM_KEY); } catch (err) {}
+        if (examNameInput) examNameInput.value = '';
+        if (examDateInput) examDateInput.value = '';
+        examForm?.classList.remove('is-open');
+        playPop();
+        renderExam();
+      });
+
+      renderExam();
+
+      let todos = [];
+      try {
+        const rawTodos = window.localStorage.getItem(TODO_KEY);
+        if (rawTodos !== null) {
+          const parsed = JSON.parse(rawTodos);
+          if (Array.isArray(parsed)) todos = parsed;
+        } else {
+          todos = [
+            { id: 't1', text: 'Review 3 funny formulas in Cheat Sheets 📚', done: false, rewarded: false },
+            { id: 't2', text: 'Finish one 25-min Pomodoro focus sprint ⏱️', done: false, rewarded: false }
+          ];
+        }
+      } catch (e) {}
+
+      function saveTodos() {
+        try { window.localStorage.setItem(TODO_KEY, JSON.stringify(todos)); } catch (e) {}
+      }
+
+      function renderTodos() {
+        if (!todoListEl) return;
+        const doneCount = todos.filter((t) => t.done).length;
+        if (todoProgressEl) todoProgressEl.textContent = `${doneCount} / ${todos.length} Done ✨`;
+
+        todoListEl.innerHTML = '';
+        if (!todos.length) {
+          const empty = document.createElement('p');
+          empty.className = 'section-sub';
+          empty.style.margin = '6px 0 2px';
+          empty.textContent = 'No goals yet — add a study goal above to start earning +10 XP! 🎀';
+          todoListEl.appendChild(empty);
+          return;
+        }
+
+        todos.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = `todo-item${item.done ? ' is-done' : ''}`;
+
+          const chk = document.createElement('button');
+          chk.type = 'button';
+          chk.className = 'todo-check';
+          chk.setAttribute('aria-label', item.done ? 'Mark incomplete' : 'Mark goal complete');
+          chk.textContent = item.done ? '✓' : '';
+          chk.addEventListener('click', () => {
+            item.done = !item.done;
+            if (item.done && !item.rewarded) {
+              item.rewarded = true;
+              addXP(10);
+              launchConfetti(18);
+              playPop(680, 1080);
+              showToast('Goal crushed! +10 XP ✨💗');
+            } else {
+              playPop();
+            }
+            saveTodos();
+            renderTodos();
+          });
+
+          const txt = document.createElement('span');
+          txt.className = 'todo-text';
+          txt.textContent = item.text;
+
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'todo-del';
+          del.setAttribute('aria-label', 'Delete goal');
+          del.textContent = '✕';
+          del.addEventListener('click', () => {
+            playPop();
+            todos = todos.filter((t) => t.id !== item.id);
+            saveTodos();
+            renderTodos();
+          });
+
+          row.appendChild(chk);
+          row.appendChild(txt);
+          row.appendChild(del);
+          todoListEl.appendChild(row);
+        });
+      }
+
+      todoForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = (todoInput?.value || '').trim();
+        if (!text) return;
+        todos.unshift({ id: `t-${Date.now()}`, text, done: false, rewarded: false });
+        if (todoInput) todoInput.value = '';
+        playPop();
+        saveTodos();
+        renderTodos();
+      });
+
+      todoClearDoneBtn?.addEventListener('click', () => {
+        const before = todos.length;
+        todos = todos.filter((t) => !t.done);
+        if (todos.length < before) {
+          playPop();
+          saveTodos();
+          renderTodos();
+          showToast('Cleared completed goals! ✨');
+        }
+      });
+
+      renderTodos();
+
+      /* ----------------------------------------------------------------------
+         FEATURE #3: ZINIA'S OWN CUSTOM FLASHCARD DECK (Mini Kawaii Quizlet!)
+         ---------------------------------------------------------------------- */
+      const DECK_KEY = 'zinia_custom_deck_v1';
+      const deckFilterBtns = Array.from(document.querySelectorAll('.deck-filter-btn[data-deck-filter]'));
+      const deckAddToggle = document.getElementById('deck-add-toggle');
+      const deckAddForm = document.getElementById('deck-add-form');
+      const deckFrontInput = document.getElementById('deck-front-input');
+      const deckBackInput = document.getElementById('deck-back-input');
+      const deckCancelBtn = document.getElementById('deck-cancel-btn');
+      const deckCardEl = document.getElementById('deck-card');
+      const deckCounterEl = document.getElementById('deck-counter');
+      const deckFrontText = document.getElementById('deck-front-text');
+      const deckBackText = document.getElementById('deck-back-text');
+      const deckPrevBtn = document.getElementById('deck-prev-btn');
+      const deckNextBtn = document.getElementById('deck-next-btn');
+      const deckReviewBtn = document.getElementById('deck-review-btn');
+      const deckMasterBtn = document.getElementById('deck-master-btn');
+      const deckDelBtn = document.getElementById('deck-del-btn');
+
+      let customDeck = [];
+      try {
+        const rawDeck = window.localStorage.getItem(DECK_KEY);
+        if (rawDeck !== null) {
+          const parsed = JSON.parse(rawDeck);
+          if (Array.isArray(parsed)) customDeck = parsed;
+        } else {
+          customDeck = [
+            { id: 'd1', front: "What is Avogadro's Constant (Nₐ)?", back: '6.022 × 10²³ particles per mole — a chemist’s mega-dozen! 🧪', status: 'review', rewarded: false },
+            { id: 'd2', front: 'What does OIL RIG stand for in Chemistry?', back: 'Oxidation Is Loss, Reduction Is Gain (of electrons)! ⚡', status: 'review', rewarded: false },
+            { id: 'd3', front: 'What is the Derivative Power Rule?', back: 'd/dx (xⁿ) = n · xⁿ⁻¹ — bring power down & subtract 1! 📐', status: 'review', rewarded: false }
+          ];
+        }
+      } catch (e) {}
+
+      let deckFilter = 'all';
+      let deckIdx = 0;
+
+      function saveDeck() {
+        try { window.localStorage.setItem(DECK_KEY, JSON.stringify(customDeck)); } catch (e) {}
+      }
+
+      function getFilteredDeck() {
+        if (deckFilter === 'review') return customDeck.filter((c) => c.status !== 'mastered');
+        if (deckFilter === 'mastered') return customDeck.filter((c) => c.status === 'mastered');
+        return customDeck;
+      }
+
+      function renderDeck() {
+        const list = getFilteredDeck();
+        deckCardEl?.classList.remove('is-flipped');
+
+        if (!list.length) {
+          if (deckCounterEl) deckCounterEl.textContent = 'Empty Filter ✨';
+          if (deckFrontText) {
+            deckFrontText.textContent = deckFilter === 'mastered'
+              ? 'No mastered cards yet — tap "✓ Mastered" as you learn cards! 💗'
+              : 'No cards here yet — tap "+ New Card" above to add your own notes! 🃏';
+          }
+          if (deckBackText) deckBackText.textContent = 'Add any Biology, Physics, Chemistry, or Maths note you want to remember!';
+          return;
+        }
+
+        deckIdx = ((deckIdx % list.length) + list.length) % list.length;
+        const card = list[deckIdx];
+        const statusTag = card.status === 'mastered' ? '✓ Mastered' : '🔁 Review';
+        if (deckCounterEl) deckCounterEl.textContent = `Card ${deckIdx + 1} / ${list.length} • ${statusTag}`;
+        if (deckFrontText) deckFrontText.textContent = card.front;
+        if (deckBackText) deckBackText.textContent = card.back;
+      }
+
+      const flipDeckCard = () => {
+        playPop();
+        deckCardEl?.classList.toggle('is-flipped');
+      };
+
+      deckCardEl?.addEventListener('click', flipDeckCard);
+      deckCardEl?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flipDeckCard(); }
+      });
+
+      deckFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playPop();
+          deckFilter = btn.dataset.deckFilter || 'all';
+          deckIdx = 0;
+          deckFilterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          renderDeck();
+        });
+      });
+
+      deckPrevBtn?.addEventListener('click', () => { playPop(); deckIdx -= 1; renderDeck(); });
+      deckNextBtn?.addEventListener('click', () => { playPop(); deckIdx += 1; renderDeck(); });
+
+      deckReviewBtn?.addEventListener('click', () => {
+        const list = getFilteredDeck();
+        if (!list.length) return;
+        const card = list[deckIdx % list.length];
+        card.status = 'review';
+        playPop();
+        saveDeck();
+        deckIdx += 1;
+        renderDeck();
+        showToast('Marked for Review Again 🔁');
+      });
+
+      deckMasterBtn?.addEventListener('click', () => {
+        const list = getFilteredDeck();
+        if (!list.length) return;
+        const card = list[deckIdx % list.length];
+        card.status = 'mastered';
+        if (!card.rewarded) {
+          card.rewarded = true;
+          addXP(5);
+          showToast('Card Mastered!! +5 XP ✨');
+        } else {
+          showToast('Card Mastered ✓');
+        }
+        playPop(680, 1080);
+        saveDeck();
+        deckIdx += 1;
+        renderDeck();
+      });
+
+      deckDelBtn?.addEventListener('click', () => {
+        const list = getFilteredDeck();
+        if (!list.length) return;
+        const card = list[deckIdx % list.length];
+        customDeck = customDeck.filter((c) => c.id !== card.id);
+        playPop();
+        saveDeck();
+        renderDeck();
+        showToast('Card removed from deck');
+      });
+
+      deckAddToggle?.addEventListener('click', () => {
+        playPop();
+        deckAddForm?.classList.toggle('is-open');
+      });
+
+      deckCancelBtn?.addEventListener('click', () => {
+        playPop();
+        deckAddForm?.classList.remove('is-open');
+      });
+
+      deckAddForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const front = (deckFrontInput?.value || '').trim();
+        const back = (deckBackInput?.value || '').trim();
+        if (!front || !back) return;
+        customDeck.unshift({ id: `d-${Date.now()}`, front, back, status: 'review', rewarded: false });
+        if (deckFrontInput) deckFrontInput.value = '';
+        if (deckBackInput) deckBackInput.value = '';
+        deckAddForm.classList.remove('is-open');
+        deckFilter = 'all';
+        deckIdx = 0;
+        deckFilterBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.deckFilter === 'all'));
+        playPop(680, 1080);
+        saveDeck();
+        renderDeck();
+        showToast('New flashcard saved to your deck! 🃏💗');
+      });
+
+      renderDeck();
 
       /* ----------------------------------------------------------------------
          MODULE 5: MIND-BLOWING SCIENCE FACT JAR
