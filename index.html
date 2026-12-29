@@ -2500,6 +2500,574 @@
     .mood-action-btn:active { transform: scale(0.94); }
 
     /* ==========================================================================
+       4G. ZINIA'S SCIENCE CORNER (Study Timer, Elements, Quiz & Formula Cards)
+       ========================================================================== */
+    .science-hub-card {
+      background: linear-gradient(180deg, rgba(252, 249, 255, 0.97) 0%, rgba(255, 238, 248, 0.96) 100%);
+      border: 2.5px solid #d8b4fe;
+      padding: 20px 15px 18px;
+    }
+
+    .sci-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 4px;
+      margin-bottom: 14px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid #e9d5ff;
+      border-radius: 999px;
+      box-shadow: inset 0 2px 6px rgba(139, 92, 246, 0.08);
+    }
+
+    .sci-tab-btn {
+      border: 2px solid transparent;
+      background: transparent;
+      color: var(--text-soft);
+      border-radius: 999px;
+      padding: 8px 3px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .sci-tab-btn.is-active {
+      background: linear-gradient(135deg, #c084fc 0%, #ff5c97 100%);
+      color: #ffffff;
+      border-color: #ffffff;
+      box-shadow: 0 5px 12px rgba(192, 132, 252, 0.34);
+    }
+
+    .sci-tab-btn:active { transform: scale(0.95); }
+
+    .sci-panel {
+      display: none;
+      animation: tabFadeIn 0.26s ease;
+    }
+
+    .sci-panel.is-active {
+      display: block;
+    }
+
+    /* --- TAB 1: KAWAII STUDY POMODORO TIMER --- */
+    .pomo-modes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .pomo-mode-btn {
+      background: #ffffff;
+      border: 2px solid #ffd1e3;
+      border-radius: 999px;
+      padding: 7px 6px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .pomo-mode-btn.is-active {
+      background: linear-gradient(135deg, #ffe3ee 0%, #f3e8ff 100%);
+      border-color: var(--accent-hot);
+      color: var(--accent-hot);
+    }
+
+    .pomo-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .pomo-cheer {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+
+    .pomo-cheer.is-left  { transform: rotate(-8deg); }
+    .pomo-cheer.is-right { transform: rotate(8deg); }
+
+    .pomo-stage.is-running .pomo-cheer {
+      animation: peekBob 2.2s ease-in-out infinite;
+    }
+
+    .pomo-ring-wrap {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      flex-shrink: 0;
+    }
+
+    .pomo-ring-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .pomo-ring-bg {
+      fill: rgba(255, 255, 255, 0.9);
+      stroke: #ffe0ee;
+      stroke-width: 9;
+    }
+
+    .pomo-ring-prog {
+      fill: none;
+      stroke: url(#pomo-grad);
+      stroke-width: 9;
+      stroke-linecap: round;
+      stroke-dasharray: 377;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.35s ease;
+    }
+
+    .pomo-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .pomo-time {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent-hot);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pomo-tag {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-top: 4px;
+    }
+
+    .pomo-cheer-msg {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px dashed #ffb3c6;
+      border-radius: 14px;
+      padding: 8px 12px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-plum);
+      margin: 0 0 12px;
+    }
+
+    .pomo-actions {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    .pomo-sessions {
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--kuromi-dark);
+      background: linear-gradient(135deg, #f5edff 0%, #ffe8f1 100%);
+      border: 1.5px solid #e9d5ff;
+      border-radius: 999px;
+      padding: 6px 14px;
+      display: table;
+      margin: 0 auto;
+    }
+
+    /* --- TAB 2: PERIODIC TABLE WORD SPELLER --- */
+    .elem-presets {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .elem-preset-btn {
+      background: #ffffff;
+      border: 1.5px solid #d8b4fe;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--kuromi-dark);
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .elem-preset-btn.is-active {
+      background: linear-gradient(135deg, #ff7aa2 0%, #c084fc 100%);
+      color: #ffffff;
+      border-color: #ffffff;
+      box-shadow: 0 4px 10px rgba(192, 132, 252, 0.3);
+    }
+
+    .elem-preset-btn:active { transform: scale(0.94); }
+
+    .elem-input-wrap {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .elem-input {
+      flex: 1;
+      min-width: 0;
+      background: #ffffff;
+      border: 2px solid #ffc2d4;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-plum);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .elem-input:focus {
+      border-color: var(--accent-hot);
+      box-shadow: 0 0 0 3px rgba(255, 77, 141, 0.16);
+    }
+
+    .elem-tiles {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      min-height: 70px;
+      margin-bottom: 11px;
+    }
+
+    .elem-tile {
+      width: 56px;
+      height: 66px;
+      border-radius: 14px;
+      border: 2.5px solid #ffffff;
+      padding: 4px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(89, 41, 65, 0.14);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+    }
+
+    .elem-tile:active { transform: scale(0.92); }
+
+    .elem-tile.is-selected {
+      transform: translateY(-4px) scale(1.06);
+      box-shadow: 0 10px 20px rgba(255, 77, 141, 0.3), 0 0 0 2.5px var(--accent-hot);
+    }
+
+    .elem-tile.cat-nonmetal    { background: linear-gradient(160deg, #ffe4ef 0%, #ffc2dc 100%); color: #592941; }
+    .elem-tile.cat-metal       { background: linear-gradient(160deg, #f3e8ff 0%, #ddd6fe 100%); color: #3d294f; }
+    .elem-tile.cat-metalloid   { background: linear-gradient(160deg, #fef3c7 0%, #fde68a 100%); color: #78350f; }
+    .elem-tile.cat-halogen     { background: linear-gradient(160deg, #ffe4e6 0%, #fecdd3 100%); color: #881337; }
+    .elem-tile.cat-noble       { background: linear-gradient(160deg, #e0f2fe 0%, #bae6fd 100%); color: #0c4a6e; }
+    .elem-tile.cat-lanthanide  { background: linear-gradient(160deg, #fce7f3 0%, #f5d0fe 100%); color: #581c87; }
+    .elem-tile.cat-sparkle     { background: linear-gradient(160deg, #fffafc 0%, #ffeef5 100%); color: #b86c8e; border-style: dashed; border-color: #ffb3c6; cursor: default; }
+
+    .elem-num {
+      align-self: flex-start;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      opacity: 0.78;
+      padding-left: 2px;
+      line-height: 1;
+    }
+
+    .elem-sym {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .elem-name {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.56rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      line-height: 1.1;
+    }
+
+    .elem-detail {
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px dashed #d8b4fe;
+      border-radius: 16px;
+      padding: 11px 13px;
+      text-align: center;
+    }
+
+    .elem-detail-head {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-hot);
+      margin: 0 0 4px;
+    }
+
+    .elem-detail-meta {
+      display: inline-block;
+      background: #f5edff;
+      color: var(--kuromi-dark);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .elem-detail-fact {
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--text-plum);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* --- TAB 3: SCIENCE GENIUS QUIZ & FACT JAR --- */
+    .quiz-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .quiz-badge {
+      background: linear-gradient(135deg, #f3e8ff 0%, #ffe3ee 100%);
+      color: var(--kuromi-dark);
+      border: 1.5px solid #d8b4fe;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .quiz-streak-pill {
+      background: #ffffff;
+      border: 1.5px solid #ffc2d4;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-hot);
+    }
+
+    .quiz-q-box {
+      background: #ffffff;
+      border: 2px solid #ffd1e3;
+      border-radius: 18px;
+      padding: 13px 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-plum);
+      line-height: 1.45;
+      text-align: center;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(255, 77, 141, 0.08);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #ffd6e8;
+      border-radius: 14px;
+      padding: 10px 13px;
+      text-align: left;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-plum);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .quiz-opt:active:not(:disabled) { transform: scale(0.98); }
+
+    .quiz-opt.is-correct {
+      background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+      border-color: #22c55e;
+      color: #14532d;
+    }
+
+    .quiz-opt.is-wrong {
+      background: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 100%);
+      border-color: #f43f5e;
+      color: #881337;
+    }
+
+    .quiz-explain {
+      display: none;
+      background: linear-gradient(180deg, #fffafc 0%, #f5edff 100%);
+      border: 2px dashed #c084fc;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-plum);
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .quiz-explain.is-shown { display: block; }
+
+    .quiz-next-btn {
+      display: none;
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
+    .quiz-next-btn.is-shown { display: block; }
+
+    .sci-fact-box {
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 2px dashed rgba(255, 143, 171, 0.45);
+    }
+
+    .sci-fact-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .sci-fact-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-hot);
+      margin: 0;
+    }
+
+    .sci-fact-text {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid #ffd1e3;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-plum);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* --- TAB 4: POCKET FORMULA & CONSTANTS FLASHCARDS --- */
+    .formula-filters {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 11px;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .formula-card {
+      background: linear-gradient(160deg, #ffffff 0%, #fff2f8 100%);
+      border: 2px solid #ffd1e3;
+      border-radius: 16px;
+      padding: 11px 10px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(255, 77, 141, 0.1);
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .formula-card:active { transform: scale(0.96); }
+
+    .formula-card.is-open {
+      border-color: var(--accent-hot);
+      background: linear-gradient(160deg, #fffafc 0%, #f3e8ff 100%);
+    }
+
+    .formula-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin: 0 0 5px;
+    }
+
+    .formula-eq {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--accent-hot);
+      line-height: 1.25;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    .formula-tap {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      opacity: 0.75;
+      margin-top: 5px;
+    }
+
+    .formula-tip {
+      display: none;
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1.5px dashed #ffb3c6;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-plum);
+      line-height: 1.4;
+    }
+
+    .formula-card.is-open .formula-tap { display: none; }
+    .formula-card.is-open .formula-tip { display: block; }
+
+    /* ==========================================================================
        6. KUROMI NIGHT DARK THEME ([data-theme="dark"])
        Velvety midnight plum & glowing sakura pink palette
        ========================================================================== */
@@ -3002,6 +3570,101 @@
       border-color: #fb7185;
     }
 
+    /* Dark Mode: Zinia's Science Corner */
+    [data-theme="dark"] .science-hub-card {
+      background: linear-gradient(180deg, rgba(39, 23, 62, 0.96) 0%, rgba(27, 15, 45, 0.97) 100%);
+      border-color: rgba(216, 180, 254, 0.55);
+    }
+
+    [data-theme="dark"] .sci-tabs {
+      background: rgba(21, 11, 36, 0.88);
+      border-color: rgba(216, 180, 254, 0.42);
+    }
+
+    [data-theme="dark"] .sci-tab-btn {
+      color: #d7b8df;
+    }
+
+    [data-theme="dark"] .pomo-mode-btn,
+    [data-theme="dark"] .elem-preset-btn,
+    [data-theme="dark"] .elem-input,
+    [data-theme="dark"] .quiz-streak-pill,
+    [data-theme="dark"] .quiz-q-box,
+    [data-theme="dark"] .quiz-opt,
+    [data-theme="dark"] .sci-fact-text {
+      background: #241438;
+      border-color: rgba(216, 180, 254, 0.42);
+      color: #fce7f3;
+    }
+
+    [data-theme="dark"] .pomo-mode-btn.is-active {
+      background: linear-gradient(135deg, #4b2369 0%, #63276b 100%);
+      border-color: #ff75b5;
+      color: #ffb3d9;
+    }
+
+    [data-theme="dark"] .pomo-ring-bg {
+      fill: rgba(28, 16, 46, 0.92);
+      stroke: #3c2159;
+    }
+
+    [data-theme="dark"] .pomo-cheer-msg,
+    [data-theme="dark"] .elem-detail {
+      background: rgba(34, 19, 54, 0.94);
+      border-color: rgba(216, 180, 254, 0.5);
+      color: #fce7f3;
+    }
+
+    [data-theme="dark"] .pomo-sessions,
+    [data-theme="dark"] .quiz-badge {
+      background: linear-gradient(135deg, #3c2059 0%, #522469 100%);
+      border-color: #c084fc;
+      color: #f5edff;
+    }
+
+    [data-theme="dark"] .elem-detail-meta {
+      background: #3d215c;
+      color: #e9d5ff;
+    }
+
+    [data-theme="dark"] .elem-tile {
+      border-color: rgba(255, 232, 246, 0.82);
+    }
+
+    [data-theme="dark"] .elem-tile.cat-sparkle {
+      background: #2b1844;
+      border-color: rgba(255, 117, 181, 0.45);
+      color: #d7b8df;
+    }
+
+    [data-theme="dark"] .quiz-opt.is-correct {
+      background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+      border-color: #4ade80;
+      color: #dcfce7;
+    }
+
+    [data-theme="dark"] .quiz-opt.is-wrong {
+      background: linear-gradient(135deg, #7f1d1d 0%, #9f1239 100%);
+      border-color: #fb7185;
+      color: #ffe4e6;
+    }
+
+    [data-theme="dark"] .quiz-explain {
+      background: linear-gradient(180deg, #2d1a47 0%, #3a205c 100%);
+      border-color: #c084fc;
+      color: #fce7f3;
+    }
+
+    [data-theme="dark"] .formula-card {
+      background: linear-gradient(160deg, #331e4d 0%, #26153b 100%);
+      border-color: rgba(216, 180, 254, 0.42);
+    }
+
+    [data-theme="dark"] .formula-card.is-open {
+      background: linear-gradient(160deg, #432466 0%, #31194d 100%);
+      border-color: #ff75b5;
+    }
+
     /* Reduced motion accessibility */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -3300,8 +3963,8 @@
       <!-- 1C. QUICK-JUMP NAVIGATION PILLS -->
       <nav class="quick-nav" id="quick-nav" aria-label="Jump to section">
         <button class="quick-nav-btn" type="button" data-jump="section-letter">💌 Letter</button>
-        <button class="quick-nav-btn" type="button" data-jump="section-truths">✨ Truths</button>
         <button class="quick-nav-btn" type="button" data-jump="zinia-arcade-card">🕹️ Arcade</button>
+        <button class="quick-nav-btn" type="button" data-jump="science-corner-card">🔬 Science</button>
         <button class="quick-nav-btn" type="button" data-jump="section-passes">🎟️ Passes</button>
       </nav>
 
@@ -3666,6 +4329,113 @@
               Claim My Spicy Noodle Pass 🎟️
             </button>
           </div>
+        </div>
+      </section>
+
+      <!-- 5C. ZINIA'S SCIENCE CORNER (Study Timer, Periodic Speller, Quiz & Formula Cards) -->
+      <section class="card-box science-hub-card jump-target" id="science-corner-card" aria-label="Zinia's Science Corner">
+        <h2 class="section-title">Zinia's Science Corner 🔬✨</h2>
+        <p class="section-sub">A cute little lab &amp; study buddy made just for my favorite scientist!</p>
+
+        <div class="sci-tabs" role="tablist" aria-label="Science tools">
+          <button class="sci-tab-btn is-active" id="sci-tab-study" type="button" role="tab" aria-selected="true" data-sci-tab="study">⏱️ Study</button>
+          <button class="sci-tab-btn" id="sci-tab-chem" type="button" role="tab" aria-selected="false" data-sci-tab="chem">🧪 Chem</button>
+          <button class="sci-tab-btn" id="sci-tab-quiz" type="button" role="tab" aria-selected="false" data-sci-tab="quiz">🧠 Quiz</button>
+          <button class="sci-tab-btn" id="sci-tab-cards" type="button" role="tab" aria-selected="false" data-sci-tab="cards">📐 Cards</button>
+        </div>
+
+        <!-- SCIENCE TAB 1: KAWAII STUDY POMODORO TIMER -->
+        <div class="sci-panel is-active" id="sci-panel-study" role="tabpanel" aria-labelledby="sci-tab-study">
+          <div class="pomo-modes" role="group" aria-label="Timer duration">
+            <button class="pomo-mode-btn is-active" type="button" data-pomo-mode="focus">🔬 Focus 25m</button>
+            <button class="pomo-mode-btn" type="button" data-pomo-mode="short">🍜 Break 5m</button>
+            <button class="pomo-mode-btn" type="button" data-pomo-mode="long">🌙 Rest 15m</button>
+          </div>
+
+          <div class="pomo-stage" id="pomo-stage">
+            <svg class="sticker-svg pomo-cheer is-left" viewBox="0 0 100 100"><use href="#svg-kitty" /></svg>
+            <div class="pomo-ring-wrap">
+              <svg class="pomo-ring-svg" viewBox="0 0 140 140" aria-hidden="true">
+                <defs>
+                  <linearGradient id="pomo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ff5c97" />
+                    <stop offset="100%" stop-color="#c084fc" />
+                  </linearGradient>
+                </defs>
+                <circle class="pomo-ring-bg" cx="70" cy="70" r="60" />
+                <circle class="pomo-ring-prog" id="pomo-ring-prog" cx="70" cy="70" r="60" />
+              </svg>
+              <div class="pomo-center">
+                <span class="pomo-time" id="pomo-time">25:00</span>
+                <span class="pomo-tag" id="pomo-tag">Focus Mode</span>
+              </div>
+            </div>
+            <svg class="sticker-svg pomo-cheer is-right" viewBox="0 0 100 100"><use href="#svg-kuromi" /></svg>
+          </div>
+
+          <p class="pomo-cheer-msg" id="pomo-cheer-msg">Ready when you are, Future Scientist Zinia! 🧪💗</p>
+
+          <div class="pomo-actions">
+            <button class="game-play-btn" id="pomo-toggle-btn" type="button">▶ Start Studying</button>
+            <button class="btn-mini-ghost" id="pomo-reset-btn" type="button">↺ Reset</button>
+          </div>
+
+          <div class="pomo-sessions" id="pomo-sessions">🏆 Study Sessions Completed: 0</div>
+        </div>
+
+        <!-- SCIENCE TAB 2: INTERACTIVE PERIODIC TABLE WORD SPELLER -->
+        <div class="sci-panel" id="sci-panel-chem" role="tabpanel" aria-labelledby="sci-tab-chem">
+          <div class="elem-presets" role="group" aria-label="Preset periodic words">
+            <button class="elem-preset-btn is-active" type="button" data-word="CuTe">Cu·Te</button>
+            <button class="elem-preset-btn" type="button" data-word="GeNiUS">Ge·Ni·U·S</button>
+            <button class="elem-preset-btn" type="button" data-word="SPICY">S·P·I·C·Y 🔥</button>
+            <button class="elem-preset-btn" type="button" data-word="PHySiCs">P·H·Y·Si·Cs</button>
+            <button class="elem-preset-btn" type="button" data-word="BRaInY">B·Ra·In·Y</button>
+            <button class="elem-preset-btn" type="button" data-word="ICON">I·C·O·N</button>
+          </div>
+
+          <div class="elem-input-wrap">
+            <input class="elem-input" id="elem-input" type="text" maxlength="16" value="CuTe" placeholder="Type any word to spell with elements..." aria-label="Word to spell with Periodic Table elements" />
+          </div>
+
+          <div class="elem-tiles" id="elem-tiles" aria-live="polite"></div>
+
+          <div class="elem-detail" id="elem-detail">
+            <p class="elem-detail-head" id="elem-detail-head">29 • Copper (Cu)</p>
+            <span class="elem-detail-meta" id="elem-detail-meta">Transition Metal • 63.55 u</span>
+            <p class="elem-detail-fact" id="elem-detail-fact">Tap any Periodic Table tile above to see its real chemistry fact!</p>
+          </div>
+        </div>
+
+        <!-- SCIENCE TAB 3: SCIENCE GENIUS QUIZ & MIND-BLOWING FACT JAR -->
+        <div class="sci-panel" id="sci-panel-quiz" role="tabpanel" aria-labelledby="sci-tab-quiz">
+          <div class="quiz-top-bar">
+            <span class="quiz-badge" id="quiz-subject">🧪 Chemistry</span>
+            <span class="quiz-streak-pill" id="quiz-streak">🔥 Streak 0 • Best 0</span>
+          </div>
+
+          <div class="quiz-q-box" id="quiz-question">Loading science question...</div>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-explain" id="quiz-explain"></div>
+          <button class="btn-secondary quiz-next-btn" id="quiz-next-btn" type="button">Next Question → ✨</button>
+
+          <div class="sci-fact-box">
+            <div class="sci-fact-head">
+              <p class="sci-fact-title">🧪 Mind-Blowing Science Fact</p>
+              <button class="shelf-restock-btn" id="sci-fact-btn" type="button">New Fact ✨</button>
+            </div>
+            <p class="sci-fact-text" id="sci-fact-text"></p>
+          </div>
+        </div>
+
+        <!-- SCIENCE TAB 4: POCKET FORMULA & CONSTANTS FLASHCARDS -->
+        <div class="sci-panel" id="sci-panel-cards" role="tabpanel" aria-labelledby="sci-tab-cards">
+          <div class="formula-filters" role="group" aria-label="Choose science subject">
+            <button class="pomo-mode-btn is-active" type="button" data-formula-cat="physics">⚡ Physics</button>
+            <button class="pomo-mode-btn" type="button" data-formula-cat="chem">🧪 Chem</button>
+            <button class="pomo-mode-btn" type="button" data-formula-cat="bio">🧬 Bio</button>
+          </div>
+          <div class="formula-grid" id="formula-grid"></div>
         </div>
       </section>
 
@@ -4187,7 +4957,7 @@
          ---------------------------------------------------------------------- */
       document.addEventListener('click', (e) => {
         if (!mainCard.classList.contains('is-visible')) return;
-        if (e.target.closest('#zinia-arcade-card') || e.target.closest('#quick-nav') || e.target.closest('#music-player-card') || e.target.closest('#open-when-card')) return;
+        if (e.target.closest('#zinia-arcade-card') || e.target.closest('#quick-nav') || e.target.closest('#music-player-card') || e.target.closest('#open-when-card') || e.target.closest('#science-corner-card')) return;
         const icons = ['💗', '✨', '🌸', '💕'];
         for (let i = 0; i < 3; i++) {
           const spark = document.createElement('span');
@@ -7211,6 +7981,667 @@
           tag.async = true;
           document.head.appendChild(tag);
         }
+      })();
+
+      /* ----------------------------------------------------------------------
+         ZINIA'S SCIENCE CORNER (Pomodoro Timer, 118-Element Periodic Speller,
+         Science Genius Quiz + Fact Jar, and Pocket Formula Flashcards)
+         ---------------------------------------------------------------------- */
+      (function initScienceCorner() {
+        const sciTabBtns = Array.from(document.querySelectorAll('.sci-tab-btn'));
+        const sciPanels = {
+          study: document.getElementById('sci-panel-study'),
+          chem:  document.getElementById('sci-panel-chem'),
+          quiz:  document.getElementById('sci-panel-quiz'),
+          cards: document.getElementById('sci-panel-cards')
+        };
+
+        sciTabBtns.forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            playTinyPop();
+            navigator.vibrate?.(12);
+            const target = btn.dataset.sciTab || 'study';
+            sciTabBtns.forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            Object.keys(sciPanels).forEach((k) => {
+              if (sciPanels[k]) sciPanels[k].classList.toggle('is-active', k === target);
+            });
+          });
+        });
+
+        /* ====================================================================
+           1. KAWAII STUDY POMODORO TIMER (Accurate wall-clock countdown)
+           ==================================================================== */
+        const POMO_MODES = {
+          focus: { sec: 25 * 60, tag: 'Focus Mode',  cheer: 'Focus mode ON — Future Scientist Zinia at work! 🧪💗' },
+          short: { sec: 5 * 60,  tag: 'Noodle Break', cheer: 'Break time! Drink water, stretch, or grab spicy noodles! 🍜💧' },
+          long:  { sec: 15 * 60, tag: 'Cozy Rest',   cheer: 'Long rest earned! Breathe deep and recharge your genius brain 🌙✨' }
+        };
+        const STORAGE_POMO_KEY = 'zinia_study_sessions_v1';
+        const RING_CIRCUMFERENCE = 2 * Math.PI * 60; // 376.99
+
+        const pomoModeBtns = Array.from(document.querySelectorAll('.pomo-mode-btn[data-pomo-mode]'));
+        const pomoStage = document.getElementById('pomo-stage');
+        const pomoRing = document.getElementById('pomo-ring-prog');
+        const pomoTimeEl = document.getElementById('pomo-time');
+        const pomoTagEl = document.getElementById('pomo-tag');
+        const pomoMsgEl = document.getElementById('pomo-cheer-msg');
+        const pomoToggleBtn = document.getElementById('pomo-toggle-btn');
+        const pomoResetBtn = document.getElementById('pomo-reset-btn');
+        const pomoSessionsEl = document.getElementById('pomo-sessions');
+
+        let pomoMode = 'focus';
+        let pomoTotal = POMO_MODES.focus.sec;
+        let pomoLeft = pomoTotal;
+        let pomoRunning = false;
+        let pomoEndAt = 0;
+        let pomoInterval = null;
+        let studySessions = 0;
+
+        try {
+          studySessions = parseInt(window.localStorage.getItem(STORAGE_POMO_KEY) || '0', 10) || 0;
+        } catch (e) {}
+
+        function formatClock(sec) {
+          const s = Math.max(0, Math.ceil(sec));
+          const m = Math.floor(s / 60);
+          const r = s % 60;
+          return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+        }
+
+        function renderPomo() {
+          if (pomoTimeEl) pomoTimeEl.textContent = formatClock(pomoLeft);
+          if (pomoTagEl) pomoTagEl.textContent = POMO_MODES[pomoMode].tag;
+          if (pomoRing) {
+            const frac = pomoTotal > 0 ? Math.max(0, Math.min(1, pomoLeft / pomoTotal)) : 1;
+            pomoRing.style.strokeDasharray = `${RING_CIRCUMFERENCE.toFixed(1)}`;
+            pomoRing.style.strokeDashoffset = `${(RING_CIRCUMFERENCE * (1 - frac)).toFixed(1)}`;
+          }
+          if (pomoStage) pomoStage.classList.toggle('is-running', pomoRunning);
+          if (pomoToggleBtn) {
+            pomoToggleBtn.textContent = pomoRunning
+              ? '⏸ Pause'
+              : (pomoLeft < pomoTotal && pomoLeft > 0 ? '▶ Resume' : (pomoMode === 'focus' ? '▶ Start Studying' : '▶ Start Break'));
+          }
+          if (pomoSessionsEl) {
+            pomoSessionsEl.textContent = `🏆 Study Sessions Completed: ${studySessions}`;
+          }
+        }
+
+        function stopPomoLoop() {
+          pomoRunning = false;
+          if (pomoInterval) {
+            clearInterval(pomoInterval);
+            pomoInterval = null;
+          }
+        }
+
+        function selectPomoMode(mode, quiet) {
+          if (!POMO_MODES[mode]) return;
+          stopPomoLoop();
+          pomoMode = mode;
+          pomoTotal = POMO_MODES[mode].sec;
+          pomoLeft = pomoTotal;
+          pomoModeBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.pomoMode === mode));
+          if (pomoMsgEl) {
+            pomoMsgEl.textContent = mode === 'focus'
+              ? 'Ready when you are, Future Scientist Zinia! 🧪💗'
+              : POMO_MODES[mode].cheer;
+          }
+          if (!quiet) playTinyPop();
+          renderPomo();
+        }
+
+        function onPomoComplete() {
+          stopPomoLoop();
+          pomoLeft = 0;
+          playChimeMelody();
+          navigator.vibrate?.([35, 50, 35]);
+
+          if (pomoMode === 'focus') {
+            studySessions += 1;
+            try { window.localStorage.setItem(STORAGE_POMO_KEY, String(studySessions)); } catch (e) {}
+            launchConfettiBurst(42);
+            showToast('Study session done!! So proud of you, Zinia! 🎓💗');
+            if (pomoMsgEl) pomoMsgEl.textContent = 'Amazing focus!! Take a 5-min water & spicy-noodle break! 🍜✨';
+          } else {
+            showToast('Break over — ready for another round! 🔬✨');
+            if (pomoMsgEl) pomoMsgEl.textContent = 'Recharged and glowing! Tap Focus whenever you’re ready 💗';
+          }
+          renderPomo();
+        }
+
+        pomoModeBtns.forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectPomoMode(btn.dataset.pomoMode || 'focus', false);
+          });
+        });
+
+        if (pomoToggleBtn) {
+          pomoToggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            ensureAudioCtx();
+            playTinyPop();
+            if (pomoRunning) {
+              pomoLeft = Math.max(0, (pomoEndAt - Date.now()) / 1000);
+              stopPomoLoop();
+              if (pomoMsgEl) pomoMsgEl.textContent = 'Paused — take your time, smartie! 🎀';
+              renderPomo();
+            } else {
+              if (pomoLeft <= 0) pomoLeft = pomoTotal;
+              pomoRunning = true;
+              pomoEndAt = Date.now() + pomoLeft * 1000;
+              if (pomoMsgEl) pomoMsgEl.textContent = POMO_MODES[pomoMode].cheer;
+              pomoInterval = setInterval(() => {
+                pomoLeft = Math.max(0, (pomoEndAt - Date.now()) / 1000);
+                if (pomoLeft <= 0) {
+                  onPomoComplete();
+                } else {
+                  renderPomo();
+                }
+              }, 250);
+              renderPomo();
+            }
+          });
+        }
+
+        if (pomoResetBtn) {
+          pomoResetBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectPomoMode(pomoMode, false);
+          });
+        }
+
+        renderPomo();
+
+        /* ====================================================================
+           2. INTERACTIVE 118-ELEMENT PERIODIC TABLE WORD SPELLER
+           ==================================================================== */
+        const RAW_ELEMENTS = [
+          [1,'H','Hydrogen','1.008','nonmetal'],[2,'He','Helium','4.003','noble'],[3,'Li','Lithium','6.94','metal'],
+          [4,'Be','Beryllium','9.012','metal'],[5,'B','Boron','10.81','metalloid'],[6,'C','Carbon','12.011','nonmetal'],
+          [7,'N','Nitrogen','14.007','nonmetal'],[8,'O','Oxygen','15.999','nonmetal'],[9,'F','Fluorine','18.998','halogen'],
+          [10,'Ne','Neon','20.180','noble'],[11,'Na','Sodium','22.990','metal'],[12,'Mg','Magnesium','24.305','metal'],
+          [13,'Al','Aluminum','26.982','metal'],[14,'Si','Silicon','28.085','metalloid'],[15,'P','Phosphorus','30.974','nonmetal'],
+          [16,'S','Sulfur','32.06','nonmetal'],[17,'Cl','Chlorine','35.45','halogen'],[18,'Ar','Argon','39.948','noble'],
+          [19,'K','Potassium','39.098','metal'],[20,'Ca','Calcium','40.078','metal'],[21,'Sc','Scandium','44.956','metal'],
+          [22,'Ti','Titanium','47.867','metal'],[23,'V','Vanadium','50.942','metal'],[24,'Cr','Chromium','51.996','metal'],
+          [25,'Mn','Manganese','54.938','metal'],[26,'Fe','Iron','55.845','metal'],[27,'Co','Cobalt','58.933','metal'],
+          [28,'Ni','Nickel','58.693','metal'],[29,'Cu','Copper','63.546','metal'],[30,'Zn','Zinc','65.38','metal'],
+          [31,'Ga','Gallium','69.723','metal'],[32,'Ge','Germanium','72.630','metalloid'],[33,'As','Arsenic','74.922','metalloid'],
+          [34,'Se','Selenium','78.971','nonmetal'],[35,'Br','Bromine','79.904','halogen'],[36,'Kr','Krypton','83.798','noble'],
+          [37,'Rb','Rubidium','85.468','metal'],[38,'Sr','Strontium','87.62','metal'],[39,'Y','Yttrium','88.906','metal'],
+          [40,'Zr','Zirconium','91.224','metal'],[41,'Nb','Niobium','92.906','metal'],[42,'Mo','Molybdenum','95.95','metal'],
+          [43,'Tc','Technetium','98','metal'],[44,'Ru','Ruthenium','101.07','metal'],[45,'Rh','Rhodium','102.91','metal'],
+          [46,'Pd','Palladium','106.42','metal'],[47,'Ag','Silver','107.87','metal'],[48,'Cd','Cadmium','112.41','metal'],
+          [49,'In','Indium','114.82','metal'],[50,'Sn','Tin','118.71','metal'],[51,'Sb','Antimony','121.76','metalloid'],
+          [52,'Te','Tellurium','127.60','metalloid'],[53,'I','Iodine','126.90','halogen'],[54,'Xe','Xenon','131.29','noble'],
+          [55,'Cs','Cesium','132.91','metal'],[56,'Ba','Barium','137.33','metal'],[57,'La','Lanthanum','138.91','lanthanide'],
+          [58,'Ce','Cerium','140.12','lanthanide'],[59,'Pr','Praseodymium','140.91','lanthanide'],[60,'Nd','Neodymium','144.24','lanthanide'],
+          [61,'Pm','Promethium','145','lanthanide'],[62,'Sm','Samarium','150.36','lanthanide'],[63,'Eu','Europium','151.96','lanthanide'],
+          [64,'Gd','Gadolinium','157.25','lanthanide'],[65,'Tb','Terbium','158.93','lanthanide'],[66,'Dy','Dysprosium','162.50','lanthanide'],
+          [67,'Ho','Holmium','164.93','lanthanide'],[68,'Er','Erbium','167.26','lanthanide'],[69,'Tm','Thulium','168.93','lanthanide'],
+          [70,'Yb','Ytterbium','173.05','lanthanide'],[71,'Lu','Lutetium','174.97','lanthanide'],[72,'Hf','Hafnium','178.49','metal'],
+          [73,'Ta','Tantalum','180.95','metal'],[74,'W','Tungsten','183.84','metal'],[75,'Re','Rhenium','186.21','metal'],
+          [76,'Os','Osmium','190.23','metal'],[77,'Ir','Iridium','192.22','metal'],[78,'Pt','Platinum','195.08','metal'],
+          [79,'Au','Gold','196.97','metal'],[80,'Hg','Mercury','200.59','metal'],[81,'Tl','Thallium','204.38','metal'],
+          [82,'Pb','Lead','207.2','metal'],[83,'Bi','Bismuth','208.98','metal'],[84,'Po','Polonium','209','metalloid'],
+          [85,'At','Astatine','210','halogen'],[86,'Rn','Radon','222','noble'],[87,'Fr','Francium','223','metal'],
+          [88,'Ra','Radium','226','metal'],[89,'Ac','Actinium','227','lanthanide'],[90,'Th','Thorium','232.04','lanthanide'],
+          [91,'Pa','Protactinium','231.04','lanthanide'],[92,'U','Uranium','238.03','lanthanide'],[93,'Np','Neptunium','237','lanthanide'],
+          [94,'Pu','Plutonium','244','lanthanide'],[95,'Am','Americium','243','lanthanide'],[96,'Cm','Curium','247','lanthanide'],
+          [97,'Bk','Berkelium','247','lanthanide'],[98,'Cf','Californium','251','lanthanide'],[99,'Es','Einsteinium','252','lanthanide'],
+          [100,'Fm','Fermium','257','lanthanide'],[101,'Md','Mendelevium','258','lanthanide'],[102,'No','Nobelium','259','lanthanide'],
+          [103,'Lr','Lawrencium','266','lanthanide'],[104,'Rf','Rutherfordium','267','metal'],[105,'Db','Dubnium','268','metal'],
+          [106,'Sg','Seaborgium','269','metal'],[107,'Bh','Bohrium','270','metal'],[108,'Hs','Hassium','277','metal'],
+          [109,'Mt','Meitnerium','278','metal'],[110,'Ds','Darmstadtium','281','metal'],[111,'Rg','Roentgenium','282','metal'],
+          [112,'Cn','Copernicium','285','metal'],[113,'Nh','Nihonium','286','metal'],[114,'Fl','Flerovium','289','metal'],
+          [115,'Mc','Moscovium','290','metal'],[116,'Lv','Livermorium','293','metal'],[117,'Ts','Tennessine','294','halogen'],
+          [118,'Og','Oganesson','294','noble']
+        ];
+
+        const CAT_LABELS = {
+          nonmetal: 'Reactive Nonmetal',
+          metal: 'Metal',
+          metalloid: 'Metalloid',
+          halogen: 'Halogen',
+          noble: 'Noble Gas',
+          lanthanide: 'Lanthanide / Actinide'
+        };
+
+        const ELEM_FACTS = {
+          H:  'The lightest & most abundant element in the universe—fueling the Sun and stars!',
+          He: 'Discovered in the Sun’s spectrum before it was ever found on Earth.',
+          Li: 'Burns with a vivid bright pink-magenta flame in chemistry lab flame tests! 💗',
+          B:  'Makes Pyrex borosilicate lab glassware tough enough to handle high heat.',
+          C:  'The backbone of all organic chemistry—forming everything from DNA to diamonds!',
+          N:  'Makes up ~78% of Earth’s atmosphere and builds every amino acid in your body.',
+          O:  'Makes up ~21% of the air we breathe and ~65% of the human body by mass.',
+          Si: 'The heart of computer microchips, smartphones, quartz crystals, and glass.',
+          P:  'Powers your cells via ATP energy molecules and forms the backbone of DNA!',
+          S:  'Bright lemon-yellow crystals found near volcanoes—and behind garlic’s kick!',
+          K:  'Essential for nerve signals—and gives a dreamy Kuromi lilac flame in flame tests! 💜',
+          Ni: 'A silvery magnetic metal common in meteorites and stainless steel.',
+          Cu: 'Gives octopuses blue blood and turns fireworks a gorgeous blue-green! ✨',
+          Zn: 'Essential for your immune system and enzymes (plus its symbol Zn matches Zinia!).',
+          Ge: 'A lustrous metalloid semiconductor used in fiber optics and night-vision lenses.',
+          Y:  'Named after Ytterby, Sweden—used in white LEDs and pink-red laser crystals.',
+          In: 'So soft you can dent it with a fingernail, and bending it makes a high-pitched "tin cry"!',
+          Te: 'A rare metalloid named after Tellus (Earth)—paired with Cu it spells CuTe! 💗',
+          I:  'Sublimes into a dramatic Kuromi-purple vapor and keeps your thyroid healthy. 💜',
+          Cs: 'Ultra-accurate Cesium atomic clocks define the exact length of one second!',
+          Nd: 'Creates the strongest permanent magnets in the world (and tints glass soft violet!).',
+          Au: 'So malleable that one gram of gold can be hammered into a 1-square-meter sheet.',
+          Ra: 'Discovered by Marie & Pierre Curie—glowed an eerie faint blue in the dark.',
+          U:  'Named after planet Uranus; one of the heaviest naturally occurring elements.'
+        };
+
+        const ELEM_BY_SYM = {};
+        RAW_ELEMENTS.forEach(([num, sym, name, mass, cat]) => {
+          ELEM_BY_SYM[sym.toLowerCase()] = { num, sym, name, mass, cat };
+        });
+
+        const elemInput = document.getElementById('elem-input');
+        const elemTiles = document.getElementById('elem-tiles');
+        const elemDetailHead = document.getElementById('elem-detail-head');
+        const elemDetailMeta = document.getElementById('elem-detail-meta');
+        const elemDetailFact = document.getElementById('elem-detail-fact');
+        const elemPresetBtns = Array.from(document.querySelectorAll('.elem-preset-btn'));
+
+        /* Optimal DP Periodic Table Speller (maximizes real elements, prefers sleek 2-letter symbols) */
+        function spellWithElements(rawText) {
+          const clean = (rawText || '').replace(/[^a-zA-Z]/g, '');
+          const n = clean.length;
+          if (!n) return [];
+          const dp = new Array(n + 1);
+          dp[n] = { covered: 0, tiles: 0, items: [] };
+
+          for (let i = n - 1; i >= 0; i--) {
+            let best = null;
+            // Option 1: 2-letter element symbol
+            if (i + 2 <= n) {
+              const e2 = ELEM_BY_SYM[clean.slice(i, i + 2).toLowerCase()];
+              if (e2) {
+                const next = dp[i + 2];
+                best = { covered: next.covered + 2, tiles: next.tiles + 1, items: [e2, ...next.items] };
+              }
+            }
+            // Option 2: 1-letter element symbol
+            const e1 = ELEM_BY_SYM[clean[i].toLowerCase()];
+            if (e1) {
+              const next = dp[i + 1];
+              const cand = { covered: next.covered + 1, tiles: next.tiles + 1, items: [e1, ...next.items] };
+              if (!best || cand.covered > best.covered || (cand.covered === best.covered && cand.tiles < best.tiles)) {
+                best = cand;
+              }
+            }
+            // Fallback: sparkle letter tile if no real element matches at i
+            const nextSkip = dp[i + 1];
+            const skipCand = {
+              covered: nextSkip.covered,
+              tiles: nextSkip.tiles + 1,
+              items: [{ sparkle: true, sym: clean[i].toUpperCase() }, ...nextSkip.items]
+            };
+            if (!best || skipCand.covered > best.covered) {
+              best = skipCand;
+            }
+            dp[i] = best;
+          }
+          return dp[0].items;
+        }
+
+        function showElementDetail(el) {
+          if (!el || el.sparkle) return;
+          if (elemDetailHead) elemDetailHead.textContent = `${el.num} • ${el.name} (${el.sym})`;
+          if (elemDetailMeta) elemDetailMeta.textContent = `${CAT_LABELS[el.cat] || 'Element'} • ${el.mass} u`;
+          if (elemDetailFact) {
+            elemDetailFact.textContent = ELEM_FACTS[el.sym]
+              || `${el.name} is element #${el.num} on the Periodic Table, classified as a ${(CAT_LABELS[el.cat] || 'chemical element').toLowerCase()}.`;
+          }
+        }
+
+        function renderSpelledWord(word) {
+          if (!elemTiles) return;
+          const items = spellWithElements(word);
+          elemTiles.innerHTML = '';
+
+          if (!items.length) {
+            if (elemDetailHead) elemDetailHead.textContent = 'Type a word above! 🧪';
+            if (elemDetailMeta) elemDetailMeta.textContent = '118 Real Elements Ready';
+            if (elemDetailFact) elemDetailFact.textContent = 'Try CuTe, GeNiUS, SPICY, PHySiCs, or your own favorite word!';
+            return;
+          }
+
+          let firstReal = null;
+          items.forEach((item) => {
+            const tile = document.createElement('button');
+            tile.type = 'button';
+            if (item.sparkle) {
+              tile.className = 'elem-tile cat-sparkle';
+              tile.innerHTML = `<span class="elem-num">✨</span><span class="elem-sym">${item.sym}</span><span class="elem-name">cute</span>`;
+              tile.disabled = true;
+            } else {
+              tile.className = `elem-tile cat-${item.cat}`;
+              tile.innerHTML = `<span class="elem-num">${item.num}</span><span class="elem-sym">${item.sym}</span><span class="elem-name">${item.name}</span>`;
+              tile.addEventListener('click', (e) => {
+                e.stopPropagation();
+                playTinyPop();
+                elemTiles.querySelectorAll('.elem-tile').forEach((t) => t.classList.remove('is-selected'));
+                tile.classList.add('is-selected');
+                showElementDetail(item);
+              });
+              if (!firstReal) {
+                firstReal = { item, tile };
+              }
+            }
+            elemTiles.appendChild(tile);
+          });
+
+          if (firstReal) {
+            firstReal.tile.classList.add('is-selected');
+            showElementDetail(firstReal.item);
+          }
+        }
+
+        elemPresetBtns.forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            playTinyPop();
+            const w = btn.dataset.word || 'CuTe';
+            elemPresetBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+            if (elemInput) elemInput.value = w;
+            renderSpelledWord(w);
+          });
+        });
+
+        if (elemInput) {
+          elemInput.addEventListener('input', () => {
+            const val = elemInput.value;
+            elemPresetBtns.forEach((b) => b.classList.toggle('is-active', (b.dataset.word || '').toLowerCase() === val.trim().toLowerCase()));
+            renderSpelledWord(val);
+          });
+        }
+
+        renderSpelledWord('CuTe');
+
+        /* ====================================================================
+           3. SCIENCE GENIUS QUIZ & MIND-BLOWING FACT JAR
+           ==================================================================== */
+        const QUIZ_BANK = [
+          {
+            subject: '🧪 Spice Chemistry',
+            q: 'Why does cold milk calm down Mr. Noodles Korean Super Spicy way better than plain water?',
+            opts: ['Casein protein binds & washes away oily capsaicin', 'Milk freezes the spice molecules solid', 'Water adds more acid to the tongue', 'Milk neutralizes sodium chloride'],
+            ans: 0,
+            exp: 'Capsaicin is non-polar (oily), so water just spreads it around—while milk’s casein protein binds and sweeps it away! 🔥🥛'
+          },
+          {
+            subject: '🧪 Chemistry',
+            q: 'Which element burns with a vivid pink/magenta-crimson flame in a chemistry flame test?',
+            opts: ['Sodium (Na)', 'Lithium (Li)', 'Copper (Cu)', 'Barium (Ba)'],
+            ans: 1,
+            exp: 'Lithium (Li) emits a gorgeous bright pink-crimson glow! (Bonus: Potassium burns Kuromi lilac! 💗💜)'
+          },
+          {
+            subject: '⚡ Physics',
+            q: 'About how long does sunlight take to travel from the Sun to Earth?',
+            opts: ['8 seconds', '8 minutes 20 seconds', '1 hour 15 minutes', 'Instantaneous'],
+            ans: 1,
+            exp: 'Light travels at ~300,000 km/s across 150 million km—taking ~500 seconds (8 min 20 sec) to reach us! ☀️'
+          },
+          {
+            subject: '🧬 Biology',
+            q: 'Which organelle produces most of a cell’s ATP energy via cellular respiration?',
+            opts: ['Ribosome', 'Golgi apparatus', 'Mitochondria', 'Lysosome'],
+            ans: 2,
+            exp: 'Mitochondria convert glucose + oxygen into ATP—and even carry their own tiny ring of DNA! 🧬'
+          },
+          {
+            subject: '🌌 Space Science',
+            q: 'Extreme pressure deep inside which pair of planets is thought to make it rain diamonds?',
+            opts: ['Mercury & Venus', 'Mars & Jupiter', 'Uranus & Neptune', 'Earth & Pluto'],
+            ans: 2,
+            exp: 'Crushing pressure inside ice giants Uranus & Neptune splits methane into pure carbon diamond crystals! 💎'
+          },
+          {
+            subject: '🧪 Chemistry',
+            q: 'Why does solid ice float on top of liquid water?',
+            opts: ['Ice traps air bubbles only', 'Hydrogen bonds form an open crystal lattice that is less dense', 'Cold water pushes upward magnetically', 'Ice has a lower molar mass'],
+            ans: 1,
+            exp: 'Water molecules lock into a hexagonal hydrogen-bonded lattice with extra empty space, making ice ~9% less dense! ❄️'
+          },
+          {
+            subject: '🧬 Biology',
+            q: 'Which red-blood-cell type is the universal donor in emergency transfusions?',
+            opts: ['AB positive (AB+)', 'O negative (O−)', 'A negative (A−)', 'B positive (B+)'],
+            ans: 1,
+            exp: 'O− red blood cells carry no A, B, or Rh surface antigens, so they rarely trigger recipient immune attacks.'
+          },
+          {
+            subject: '🧪 Chemistry',
+            q: 'What is the exact pH of pure neutral water at 25°C?',
+            opts: ['0.0', '5.5', '7.0', '14.0'],
+            ans: 2,
+            exp: 'At 25°C, pure water has [H⁺] = [OH⁻] = 10⁻⁷ M, giving pH = −log₁₀(10⁻⁷) = 7.0!'
+          },
+          {
+            subject: '🧬 Biology',
+            q: 'What kind of bonds hold DNA’s complementary base pairs (A–T and G–C) together?',
+            opts: ['Hydrogen bonds', 'Ionic bonds', 'Metallic bonds', 'Peptide bonds'],
+            ans: 0,
+            exp: 'A–T pairs share 2 hydrogen bonds and G–C pairs share 3—strong enough to stabilize DNA, gentle enough to unzip! 🧬'
+          },
+          {
+            subject: '⚡ Physics',
+            q: 'Why do astronauts float inside the International Space Station?',
+            opts: ['There is zero gravity in orbit', 'The station and astronauts are in continuous free-fall around Earth', 'Magnets push them upward', 'Air pressure lifts them'],
+            ans: 1,
+            exp: 'Earth’s gravity at ISS altitude is still ~89% of surface gravity—they float because they’re constantly falling around Earth! 🚀'
+          },
+          {
+            subject: '🧪 Chemistry',
+            q: 'Which gas makes up roughly 78% of Earth’s dry atmosphere?',
+            opts: ['Oxygen (O₂)', 'Carbon dioxide (CO₂)', 'Nitrogen (N₂)', 'Argon (Ar)'],
+            ans: 2,
+            exp: 'Dry air is ~78% Nitrogen (N₂), ~21% Oxygen (O₂), ~0.93% Argon, and trace gases!'
+          },
+          {
+            subject: '🧬 Biology',
+            q: 'Which part of the human brain mainly coordinates balance and smooth muscle movement?',
+            opts: ['Cerebellum', 'Hippocampus', 'Amygdala', 'Hypothalamus'],
+            ans: 0,
+            exp: 'The cerebellum ("little brain") at the back of the skull packs over half of all neurons in the brain!'
+          },
+          {
+            subject: '⚡ Physics',
+            q: 'Through which of these does sound travel the FASTEST?',
+            opts: ['Outer space vacuum', 'Air at room temp', 'Liquid ocean water', 'Solid steel'],
+            ans: 3,
+            exp: 'Tightly packed atoms pass vibrations fastest: sound moves ~5,900 m/s in steel vs ~1,480 m/s in water and ~343 m/s in air!'
+          },
+          {
+            subject: '🧬 Biology',
+            q: 'Exposure to UVB sunlight helps human skin synthesize which essential vitamin?',
+            opts: ['Vitamin C', 'Vitamin D', 'Vitamin B12', 'Vitamin K'],
+            ans: 1,
+            exp: 'UVB rays trigger a photochemical reaction in skin that produces Vitamin D₃ for strong bones & immunity! ☀️'
+          }
+        ];
+
+        const SCIENCE_FACTS = [
+          '🔥 Capsaicin in spicy Korean noodles doesn’t actually burn your mouth—it activates TRPV1 heat-receptor proteins, tricking your brain into thinking your tongue is hot!',
+          '🐙 Octopuses have three hearts, nine brains, and blue blood powered by copper-based hemocyanin instead of iron.',
+          '🗼 Thermal expansion makes the iron Eiffel Tower grow up to 15 cm taller on hot summer days!',
+          '🍌 Bananas naturally contain tiny harmless traces of radioactive Potassium-40—scientists even joke about the "Banana Equivalent Dose".',
+          '🍯 Pure honey practically never spoils: archaeologists have found 3,000-year-old Egyptian honey that was still edible thanks to low moisture and acidic pH.',
+          '⭐ Nearly all the iron in your blood’s hemoglobin was forged inside ancient exploding stars (supernovae) billions of years ago!',
+          '🦋 Butterflies have chemoreceptors on their feet—meaning they literally taste flowers just by standing on them! 🌸',
+          '🌌 A single teaspoon of neutron star matter would weigh around a billion metric tons on Earth.',
+          '💧 Hot water can sometimes freeze faster than cold water under special conditions—a real physics mystery called the Mpemba effect.',
+          '🧬 If you uncoiled all the DNA inside every cell of your body and laid it end-to-end, it would stretch past Pluto and back!'
+        ];
+
+        const STORAGE_QUIZ_BEST = 'zinia_sci_quiz_best_v1';
+        const quizSubjectEl = document.getElementById('quiz-subject');
+        const quizStreakEl = document.getElementById('quiz-streak');
+        const quizQuestionEl = document.getElementById('quiz-question');
+        const quizOptionsEl = document.getElementById('quiz-options');
+        const quizExplainEl = document.getElementById('quiz-explain');
+        const quizNextBtn = document.getElementById('quiz-next-btn');
+        const sciFactText = document.getElementById('sci-fact-text');
+        const sciFactBtn = document.getElementById('sci-fact-btn');
+
+        let quizIdx = 0;
+        let quizStreak = 0;
+        let quizBest = 0;
+        let factIdx = 0;
+
+        try {
+          quizBest = parseInt(window.localStorage.getItem(STORAGE_QUIZ_BEST) || '0', 10) || 0;
+        } catch (e) {}
+
+        function renderQuizQuestion() {
+          const item = QUIZ_BANK[quizIdx % QUIZ_BANK.length];
+          if (quizSubjectEl) quizSubjectEl.textContent = item.subject;
+          if (quizStreakEl) quizStreakEl.textContent = `🔥 Streak ${quizStreak} • Best ${quizBest}`;
+          if (quizQuestionEl) quizQuestionEl.textContent = item.q;
+          if (quizExplainEl) {
+            quizExplainEl.classList.remove('is-shown');
+            quizExplainEl.textContent = '';
+          }
+          if (quizNextBtn) quizNextBtn.classList.remove('is-shown');
+          if (!quizOptionsEl) return;
+
+          quizOptionsEl.innerHTML = '';
+          item.opts.forEach((optText, i) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'quiz-opt';
+            btn.textContent = `${['A', 'B', 'C', 'D'][i]}. ${optText}`;
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const allBtns = quizOptionsEl.querySelectorAll('.quiz-opt');
+              allBtns.forEach((b, bi) => {
+                b.disabled = true;
+                if (bi === item.ans) b.classList.add('is-correct');
+              });
+
+              if (i === item.ans) {
+                quizStreak += 1;
+                if (quizStreak > quizBest) {
+                  quizBest = quizStreak;
+                  try { window.localStorage.setItem(STORAGE_QUIZ_BEST, String(quizBest)); } catch (err) {}
+                }
+                playTinyPop();
+                navigator.vibrate?.(18);
+                if (quizExplainEl) quizExplainEl.textContent = `✨ Genius Zinia! ${item.exp}`;
+                if (quizStreak > 0 && quizStreak % 3 === 0) {
+                  launchConfettiBurst(34);
+                  showToast(`Dr. Zinia ${quizStreak}-in-a-row streak!! 🧬✨`);
+                }
+              } else {
+                btn.classList.add('is-wrong');
+                quizStreak = 0;
+                playTinyPop();
+                if (quizExplainEl) quizExplainEl.textContent = `💗 Close! ${item.exp}`;
+              }
+
+              if (quizStreakEl) quizStreakEl.textContent = `🔥 Streak ${quizStreak} • Best ${quizBest}`;
+              if (quizExplainEl) quizExplainEl.classList.add('is-shown');
+              if (quizNextBtn) quizNextBtn.classList.add('is-shown');
+            });
+            quizOptionsEl.appendChild(btn);
+          });
+        }
+
+        if (quizNextBtn) {
+          quizNextBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            playTinyPop();
+            quizIdx = (quizIdx + 1) % QUIZ_BANK.length;
+            renderQuizQuestion();
+          });
+        }
+
+        if (sciFactText) sciFactText.textContent = SCIENCE_FACTS[0];
+        if (sciFactBtn) {
+          sciFactBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            playTinyPop();
+            factIdx = (factIdx + 1) % SCIENCE_FACTS.length;
+            if (sciFactText) sciFactText.textContent = SCIENCE_FACTS[factIdx];
+          });
+        }
+
+        renderQuizQuestion();
+
+        /* ====================================================================
+           4. POCKET FORMULA & CONSTANTS FLASHCARDS (Physics / Chem / Bio)
+           ==================================================================== */
+        const FORMULAS = {
+          physics: [
+            { name: "Newton's 2nd Law", eq: 'F = m · a', tip: 'Force (N) = mass (kg) × acceleration (m/s²).' },
+            { name: 'Kinetic Energy', eq: 'KE = ½mv²', tip: 'Measured in Joules (J). Doubling speed quadruples KE!' },
+            { name: "Ohm's Law", eq: 'V = I · R', tip: 'Voltage (V) = Current (A) × Resistance (Ω).' },
+            { name: 'Wave Speed', eq: 'v = f · λ', tip: 'Speed = frequency (Hz) × wavelength (m).' },
+            { name: 'Kinematics', eq: 'v = u + at', tip: 'Also s = ut + ½at² for constant acceleration.' },
+            { name: 'Speed of Light', eq: 'c ≈ 3.00×10⁸ m/s', tip: 'Universal speed limit in vacuum (exact: 299,792,458 m/s).' }
+          ],
+          chem: [
+            { name: 'Ideal Gas Law', eq: 'PV = nRT', tip: 'R = 8.314 J/(mol·K) or 0.0821 L·atm/(mol·K).' },
+            { name: 'Moles Formula', eq: 'n = m / M', tip: 'Moles (mol) = sample mass (g) ÷ molar mass (g/mol).' },
+            { name: "Avogadro's #", eq: '6.022 × 10²³', tip: 'Number of atoms or molecules in 1 mole (Nₐ).' },
+            { name: 'pH Scale', eq: 'pH = −log[H⁺]', tip: '< 7 acidic • 7 neutral • > 7 basic (at 25°C).' },
+            { name: 'Dilution Law', eq: 'M₁V₁ = M₂V₂', tip: 'Total moles of solute stay constant when diluting!' },
+            { name: 'Photon Energy', eq: 'E = h · f', tip: 'Planck’s constant h = 6.626 × 10⁻³⁴ J·s.' }
+          ],
+          bio: [
+            { name: 'Photosynthesis', eq: '6CO₂+6H₂O → C₆H₁₂O₆+6O₂', tip: 'Happens in chloroplasts using light energy.' },
+            { name: 'Cell Respiration', eq: 'Glucose+O₂ → CO₂+H₂O+ATP', tip: 'Runs in mitochondria to fuel every living cell!' },
+            { name: 'DNA Base Pairs', eq: 'A = T  •  G ≡ C', tip: 'A–T has 2 H-bonds; G–C has 3 (stronger!).' },
+            { name: 'Mitosis Order', eq: 'P → M → A → T', tip: 'Prophase, Metaphase, Anaphase, Telophase.' },
+            { name: 'Central Dogma', eq: 'DNA → RNA → Protein', tip: 'Transcription makes mRNA; Translation builds proteins.' },
+            { name: 'Osmosis Rule', eq: 'High Ψ → Low Ψ', tip: 'Water diffuses across a membrane toward higher solute concentration.' }
+          ]
+        };
+
+        const formulaCatBtns = Array.from(document.querySelectorAll('.pomo-mode-btn[data-formula-cat]'));
+        const formulaGrid = document.getElementById('formula-grid');
+
+        function renderFormulas(cat) {
+          if (!formulaGrid) return;
+          const list = FORMULAS[cat] || FORMULAS.physics;
+          formulaGrid.innerHTML = '';
+          list.forEach((f) => {
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'formula-card';
+            card.innerHTML = `<p class="formula-name">${f.name}</p><p class="formula-eq">${f.eq}</p><p class="formula-tap">tap for tip</p><div class="formula-tip">${f.tip}</div>`;
+            card.addEventListener('click', (e) => {
+              e.stopPropagation();
+              playTinyPop();
+              card.classList.toggle('is-open');
+            });
+            formulaGrid.appendChild(card);
+          });
+        }
+
+        formulaCatBtns.forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            playTinyPop();
+            const cat = btn.dataset.formulaCat || 'physics';
+            formulaCatBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+            renderFormulas(cat);
+          });
+        });
+
+        renderFormulas('physics');
       })();
 
       // Boot ambient hearts on load
