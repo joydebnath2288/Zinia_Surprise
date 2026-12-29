@@ -2186,9 +2186,9 @@
 
     .quick-nav {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-      padding: 6px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+      padding: 5px;
       background: var(--surface);
       border: 2px solid #ffc2d4;
       border-radius: 999px;
@@ -2198,20 +2198,23 @@
     }
 
     .quick-nav-btn {
+      min-width: 0;
       border: 1.5px solid transparent;
       background: linear-gradient(180deg, #fff8fb 0%, #ffe8f1 100%);
       color: var(--text-plum);
       border-radius: 999px;
-      padding: 8px 4px;
+      padding: 8px 2px;
       font-family: 'Fredoka', sans-serif;
-      font-size: 0.74rem;
+      font-size: 0.67rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 2px;
       cursor: pointer;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
 
@@ -2559,6 +2562,300 @@
     .science-portal-btn:active {
       transform: scale(0.96);
     }
+
+    /* ==========================================================================
+       4H. THE ZINIA AWARDS 2026 (Red-Carpet Gala + 8 Distinct Award Cards)
+       ========================================================================== */
+    .awards-gala-card {
+      background: linear-gradient(180deg, rgba(255, 251, 245, 0.97) 0%, rgba(255, 238, 247, 0.96) 100%);
+      border: 2.5px solid #f6c453;
+      box-shadow: 0 16px 38px rgba(255, 77, 141, 0.18), 0 0 0 3px rgba(255, 224, 130, 0.35);
+      padding: 22px 15px 20px;
+    }
+
+    .gala-header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .gala-kicker {
+      display: inline-block;
+      background: linear-gradient(135deg, #fff3c4 0%, #ffe082 100%);
+      color: #7c4a03;
+      border: 1.5px solid #f59e0b;
+      border-radius: 999px;
+      padding: 4px 13px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.2);
+    }
+
+    .gala-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.72rem;
+      color: var(--accent-hot);
+      margin: 0 0 4px;
+      line-height: 1.2;
+      text-shadow: 0 2px 0 #ffffff, 0 5px 14px rgba(255, 77, 141, 0.22);
+    }
+
+    .gala-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 2px dashed #f6c453;
+      border-radius: 999px;
+      padding: 4px 13px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #8a5200;
+      margin-top: 4px;
+    }
+
+    .awards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .award-card {
+      position: relative;
+      border-radius: 20px;
+      padding: 14px 13px 13px;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 8px 20px rgba(89, 41, 65, 0.11);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+      overflow: hidden;
+    }
+
+    .award-card:active {
+      transform: scale(0.985);
+    }
+
+    .award-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .award-sticker {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .award-card.is-accepted .award-sticker {
+      transform: scale(1.08) rotate(-5deg);
+    }
+
+    .award-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .award-cat-pill {
+      display: inline-block;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.45px;
+      text-transform: uppercase;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    .award-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.22;
+      margin: 0 0 5px;
+      color: var(--text-plum);
+    }
+
+    .award-desc {
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.5;
+      margin: 0;
+      color: var(--text-soft);
+    }
+
+    .award-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1.5px dashed rgba(89, 41, 65, 0.14);
+    }
+
+    .award-winner-tag {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .award-accept-btn {
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ff7aa2 0%, #ff4d8d 100%);
+      box-shadow: 0 4px 10px rgba(255, 77, 141, 0.25);
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.2s ease;
+    }
+
+    .award-accept-btn:active { transform: scale(0.93); }
+
+    .award-card.is-accepted .award-accept-btn {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.32);
+    }
+
+    /* 8 Distinct Per-Award Visual Identities */
+    .aw-1 {
+      background: linear-gradient(145deg, #fff0f5 0%, #ffd6e6 100%);
+      border-color: #ff8fab;
+    }
+    .aw-1 .award-cat-pill { color: #be123c; border: 1.5px solid #fda4af; }
+
+    .aw-2 {
+      background: linear-gradient(145deg, #f8f2ff 0%, #e9d5ff 100%);
+      border-color: #c084fc;
+    }
+    .aw-2 .award-cat-pill { color: #6b21a8; border: 1.5px solid #d8b4fe; }
+    .aw-2 .award-accept-btn { background: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%); }
+
+    .aw-3 {
+      background: linear-gradient(145deg, #fff4f1 0%, #ffd8d1 100%);
+      border-color: #fb7185;
+    }
+    .aw-3 .award-cat-pill { color: #b91c1c; border: 1.5px solid #fca5a5; }
+    .aw-3 .award-accept-btn { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+
+    .aw-4 {
+      background: linear-gradient(145deg, #fff7fb 0%, #ffe0f0 55%, #fef3c7 100%);
+      border-color: #f9a8d4;
+    }
+    .aw-4 .award-cat-pill { color: #9d174d; border: 1.5px solid #f9a8d4; }
+
+    .aw-5 {
+      background: linear-gradient(145deg, #fffdf0 0%, #fef0c7 100%);
+      border-color: #fbbf24;
+    }
+    .aw-5 .award-cat-pill { color: #92400e; border: 1.5px solid #fcd34d; }
+    .aw-5 .award-accept-btn { background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); }
+
+    .aw-6 {
+      background: linear-gradient(145deg, #f0f7ff 0%, #dbeafe 60%, #f3e8ff 100%);
+      border-color: #93c5fd;
+    }
+    .aw-6 .award-cat-pill { color: #1d4ed8; border: 1.5px solid #93c5fd; }
+    .aw-6 .award-accept-btn { background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); }
+
+    .aw-7 {
+      background: linear-gradient(145deg, #fff9f5 0%, #ffe4ec 100%);
+      border-color: #ffb3c6;
+    }
+    .aw-7 .award-cat-pill { color: #be185d; border: 1.5px solid #fbcfe8; }
+
+    /* AWARD 8 GRAND FINALE SPOTLIGHT: THE SAFETY PIN ENGINEER OF THE YEAR! */
+    .aw-8 {
+      background-color: #fff9eb;
+      background-image:
+        linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px),
+        linear-gradient(150deg, rgba(255, 248, 220, 0.94) 0%, rgba(255, 224, 240, 0.94) 55%, rgba(233, 213, 255, 0.94) 100%);
+      background-size: 16px 16px, 16px 16px, 100% 100%;
+      border: 3px solid #f59e0b;
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.28), inset 0 0 0 2px #ffffff;
+      padding: 16px 14px 15px;
+    }
+
+    .aw-8-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #f59e0b 0%, #ff4d8d 100%);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+      margin-bottom: 10px;
+    }
+
+    .aw-8 .award-sticker {
+      width: 84px;
+      height: 84px;
+      animation: pinFloat 2.8s ease-in-out infinite;
+    }
+
+    @keyframes pinFloat {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50%      { transform: translateY(-5px) rotate(4deg); }
+    }
+
+    .aw-8 .award-name {
+      font-size: 1.04rem;
+      color: #7c2d12;
+    }
+
+    .aw-8-stamp {
+      display: inline-block;
+      margin-top: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px dashed #dc2626;
+      color: #b91c1c;
+      border-radius: 10px;
+      padding: 3px 9px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      transform: rotate(-1.5deg);
+    }
+
+    .aw-8 .award-accept-btn {
+      background: linear-gradient(135deg, #f59e0b 0%, #ff4d8d 100%);
+      padding: 6px 15px;
+      box-shadow: 0 5px 14px rgba(245, 158, 11, 0.38);
+    }
+
+    .gala-sweep-banner {
+      display: none;
+      margin-top: 13px;
+      background: linear-gradient(135deg, #fef08a 0%, #fbcfe8 50%, #e9d5ff 100%);
+      border: 2.5px solid #ffffff;
+      border-radius: 18px;
+      padding: 11px 14px;
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #592941;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25);
+    }
+
+    .gala-sweep-banner.is-shown { display: block; }
 
     /* ==========================================================================
        6. KUROMI NIGHT DARK THEME ([data-theme="dark"])
@@ -3085,6 +3382,76 @@
       border-color: rgba(255, 224, 240, 0.85);
     }
 
+    /* Dark Mode: The Zinia Awards 2026 Velvet & Gold Gala */
+    [data-theme="dark"] .awards-gala-card {
+      background: linear-gradient(180deg, rgba(42, 23, 62, 0.97) 0%, rgba(27, 14, 44, 0.97) 100%);
+      border-color: #fbbf24;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5), 0 0 18px rgba(251, 191, 36, 0.2);
+    }
+
+    [data-theme="dark"] .gala-kicker {
+      background: linear-gradient(135deg, #52340a 0%, #78480d 100%);
+      color: #fde68a;
+      border-color: #fbbf24;
+    }
+
+    [data-theme="dark"] .gala-title {
+      color: #ff85bf;
+      text-shadow: 0 2px 0 #1f1030, 0 0 16px rgba(255, 117, 181, 0.42);
+    }
+
+    [data-theme="dark"] .gala-counter {
+      background: #241438;
+      border-color: #fbbf24;
+      color: #fde68a;
+    }
+
+    [data-theme="dark"] .award-name { color: #fce7f3; }
+    [data-theme="dark"] .award-desc { color: #dfd0eb; }
+    [data-theme="dark"] .award-foot { border-top-color: rgba(255, 255, 255, 0.14); }
+    [data-theme="dark"] .award-cat-pill { background: rgba(20, 10, 34, 0.72); }
+
+    [data-theme="dark"] .aw-1 { background: linear-gradient(145deg, #4a1c36 0%, #341328 100%); border-color: #ff6aa8; }
+    [data-theme="dark"] .aw-1 .award-cat-pill { color: #fda4af; }
+
+    [data-theme="dark"] .aw-2 { background: linear-gradient(145deg, #391f59 0%, #271440 100%); border-color: #c084fc; }
+    [data-theme="dark"] .aw-2 .award-cat-pill { color: #e9d5ff; }
+
+    [data-theme="dark"] .aw-3 { background: linear-gradient(145deg, #4f1d24 0%, #36121a 100%); border-color: #fb7185; }
+    [data-theme="dark"] .aw-3 .award-cat-pill { color: #fecaca; }
+
+    [data-theme="dark"] .aw-4 { background: linear-gradient(145deg, #4b1d45 0%, #3a1a42 100%); border-color: #f472b6; }
+    [data-theme="dark"] .aw-4 .award-cat-pill { color: #fbcfe8; }
+
+    [data-theme="dark"] .aw-5 { background: linear-gradient(145deg, #4a3313 0%, #36220c 100%); border-color: #fbbf24; }
+    [data-theme="dark"] .aw-5 .award-cat-pill { color: #fde68a; }
+
+    [data-theme="dark"] .aw-6 { background: linear-gradient(145deg, #1d2d57 0%, #241b4b 100%); border-color: #60a5fa; }
+    [data-theme="dark"] .aw-6 .award-cat-pill { color: #bfdbfe; }
+
+    [data-theme="dark"] .aw-7 { background: linear-gradient(145deg, #47213a 0%, #33172b 100%); border-color: #ff8fc1; }
+    [data-theme="dark"] .aw-7 .award-cat-pill { color: #fbcfe8; }
+
+    [data-theme="dark"] .aw-8 {
+      background-color: #271a42;
+      background-image:
+        linear-gradient(rgba(147, 197, 253, 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(147, 197, 253, 0.16) 1px, transparent 1px),
+        linear-gradient(150deg, rgba(66, 38, 16, 0.85) 0%, rgba(69, 25, 62, 0.9) 55%, rgba(37, 22, 68, 0.92) 100%);
+      background-size: 16px 16px, 16px 16px, 100% 100%;
+      border-color: #fbbf24;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45), 0 0 18px rgba(251, 191, 36, 0.25);
+    }
+
+    [data-theme="dark"] .aw-8 .award-name { color: #fde68a; }
+    [data-theme="dark"] .aw-8-stamp { background: rgba(25, 13, 39, 0.85); color: #fda4af; border-color: #fb7185; }
+
+    [data-theme="dark"] .gala-sweep-banner {
+      background: linear-gradient(135deg, #54370e 0%, #632258 50%, #3c1f63 100%);
+      border-color: #fbbf24;
+      color: #fef3c7;
+    }
+
     /* Reduced motion accessibility */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -3274,6 +3641,179 @@
         <path d="M36 72 Q41 67 46 72 Q51 67 56 72 Q61 67 64 72" fill="none" stroke="#ff7b29" stroke-width="3" stroke-linecap="round" />
         <path d="M39 73 Q45 69 51 73 Q57 69 61 73" fill="none" stroke="#ffd166" stroke-width="1.8" stroke-linecap="round" />
       </g>
+
+      <!-- 8. AWARD 1: DRAMA QUEEN MASKS & GOLD STAR -->
+      <g id="svg-aw-drama" filter="url(#diecut)">
+        <!-- Back Dramatic Plum Mask -->
+        <g transform="translate(62, 54) rotate(12)">
+          <path d="M-20 -18 C-8 -22 8 -22 20 -18 L18 4 C16 19 6 25 0 26 C-6 25 -16 19 -18 4 Z" fill="#6d28d9" stroke="#3b0764" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="M-11 -4 L-4 -1 M11 -4 L4 -1" stroke="#f5d0fe" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M-7 12 Q0 6 7 12" fill="none" stroke="#f5d0fe" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M10 3 Q13 9 10 12 Q7 9 10 3 Z" fill="#93c5fd" />
+        </g>
+        <!-- Front Happy Pink/Gold Comedy Mask -->
+        <g transform="translate(38, 48) rotate(-10)">
+          <path d="M-21 -19 C-8 -23 8 -23 21 -19 L19 4 C17 19 6 25 0 26 C-6 25 -17 19 -19 4 Z" fill="#ff7aa2" stroke="#592941" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="M-12 -3 Q-8 -8 -4 -3 M4 -3 Q8 -8 12 -3" fill="none" stroke="#592941" stroke-width="2.3" stroke-linecap="round" />
+          <path d="M-9 7 Q0 16 9 7 Z" fill="#ffffff" stroke="#592941" stroke-width="1.8" stroke-linejoin="round" />
+          <ellipse cx="-12" cy="4" rx="3.4" ry="2" fill="#ffd6e8" opacity="0.9" />
+          <ellipse cx="12" cy="4" rx="3.4" ry="2" fill="#ffd6e8" opacity="0.9" />
+        </g>
+        <!-- Golden Oscar Star -->
+        <path d="M52 10 L55 18 L63 18 L57 23 L59 31 L52 26 L45 31 L47 23 L41 18 L49 18 Z" fill="#ffd166" stroke="#78350f" stroke-width="1.8" stroke-linejoin="round" />
+      </g>
+
+      <!-- 9. AWARD 2: 5-SECOND MOOD SWING ROLLERCOASTER -->
+      <g id="svg-aw-mood" filter="url(#diecut)">
+        <!-- Track Curve -->
+        <path d="M12 72 Q28 40 48 64 Q68 86 88 38" fill="none" stroke="#7e22ce" stroke-width="5" stroke-linecap="round" />
+        <path d="M12 72 Q28 40 48 64 Q68 86 88 38" fill="none" stroke="#f5d0fe" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 5" />
+        <!-- 10:00 Happy Sun/Face -->
+        <circle cx="24" cy="40" r="14" fill="#ffd166" stroke="#592941" stroke-width="2.2" />
+        <circle cx="19" cy="39" r="1.8" fill="#592941" /><circle cx="29" cy="39" r="1.8" fill="#592941" />
+        <path d="M20 44 Q24 48 28 44" fill="none" stroke="#592941" stroke-width="2" stroke-linecap="round" />
+        <!-- 10:01 Spicy Grumpy Face -->
+        <circle cx="52" cy="50" r="15" fill="#ff5c8a" stroke="#592941" stroke-width="2.2" />
+        <path d="M45 46 L50 48 M59 46 L54 48" stroke="#592941" stroke-width="2" stroke-linecap="round" />
+        <circle cx="47.5" cy="51" r="1.7" fill="#592941" /><circle cx="56.5" cy="51" r="1.7" fill="#592941" />
+        <path d="M48 57 Q52 54 56 57" fill="none" stroke="#592941" stroke-width="2" stroke-linecap="round" />
+        <!-- 10:02 Laughing Lilac Face -->
+        <circle cx="77" cy="30" r="14" fill="#d8b4fe" stroke="#3d294f" stroke-width="2.2" />
+        <path d="M71 29 Q73.5 26 76 29 M78 29 Q80.5 26 83 29" fill="none" stroke="#3d294f" stroke-width="1.9" stroke-linecap="round" />
+        <path d="M73 34 Q77 39 81 34 Z" fill="#ffffff" stroke="#3d294f" stroke-width="1.5" />
+      </g>
+
+      <!-- 10. AWARD 3: NOODLE KINGDOM ROYALTY CROWNED BOWL -->
+      <g id="svg-aw-noodle" filter="url(#diecut)">
+        <!-- Royal Gold Crown on Top -->
+        <path d="M32 34 L36 17 L45 26 L50 13 L55 26 L64 17 L68 34 Z" fill="#ffd166" stroke="#78350f" stroke-width="2.2" stroke-linejoin="round" />
+        <circle cx="50" cy="27" r="2.6" fill="#ff4d8d" />
+        <circle cx="39" cy="29" r="2" fill="#d8b4fe" />
+        <circle cx="61" cy="29" r="2" fill="#d8b4fe" />
+        <!-- Chopsticks & Golden Noodles -->
+        <path d="M58 46 L86 35 M60 51 L88 40" stroke="#92400e" stroke-width="3" stroke-linecap="round" />
+        <ellipse cx="50" cy="52" rx="30" ry="10" fill="#ff8c42" stroke="#592941" stroke-width="2.2" />
+        <path d="M30 51 Q37 43 44 51 Q51 43 58 51 Q65 43 70 51" fill="none" stroke="#ffd166" stroke-width="3.6" stroke-linecap="round" />
+        <!-- Royal Red-Pink Bowl -->
+        <path d="M20 52 C20 75 32 85 50 85 C68 85 80 75 80 52 Q50 61 20 52 Z" fill="#ef4444" stroke="#592941" stroke-width="2.4" />
+        <path d="M24 58 Q50 66 76 58" fill="none" stroke="#ffd166" stroke-width="2.8" stroke-linecap="round" />
+        <circle cx="41" cy="70" r="2.4" fill="#ffffff" /><circle cx="59" cy="70" r="2.4" fill="#ffffff" />
+        <path d="M46 72 Q50 76 54 72" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+      </g>
+
+      <!-- 11. AWARD 4: POCKET-SIZED PRINCESS TIARA -->
+      <g id="svg-aw-princess" filter="url(#diecut)">
+        <!-- Sparkles -->
+        <path d="M22 24 L24 29 L29 31 L24 33 L22 38 L20 33 L15 31 L20 29 Z" fill="#ffd166" />
+        <path d="M78 20 L80 25 L85 27 L80 29 L78 34 L76 29 L71 27 L76 25 Z" fill="#ff7aa2" />
+        <!-- Princess Crown -->
+        <path d="M18 68 L14 34 L34 50 L50 22 L66 50 L86 34 L82 68 Z" fill="#ffd166" stroke="#78350f" stroke-width="2.6" stroke-linejoin="round" />
+        <rect x="18" y="66" width="64" height="11" rx="5" fill="#ff7aa2" stroke="#592941" stroke-width="2.4" />
+        <!-- Tiara Jewels -->
+        <circle cx="14" cy="32" r="4.5" fill="#ff8fab" stroke="#592941" stroke-width="2" />
+        <circle cx="50" cy="20" r="5.5" fill="#ff4d8d" stroke="#592941" stroke-width="2" />
+        <circle cx="86" cy="32" r="4.5" fill="#ff8fab" stroke="#592941" stroke-width="2" />
+        <!-- Center Heart Gem -->
+        <path d="M50 61 C50 61 40 54 40 48 C40 44 44 42 47 44 C48.5 45 49.5 46.5 50 47.5 C50.5 46.5 51.5 45 53 44 C56 42 60 44 60 48 C60 54 50 61 50 61 Z" fill="#ff4d8d" stroke="#592941" stroke-width="1.8" />
+      </g>
+
+      <!-- 12. AWARD 5: MILLION-DOLLAR SMILE SUNSHINE -->
+      <g id="svg-aw-smile" filter="url(#diecut)">
+        <!-- Radiant Rays -->
+        <g stroke="#f59e0b" stroke-width="5" stroke-linecap="round">
+          <line x1="50" y1="10" x2="50" y2="20" /><line x1="50" y1="80" x2="50" y2="90" />
+          <line x1="10" y1="50" x2="20" y2="50" /><line x1="80" y1="50" x2="90" y2="50" />
+          <line x1="21" y1="21" x2="28" y2="28" /><line x1="72" y1="72" x2="79" y2="79" />
+          <line x1="79" y1="21" x2="72" y2="28" /><line x1="28" y1="72" x2="21" y2="79" />
+        </g>
+        <!-- Sun Face -->
+        <circle cx="50" cy="50" r="26" fill="#ffd166" stroke="#78350f" stroke-width="2.6" />
+        <path d="M36 46 Q40 41 44 46 M56 46 Q60 41 64 46" fill="none" stroke="#592941" stroke-width="2.6" stroke-linecap="round" />
+        <ellipse cx="33" cy="54" rx="5.5" ry="3.2" fill="#ff7aa2" opacity="0.7" />
+        <ellipse cx="67" cy="54" rx="5.5" ry="3.2" fill="#ff7aa2" opacity="0.7" />
+        <path d="M39 56 Q50 67 61 56 Z" fill="#ffffff" stroke="#592941" stroke-width="2" stroke-linejoin="round" />
+      </g>
+
+      <!-- 13. AWARD 6: PODCAST STUDIO MICROPHONE -->
+      <g id="svg-aw-podcast" filter="url(#diecut)">
+        <!-- Soundwaves -->
+        <path d="M22 34 Q14 44 22 54 M14 28 Q3 44 14 60" fill="none" stroke="#6366f1" stroke-width="2.8" stroke-linecap="round" />
+        <path d="M78 34 Q86 44 78 54 M86 28 Q97 44 86 60" fill="none" stroke="#ff4d8d" stroke-width="2.8" stroke-linecap="round" />
+        <!-- Mic Stand -->
+        <path d="M32 48 C32 62 40 68 50 68 C60 68 68 62 68 48" fill="none" stroke="#592941" stroke-width="3.4" stroke-linecap="round" />
+        <line x1="50" y1="68" x2="50" y2="82" stroke="#592941" stroke-width="3.6" stroke-linecap="round" />
+        <rect x="34" y="80" width="32" height="7" rx="3.5" fill="#ff7aa2" stroke="#592941" stroke-width="2.2" />
+        <!-- Retro Mic Capsule -->
+        <rect x="37" y="18" width="26" height="40" rx="13" fill="#ff9ebb" stroke="#592941" stroke-width="2.5" />
+        <path d="M39 28 H61 M38 35 H62 M38 42 H62" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.9" />
+        <circle cx="44" cy="49" r="2" fill="#592941" /><circle cx="56" cy="49" r="2" fill="#592941" />
+        <path d="M47 51 Q50 54 53 51" fill="none" stroke="#592941" stroke-width="1.8" stroke-linecap="round" />
+      </g>
+
+      <!-- 14. AWARD 7: CUTEST HUMAN BEING TEDDY BEAR -->
+      <g id="svg-aw-cutest" filter="url(#diecut)">
+        <!-- Round Teddy Ears -->
+        <circle cx="28" cy="28" r="12" fill="#e6a87c" stroke="#592941" stroke-width="2.4" />
+        <circle cx="28" cy="28" r="6" fill="#ffb3c6" />
+        <circle cx="72" cy="28" r="12" fill="#e6a87c" stroke="#592941" stroke-width="2.4" />
+        <circle cx="72" cy="28" r="6" fill="#ffb3c6" />
+        <!-- Teddy Head -->
+        <circle cx="50" cy="48" r="27" fill="#e6a87c" stroke="#592941" stroke-width="2.5" />
+        <ellipse cx="50" cy="54" rx="11" ry="8.5" fill="#fff5eb" />
+        <circle cx="39" cy="44" r="3" fill="#3a232e" /><circle cx="61" cy="44" r="3" fill="#3a232e" />
+        <circle cx="40" cy="43" r="1" fill="#ffffff" /><circle cx="62" cy="43" r="1" fill="#ffffff" />
+        <ellipse cx="32" cy="51" rx="4.8" ry="2.8" fill="#ff8fab" opacity="0.7" />
+        <ellipse cx="68" cy="51" rx="4.8" ry="2.8" fill="#ff8fab" opacity="0.7" />
+        <ellipse cx="50" cy="51" rx="3.5" ry="2.4" fill="#592941" />
+        <path d="M46 56 Q50 59.5 54 56" fill="none" stroke="#592941" stroke-width="2" stroke-linecap="round" />
+        <!-- Hugging Pink Heart -->
+        <path d="M50 88 C50 88 32 77 32 67 C32 61 37 58 42 60 C46 61.5 48.5 64 50 66 C51.5 64 54 61.5 58 60 C63 58 68 61 68 67 C68 77 50 88 50 88 Z" fill="#ff4d8d" stroke="#592941" stroke-width="2.2" />
+      </g>
+
+      <!-- 15. AWARD 8 (ICONIC INSIDE JOKE!): KAWAII SAFETY PIN ENGINEER -->
+      <g id="svg-aw-safetypin" filter="url(#diecut)">
+        <!-- Retired Button Peek Behind (Funny Inside Joke!) -->
+        <g transform="translate(76, 74) rotate(15)" opacity="0.88">
+          <circle cx="0" cy="0" r="11" fill="#fde68a" stroke="#78350f" stroke-width="2" />
+          <circle cx="-3" cy="-3" r="1.6" fill="#78350f" /><circle cx="3" cy="-3" r="1.6" fill="#78350f" />
+          <circle cx="-3" cy="3" r="1.6" fill="#78350f" /><circle cx="3" cy="3" r="1.6" fill="#78350f" />
+          <line x1="-10" y1="-10" x2="10" y2="10" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round" />
+        </g>
+
+        <!-- Gleaming Sparkles -->
+        <path d="M18 24 L20 29 L25 31 L20 33 L18 38 L16 33 L11 31 L16 29 Z" fill="#ffd166" />
+        <path d="M84 26 L86 30 L90 32 L86 34 L84 38 L82 34 L78 32 L82 30 Z" fill="#ff4d8d" />
+
+        <!-- Hero Tilted Kawaii Safety Pin -->
+        <g transform="translate(47, 50) rotate(-32)">
+          <!-- Metallic Wire Loop & Shaft -->
+          <path d="M-24 -7 L24 -11 C34 -12 36 8 24 10 L-24 10" fill="none" stroke="#475569" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M-24 -7 L24 -11 C34 -12 36 8 24 10 L-24 10" fill="none" stroke="#e2e8f0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Metallic Highlight Line -->
+          <path d="M-18 -7.5 L20 -10.5" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" />
+
+          <!-- Bottom Spring Coil Ring -->
+          <circle cx="28" cy="-0.5" r="8.5" fill="#cbd5e1" stroke="#334155" stroke-width="2.6" />
+          <circle cx="28" cy="-0.5" r="3.6" fill="#fff9eb" stroke="#334155" stroke-width="1.8" />
+
+          <!-- Iconic Safety Pin Clasp Head (Golden-Silver with Cute Face!) -->
+          <path d="M-36 -13 L-14 -15 C-9 -15 -8 -8 -8 0 C-8 10 -10 15 -16 15 L-35 13 C-41 12 -42 -12 -36 -13 Z" fill="#ffd166" stroke="#592941" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M-33 -9 L-15 -10.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.85" />
+          <!-- Kawaii Proud Face on Clasp Head! -->
+          <circle cx="-27" cy="-1.5" r="2.2" fill="#3a232e" />
+          <circle cx="-17" cy="-1.5" r="2.2" fill="#3a232e" />
+          <ellipse cx="-30.5" cy="3" rx="3" ry="1.8" fill="#ff7aa2" opacity="0.8" />
+          <ellipse cx="-13.5" cy="3" rx="3" ry="1.8" fill="#ff7aa2" opacity="0.8" />
+          <path d="M-25 3.5 Q-22 7 -19 3.5" fill="none" stroke="#3a232e" stroke-width="1.8" stroke-linecap="round" />
+
+          <!-- Cute Coquette Pink Bow Tied on the Pin! -->
+          <g transform="translate(2, -11) rotate(8)">
+            <ellipse cx="-7" cy="0" rx="6.5" ry="4.8" fill="#ff4d8d" stroke="#592941" stroke-width="1.9" />
+            <ellipse cx="7" cy="0" rx="6.5" ry="4.8" fill="#ff4d8d" stroke="#592941" stroke-width="1.9" />
+            <circle cx="0" cy="0" r="3.6" fill="#ff9ebb" stroke="#592941" stroke-width="1.8" />
+          </g>
+        </g>
+      </g>
     </defs>
   </svg>
 
@@ -3383,6 +3923,7 @@
       <!-- 1C. QUICK-JUMP NAVIGATION PILLS -->
       <nav class="quick-nav" id="quick-nav" aria-label="Jump to section">
         <button class="quick-nav-btn" type="button" data-jump="section-letter">💌 Letter</button>
+        <button class="quick-nav-btn" type="button" data-jump="zinia-awards-card">🏆 Awards</button>
         <button class="quick-nav-btn" type="button" data-jump="zinia-arcade-card">🕹️ Arcade</button>
         <a class="quick-nav-btn quick-nav-science" href="science.html">🔬 Science</a>
         <button class="quick-nav-btn" type="button" data-jump="section-passes">🎟️ Passes</button>
@@ -3476,6 +4017,151 @@
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- 3B. THE ZINIA AWARDS 2026 (Red-Carpet Gala Showcase) -->
+      <section class="card-box awards-gala-card jump-target" id="zinia-awards-card" aria-label="The Zinia Awards 2026">
+        <div class="gala-header">
+          <span class="gala-kicker">✨ OFFICIAL 2026 CEREMONY ✨</span>
+          <h2 class="gala-title">The Zinia Awards 2026</h2>
+          <p class="section-sub" style="margin-bottom:6px;">8 prestigious, totally scientific categories won unanimously by Zinia</p>
+          <span class="gala-counter" id="awards-counter">🏆 0 / 8 Trophies Accepted</span>
+        </div>
+
+        <div class="awards-list">
+          <!-- Award 1 -->
+          <article class="award-card aw-1" data-award-id="aw1">
+            <div class="award-top">
+              <svg class="sticker-svg award-sticker" viewBox="0 0 100 100"><use href="#svg-aw-drama" /></svg>
+              <div class="award-body">
+                <span class="award-cat-pill">Award #01 • Best Performance</span>
+                <h3 class="award-name">The Oscar-Worthy Drama Queen Award 🎭</h3>
+                <p class="award-desc">For turning the smallest inconvenience into an award-winning emotional performance. Even Netflix wants the rights to her life story.</p>
+              </div>
+            </div>
+            <div class="award-foot">
+              <span class="award-winner-tag">🎬 Winner: Zinia</span>
+              <button class="award-accept-btn" type="button">Accept Trophy 🏆</button>
+            </div>
+          </article>
+
+          <!-- Award 2 -->
+          <article class="award-card aw-2" data-award-id="aw2">
+            <div class="award-top">
+              <svg class="sticker-svg award-sticker" viewBox="0 0 100 100"><use href="#svg-aw-mood" /></svg>
+              <div class="award-body">
+                <span class="award-cat-pill">Award #02 • Scientific Mystery</span>
+                <h3 class="award-name">The 5-Second Mood Swing Champion Award 🎢</h3>
+                <p class="award-desc">Happy at 10:00, angry at 10:01, laughing at 10:02. Scientists are still trying to understand this technology.</p>
+              </div>
+            </div>
+            <div class="award-foot">
+              <span class="award-winner-tag">⚡ Record: 5.00 sec</span>
+              <button class="award-accept-btn" type="button">Accept Trophy 🏆</button>
+            </div>
+          </article>
+
+          <!-- Award 3 -->
+          <article class="award-card aw-3" data-award-id="aw3">
+            <div class="award-top">
+              <svg class="sticker-svg award-sticker" viewBox="0 0 100 100"><use href="#svg-aw-noodle" /></svg>
+              <div class="award-body">
+                <span class="award-cat-pill">Award #03 • Royal Decree</span>
+                <h3 class="award-name">The Noodle Kingdom Royalty Award 🍜</h3>
+                <p class="award-desc">For her unconditional loyalty to noodles. Friends may come and go, but noodles are forever.</p>
+              </div>
+            </div>
+            <div class="award-foot">
+              <span class="award-winner-tag">🔥 Korean Super Spicy Queen</span>
+              <button class="award-accept-btn" type="button">Accept Trophy 🏆</button>
+            </div>
+          </article>
+
+          <!-- Award 4 -->
+          <article class="award-card aw-4" data-award-id="aw4">
+            <div class="award-top">
+              <svg class="sticker-svg award-sticker" viewBox="0 0 100 100"><use href="#svg-aw-princess" /></svg>
+              <div class="award-body">
+                <span class="award-cat-pill">Award #04 • Royal Highness</span>
+                <h3 class="award-name">The Pocket-Sized Princess Award 👑</h3>
+                <p class="award-desc">Small in height, unlimited in attitude. Basically, a whole personality packed into a cute little package.</p>
+              </div>
+            </div>
+            <div class="award-foot">
+              <span class="award-winner-tag">🎀 100% Concentrated Vibes</span>
+              <button class="award-accept-btn" type="button">Accept Trophy 🏆</button>
+            </div>
+          </article>
+
+          <!-- Award 5 -->
+          <article class="award-card aw-5" data-award-id="aw5">
+            <div class="award-top">
+              <svg class="sticker-svg award-sticker" viewBox="0 0 100 100"><use href="#svg-aw-smile" /></svg>
+              <div class="award-body">
+                <span class="award-cat-pill">Award #05 • Pure Sunshine</span>
+                <h3 class="award-name">The Million-Dollar Smile Award ☀️</h3>
+                <p class="award-desc">For possessing a smile that can make an ordinary day feel a little brighter. No filter required.</p>
+              </div>
+            </div>
+            <div class="award-foot">
+              <span class="award-winner-tag">✨ Certified Day-Brightener</span>
+              <button class="award-accept-btn" type="button">Accept Trophy 🏆</button>
+            </div>
+          </article>
+
+          <!-- Award 6 -->
+          <article class="award-card aw-6" data-award-id="aw6">
+            <div class="award-top">
+              <svg class="sticker-svg award-sticker" viewBox="0 0 100 100"><use href="#svg-aw-podcast" /></svg>
+              <div class="award-body">
+                <span class="award-cat-pill">Award #06 • Platinum Mic</span>
+                <h3 class="award-name">The Voice That Deserves Its Own Podcast Award 🎤</h3>
+                <p class="award-desc">For that exceptionally good accent. Even saying 'Hello' somehow sounds professionally narrated.</p>
+              </div>
+            </div>
+            <div class="award-foot">
+              <span class="award-winner-tag">🎧 5-Star Audio Rating</span>
+              <button class="award-accept-btn" type="button">Accept Trophy 🏆</button>
+            </div>
+          </article>
+
+          <!-- Award 7 -->
+          <article class="award-card aw-7" data-award-id="aw7">
+            <div class="award-top">
+              <svg class="sticker-svg award-sticker" viewBox="0 0 100 100"><use href="#svg-aw-cutest" /></svg>
+              <div class="award-body">
+                <span class="award-cat-pill">Award #07 • Non-Negotiable</span>
+                <h3 class="award-name">The Cutest Human Being Award 🧸</h3>
+                <p class="award-desc">For being ridiculously adorable without even trying. This category is officially non-negotiable.</p>
+              </div>
+            </div>
+            <div class="award-foot">
+              <span class="award-winner-tag">💗 Undefeated Since Day 1</span>
+              <button class="award-accept-btn" type="button">Accept Trophy 🏆</button>
+            </div>
+          </article>
+
+          <!-- Award 8: GRAND FINALE INSIDE JOKE SPOTLIGHT! -->
+          <article class="award-card aw-8" data-award-id="aw8">
+            <span class="aw-8-ribbon">🏆 GRAND HALL OF FAME • PATENT #2026-PIN</span>
+            <div class="award-top">
+              <svg class="sticker-svg award-sticker" viewBox="0 0 100 100"><use href="#svg-aw-safetypin" /></svg>
+              <div class="award-body">
+                <h3 class="award-name">The Safety Pin Engineer of the Year Award 📎</h3>
+                <p class="award-desc">For choosing a safety pin instead of a button. Why use technology when you can use a safety pin? Innovation has officially peaked.</p>
+                <span class="aw-8-stamp">BUTTONS? NEVER HEARD OF HER 📎✨</span>
+              </div>
+            </div>
+            <div class="award-foot">
+              <span class="award-winner-tag">🛠️ Chief Safety Pin Officer</span>
+              <button class="award-accept-btn" type="button">Accept Grand Trophy 📎🏆</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="gala-sweep-banner" id="awards-sweep-banner">
+          👑 HISTORIC 8 / 8 GRAND SWEEP! Zinia officially owns The 2026 Awards (and the Safety Pin Patent)! 🏆💗
         </div>
       </section>
 
@@ -4288,7 +4974,7 @@
          ---------------------------------------------------------------------- */
       document.addEventListener('click', (e) => {
         if (!mainCard.classList.contains('is-visible')) return;
-        if (e.target.closest('#zinia-arcade-card') || e.target.closest('#quick-nav') || e.target.closest('#music-player-card') || e.target.closest('#open-when-card') || e.target.closest('#science-portal-card')) return;
+        if (e.target.closest('#zinia-arcade-card') || e.target.closest('#quick-nav') || e.target.closest('#music-player-card') || e.target.closest('#open-when-card') || e.target.closest('#science-portal-card') || e.target.closest('#zinia-awards-card')) return;
         const icons = ['💗', '✨', '🌸', '💕'];
         for (let i = 0; i < 3; i++) {
           const spark = document.createElement('span');
@@ -7312,6 +7998,83 @@
           tag.async = true;
           document.head.appendChild(tag);
         }
+      })();
+
+      /* ----------------------------------------------------------------------
+         The Zinia Awards 2026 — Interactive Trophy Acceptance Ceremony
+         ---------------------------------------------------------------------- */
+      (function initZiniaAwards() {
+        const AWARDS_KEY = 'zinia_awards_2026_v1';
+        const awardCards = Array.from(document.querySelectorAll('.award-card[data-award-id]'));
+        const counterEl = document.getElementById('awards-counter');
+        const sweepEl = document.getElementById('awards-sweep-banner');
+        if (!awardCards.length) return;
+
+        let accepted = [];
+        try {
+          const raw = window.localStorage.getItem(AWARDS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) accepted = parsed;
+          }
+        } catch (e) {}
+
+        function saveAccepted() {
+          try { window.localStorage.setItem(AWARDS_KEY, JSON.stringify(accepted)); } catch (e) {}
+        }
+
+        function renderAwardsState() {
+          awardCards.forEach((card) => {
+            const id = card.dataset.awardId;
+            const isDone = accepted.includes(id);
+            card.classList.toggle('is-accepted', isDone);
+            const btn = card.querySelector('.award-accept-btn');
+            if (btn) {
+              btn.textContent = isDone
+                ? (id === 'aw8' ? 'PATENT CLAIMED ✓ 📎' : 'ACCEPTED ✓ 🏆')
+                : (id === 'aw8' ? 'Accept Grand Trophy 📎🏆' : 'Accept Trophy 🏆');
+            }
+          });
+          if (counterEl) counterEl.textContent = `🏆 ${accepted.length} / ${awardCards.length} Trophies Accepted`;
+          if (sweepEl) sweepEl.classList.toggle('is-shown', accepted.length >= awardCards.length);
+        }
+
+        const customToasts = {
+          aw1: 'And the Oscar goes to... ZINIA!! 🎭✨',
+          aw2: '5-Second Mood Swing record officially certified! 🎢😂',
+          aw3: 'All hail Her Majesty of the Noodle Kingdom! 🍜👑',
+          aw4: 'Pocket-Sized Princess crowned! 👑💗',
+          aw5: 'Million-Dollar Smile award accepted! ☀️✨',
+          aw6: 'Episode 1 of Zinia’s Podcast when?! 🎤✨',
+          aw7: 'Cutest Human Being — 100% unanimous vote! 🧸💗',
+          aw8: 'Patent Approved! Buttons officially retired worldwide! 📎🏆😂'
+        };
+
+        awardCards.forEach((card) => {
+          const btn = card.querySelector('.award-accept-btn');
+          const id = card.dataset.awardId;
+          const accept = (e) => {
+            if (e) e.stopPropagation();
+            const isNew = !accepted.includes(id);
+            if (isNew) {
+              accepted.push(id);
+              saveAccepted();
+              renderAwardsState();
+            }
+            navigator.vibrate?.(id === 'aw8' ? [25, 35, 45] : 22);
+            if (id === 'aw8' || accepted.length === awardCards.length) {
+              playChimeMelody();
+              launchConfettiBurst(52);
+            } else {
+              playTinyPop();
+              launchConfettiBurst(24);
+            }
+            showToast(customToasts[id] || 'Award accepted by Zinia! 🏆✨');
+          };
+          if (btn) btn.addEventListener('click', accept);
+        });
+
+        renderAwardsState();
       })();
 
       /* Smooth same-tab return from science.html (?open=1 skips sealed cover) */
