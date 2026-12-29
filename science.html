@@ -1,0 +1,2254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffd6e8" />
+  <title>Zinia's Science Corner 🔬💗</title>
+  <meta name="description" content="Biology, Physics, Chemistry & Maths made cute, funny, and easy — Zinia's personal kawaii study corner from Joy! 🔬✨" />
+
+  <!-- Custom Glossy Pink Heart Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23ffd6e8'/%3E%3Cpath d='M50 82 C50 82 14 59 14 34 C14 20 26 12 37 12 C44 12 48 16 50 20 C52 16 56 12 63 12 C74 12 86 20 86 34 C86 59 50 82 50 82 Z' fill='%23ff4d8d' stroke='%23ffffff' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M26 30 Q29 21 38 22' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' opacity='0.9'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts matching index.html -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Apply saved Pink Light / Kuromi Dark theme immediately before first paint -->
+  <script>
+    try {
+      if (window.localStorage.getItem('zinia_card_theme_v1') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch (e) {}
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE
+       ========================================================================== */
+    :root {
+      --bg-top: #fff0f7;
+      --bg-mid: #ffd6e8;
+      --bg-bot: #f5d8ff;
+      --surface: rgba(255, 250, 253, 0.94);
+      --border-pink: #ff8fab;
+      --accent-hot: #ff4d8d;
+      --accent-lilac: #9333ea;
+      --text-plum: #592941;
+      --text-soft: #854d69;
+      --kuromi-dark: #3d294f;
+      --kuromi-lilac: #d8b4fe;
+      --shadow-card: 0 14px 36px rgba(255, 77, 141, 0.15), 0 4px 12px rgba(89, 41, 65, 0.06);
+      --safe-top: env(safe-area-inset-top, 12px);
+      --safe-bot: env(safe-area-inset-bottom, 16px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Quicksand', system-ui, -apple-system, sans-serif;
+      color: var(--text-plum);
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.68) 2.2px, transparent 2.2px),
+                        radial-gradient(rgba(192, 132, 252, 0.22) 1.6px, transparent 1.6px);
+      background-size: 36px 36px, 36px 36px;
+      background-position: 0 0, 18px 18px;
+      pointer-events: none;
+      z-index: 0;
+      animation: driftDots 26s linear infinite;
+    }
+
+    @keyframes driftDots {
+      from { background-position: 0 0, 18px 18px; }
+      to   { background-position: 72px 72px, 90px 90px; }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: calc(var(--safe-top) + 56px) 14px calc(var(--safe-bot) + 34px);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      overflow-x: clip;
+    }
+
+    .sticker-svg {
+      display: block;
+      filter: drop-shadow(0 6px 10px rgba(89, 41, 65, 0.16));
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       2. TOP FLOATING BAR (Back to Surprise, Dark Mode, Sound)
+       ========================================================================== */
+    .top-bar {
+      position: fixed;
+      top: calc(var(--safe-top) + 10px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(calc(100% - 20px), 456px);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    .top-pill {
+      pointer-events: auto;
+      background: rgba(255, 250, 253, 0.94);
+      border: 2px solid var(--border-pink);
+      color: var(--accent-hot);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 6px 16px rgba(255, 77, 141, 0.2);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.2s ease;
+    }
+
+    .top-pill:active { transform: scale(0.93); }
+
+    /* ==========================================================================
+       3. CARDS, HEADERS & QUICK NAV
+       ========================================================================== */
+    .card-box {
+      position: relative;
+      background: var(--surface);
+      border: 2.5px dotted var(--border-pink);
+      border-radius: 24px;
+      padding: 20px 16px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(10px);
+      scroll-margin-top: 66px;
+    }
+
+    .section-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--accent-hot);
+      text-align: center;
+      margin: 0 0 4px;
+    }
+
+    .section-sub {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      text-align: center;
+      margin: 0 0 14px;
+      line-height: 1.45;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      text-align: center;
+      padding: 22px 16px 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.97) 0%, rgba(250,237,255,0.95) 100%);
+      border: 3px solid #ffffff;
+      box-shadow: 0 14px 36px rgba(192, 132, 252, 0.22), inset 0 0 0 2px #d8b4fe;
+    }
+
+    .hero-stickers {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .hero-stickers svg {
+      width: 72px;
+      height: 72px;
+    }
+
+    .hero-stickers .s-left  { transform: rotate(-10deg); }
+    .hero-stickers .s-mid   { width: 82px; height: 82px; transform: translateY(-4px); }
+    .hero-stickers .s-right { transform: rotate(10deg); }
+
+    .hero-title {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1.9rem, 7.8vw, 2.35rem);
+      color: var(--accent-hot);
+      margin: 0 0 8px;
+      line-height: 1.2;
+      text-shadow: 0 2px 0 #fff, 0 6px 14px rgba(255, 77, 141, 0.24);
+    }
+
+    .hero-pill {
+      display: inline-block;
+      background: linear-gradient(135deg, #ffe3ee 0%, #f3e8ff 100%);
+      color: var(--text-plum);
+      border: 1.5px solid #d8b4fe;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .rank-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 2px dashed #ffb3c6;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--kuromi-dark);
+    }
+
+    /* Quick Jump Strip */
+    .quick-nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+      padding: 5px;
+      background: var(--surface);
+      border: 2px solid #d8b4fe;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(192, 132, 252, 0.16);
+      width: 100%;
+    }
+
+    .quick-nav-btn {
+      min-width: 0;
+      border: 1.5px solid transparent;
+      background: linear-gradient(180deg, #fff9fc 0%, #f5edff 100%);
+      color: var(--text-plum);
+      border-radius: 999px;
+      padding: 8px 2px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: transform 0.15s ease;
+    }
+
+    .quick-nav-btn:active { transform: scale(0.94); }
+
+    /* Shared Buttons */
+    .btn-primary-pill {
+      background: linear-gradient(135deg, #ff7aa2 0%, #ff4d8d 100%);
+      color: #ffffff;
+      border: 2.5px solid #ffffff;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 8px 18px rgba(255, 77, 141, 0.3);
+      cursor: pointer;
+      transition: transform 0.16s ease;
+    }
+
+    .btn-primary-pill:active { transform: scale(0.95); }
+
+    .btn-ghost-pill {
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--accent-hot);
+      border: 2px solid var(--border-pink);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s ease;
+    }
+
+    .btn-ghost-pill:active { transform: scale(0.95); }
+
+    /* ==========================================================================
+       4. MODULE 1: 4-SUBJECT FUNNY & EASY STUDY HUB (Bio, Physics, Chem, Maths)
+       ========================================================================== */
+    .subject-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid #e9d5ff;
+      border-radius: 999px;
+      margin-bottom: 13px;
+    }
+
+    .subj-btn {
+      min-width: 0;
+      border: 2px solid transparent;
+      background: transparent;
+      color: var(--text-soft);
+      border-radius: 999px;
+      padding: 8px 2px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.71rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .subj-btn.is-active {
+      background: linear-gradient(135deg, #c084fc 0%, #ff5c97 100%);
+      color: #ffffff;
+      border-color: #ffffff;
+      box-shadow: 0 5px 12px rgba(192, 132, 252, 0.34);
+    }
+
+    .subj-banner {
+      background: linear-gradient(135deg, #fff5fa 0%, #f5edff 100%);
+      border: 2px dashed #d8b4fe;
+      border-radius: 16px;
+      padding: 9px 12px;
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--kuromi-dark);
+      margin-bottom: 12px;
+    }
+
+    .study-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .study-card {
+      min-width: 0;
+      background: linear-gradient(160deg, #ffffff 0%, #fff2f8 100%);
+      border: 2px solid #ffd1e3;
+      border-radius: 18px;
+      padding: 11px 9px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(255, 77, 141, 0.1);
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .study-card:active { transform: scale(0.96); }
+
+    .study-card.is-open {
+      grid-column: span 2;
+      text-align: left;
+      padding: 14px 14px;
+      border-color: var(--accent-hot);
+      background: linear-gradient(160deg, #fffafc 0%, #f5edff 100%);
+      box-shadow: 0 10px 22px rgba(192, 132, 252, 0.2);
+    }
+
+    .sc-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin: 0 0 4px;
+    }
+
+    .sc-formula {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent-hot);
+      line-height: 1.3;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .sc-tap-hint {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      opacity: 0.78;
+      margin: 6px 0 0;
+    }
+
+    .sc-details {
+      display: none;
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1.5px dashed #ffb3c6;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    .sc-details p { margin: 0 0 6px; }
+    .sc-details p:last-child { margin-bottom: 0; }
+
+    .sc-trick {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid #ffd6e8;
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-weight: 700;
+      color: var(--kuromi-dark);
+    }
+
+    .study-card.is-open .sc-tap-hint { display: none; }
+    .study-card.is-open .sc-details  { display: block; }
+
+    /* ==========================================================================
+       5. MODULE 2: INTERACTIVE PRACTICE LAB (Unlimited Generated Drills!)
+       ========================================================================== */
+    .practice-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .prac-pill {
+      background: #ffffff;
+      border: 1.5px solid #ffc2d4;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent-hot);
+    }
+
+    .prac-q-box {
+      background: #ffffff;
+      border: 2px solid #ffd1e3;
+      border-radius: 18px;
+      padding: 14px 14px;
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-plum);
+      line-height: 1.48;
+      margin-bottom: 10px;
+      box-shadow: 0 5px 12px rgba(255, 77, 141, 0.08);
+    }
+
+    .prac-opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .prac-opts.is-single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prac-opt {
+      background: rgba(255, 255, 255, 0.95);
+      border: 2px solid #ffd6e8;
+      border-radius: 14px;
+      padding: 11px 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-plum);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .prac-opt:active:not(:disabled) { transform: scale(0.97); }
+
+    .prac-opt.is-correct {
+      background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+      border-color: #22c55e;
+      color: #14532d;
+    }
+
+    .prac-opt.is-wrong {
+      background: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 100%);
+      border-color: #f43f5e;
+      color: #881337;
+    }
+
+    .prac-solution {
+      display: none;
+      background: linear-gradient(180deg, #fffafc 0%, #f5edff 100%);
+      border: 2px dashed #c084fc;
+      border-radius: 15px;
+      padding: 11px 13px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--text-plum);
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+
+    .prac-solution.is-shown { display: block; }
+
+    .prac-next-btn {
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       6. MODULE 3: KAWAII STUDY POMODORO TIMER
+       ========================================================================== */
+    .pomo-modes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .mode-chip {
+      background: #ffffff;
+      border: 2px solid #ffd1e3;
+      border-radius: 999px;
+      padding: 7px 6px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mode-chip.is-active {
+      background: linear-gradient(135deg, #ffe3ee 0%, #f3e8ff 100%);
+      border-color: var(--accent-hot);
+      color: var(--accent-hot);
+    }
+
+    .pomo-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .pomo-cheer {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+    }
+
+    .pomo-stage.is-running .pomo-cheer {
+      animation: bobCute 2s ease-in-out infinite;
+    }
+
+    @keyframes bobCute {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-7px); }
+    }
+
+    .pomo-ring-wrap {
+      position: relative;
+      width: 148px;
+      height: 148px;
+    }
+
+    .pomo-ring-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .pomo-ring-bg {
+      fill: rgba(255, 255, 255, 0.92);
+      stroke: #ffe0ee;
+      stroke-width: 9;
+    }
+
+    .pomo-ring-prog {
+      fill: none;
+      stroke: url(#pomo-grad);
+      stroke-width: 9;
+      stroke-linecap: round;
+      stroke-dasharray: 377;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.35s ease;
+    }
+
+    .pomo-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .pomo-time {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent-hot);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pomo-tag {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-top: 4px;
+    }
+
+    .pomo-msg {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px dashed #ffb3c6;
+      border-radius: 14px;
+      padding: 8px 12px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-plum);
+      margin: 0 0 12px;
+    }
+
+    .pomo-actions {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    .pomo-sessions {
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--kuromi-dark);
+      background: linear-gradient(135deg, #f5edff 0%, #ffe8f1 100%);
+      border: 1.5px solid #e9d5ff;
+      border-radius: 999px;
+      padding: 6px 14px;
+      display: table;
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       7. MODULE 4: 118-ELEMENT PERIODIC TABLE SPELLER & FACT JAR
+       ========================================================================== */
+    .elem-presets {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .elem-preset-btn {
+      background: #ffffff;
+      border: 1.5px solid #d8b4fe;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--kuromi-dark);
+      cursor: pointer;
+    }
+
+    .elem-preset-btn.is-active {
+      background: linear-gradient(135deg, #ff7aa2 0%, #c084fc 100%);
+      color: #ffffff;
+      border-color: #ffffff;
+    }
+
+    .elem-input {
+      width: 100%;
+      background: #ffffff;
+      border: 2px solid #ffc2d4;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-plum);
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .elem-input:focus {
+      border-color: var(--accent-hot);
+      box-shadow: 0 0 0 3px rgba(255, 77, 141, 0.16);
+    }
+
+    .elem-tiles {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      min-height: 70px;
+      margin-bottom: 11px;
+    }
+
+    .elem-tile {
+      width: 56px;
+      height: 66px;
+      border-radius: 14px;
+      border: 2.5px solid #ffffff;
+      padding: 4px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(89, 41, 65, 0.14);
+      transition: transform 0.18s ease;
+    }
+
+    .elem-tile.is-selected {
+      transform: translateY(-4px) scale(1.06);
+      box-shadow: 0 10px 20px rgba(255, 77, 141, 0.3), 0 0 0 2.5px var(--accent-hot);
+    }
+
+    .elem-tile.cat-nonmetal   { background: linear-gradient(160deg, #ffe4ef 0%, #ffc2dc 100%); color: #592941; }
+    .elem-tile.cat-metal      { background: linear-gradient(160deg, #f3e8ff 0%, #ddd6fe 100%); color: #3d294f; }
+    .elem-tile.cat-metalloid  { background: linear-gradient(160deg, #fef3c7 0%, #fde68a 100%); color: #78350f; }
+    .elem-tile.cat-halogen    { background: linear-gradient(160deg, #ffe4e6 0%, #fecdd3 100%); color: #881337; }
+    .elem-tile.cat-noble      { background: linear-gradient(160deg, #e0f2fe 0%, #bae6fd 100%); color: #0c4a6e; }
+    .elem-tile.cat-lanthanide { background: linear-gradient(160deg, #fce7f3 0%, #f5d0fe 100%); color: #581c87; }
+    .elem-tile.cat-sparkle    { background: #fffafc; color: #b86c8e; border-style: dashed; border-color: #ffb3c6; cursor: default; }
+
+    .elem-num  { align-self: flex-start; font-family: 'Fredoka', sans-serif; font-size: 0.6rem; font-weight: 700; opacity: 0.8; padding-left: 2px; line-height: 1; }
+    .elem-sym  { font-family: 'Fredoka', sans-serif; font-size: 1.24rem; font-weight: 700; line-height: 1; }
+    .elem-name { font-size: 0.56rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+    .elem-detail {
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px dashed #d8b4fe;
+      border-radius: 16px;
+      padding: 11px 13px;
+      text-align: center;
+    }
+
+    .elem-detail-head { font-family: 'Fredoka', sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--accent-hot); margin: 0 0 4px; }
+    .elem-detail-meta { display: inline-block; background: #f5edff; color: var(--kuromi-dark); border-radius: 999px; padding: 2px 10px; font-family: 'Fredoka', sans-serif; font-size: 0.68rem; font-weight: 700; margin-bottom: 6px; }
+    .elem-detail-fact { font-size: 0.81rem; font-weight: 600; color: var(--text-plum); line-height: 1.5; margin: 0; }
+
+    /* Mind-Blowing Fact Card */
+    .fact-display {
+      background: linear-gradient(180deg, #fff6fa 0%, #f5edff 100%);
+      border: 2px dashed var(--border-pink);
+      border-radius: 18px;
+      padding: 16px 14px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-plum);
+      line-height: 1.58;
+      margin-bottom: 12px;
+    }
+
+    /* Footer */
+    .page-footer {
+      text-align: center;
+      padding: 8px 6px 4px;
+    }
+
+    .footer-sign {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin: 0 0 12px;
+    }
+
+    /* FX & Toast */
+    #fx-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 80; }
+    .confetti-piece { position: fixed; pointer-events: none; will-change: transform, opacity; }
+
+    #toast {
+      position: fixed;
+      bottom: calc(var(--safe-bot) + 20px);
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #3d294f;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(61, 41, 79, 0.35);
+      border: 2px solid #ffd6e8;
+      z-index: 95;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.28s ease;
+    }
+
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ==========================================================================
+       8. KUROMI NIGHT DARK THEME ([data-theme="dark"])
+       ========================================================================== */
+    [data-theme="dark"] {
+      --bg-top: #181024;
+      --bg-mid: #231436;
+      --bg-bot: #150c21;
+      --surface: rgba(36, 22, 54, 0.92);
+      --border-pink: #ff6aa8;
+      --accent-hot: #ff75b5;
+      --text-plum: #fce7f3;
+      --text-soft: #d7b8df;
+      --kuromi-dark: #e9d5ff;
+      --shadow-card: 0 16px 38px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 117, 181, 0.18);
+    }
+
+    [data-theme="dark"] body::before {
+      background-image: radial-gradient(rgba(216, 180, 254, 0.22) 2px, transparent 2px),
+                        radial-gradient(rgba(255, 117, 181, 0.2) 1.5px, transparent 1.5px);
+    }
+
+    [data-theme="dark"] .top-pill {
+      background: rgba(38, 24, 58, 0.92);
+      border-color: #c084fc;
+      color: #f5d0fe;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+    }
+
+    [data-theme="dark"] .hero-card {
+      background: linear-gradient(180deg, rgba(46, 28, 69, 0.96) 0%, rgba(33, 19, 51, 0.96) 100%);
+      border-color: rgba(216, 180, 254, 0.45);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.48), inset 0 0 0 2px rgba(255, 117, 181, 0.35);
+    }
+
+    [data-theme="dark"] .hero-title {
+      color: #ff85bf;
+      text-shadow: 0 2px 0 #26143b, 0 0 18px rgba(255, 117, 181, 0.45);
+    }
+
+    [data-theme="dark"] .hero-pill,
+    [data-theme="dark"] .pomo-sessions {
+      background: linear-gradient(135deg, #3c2259 0%, #522469 100%);
+      border-color: #c084fc;
+      color: #fce7f3;
+    }
+
+    [data-theme="dark"] .rank-strip,
+    [data-theme="dark"] .mode-chip,
+    [data-theme="dark"] .elem-preset-btn,
+    [data-theme="dark"] .elem-input,
+    [data-theme="dark"] .prac-pill,
+    [data-theme="dark"] .prac-q-box,
+    [data-theme="dark"] .prac-opt,
+    [data-theme="dark"] .btn-ghost-pill {
+      background: #241438;
+      border-color: rgba(216, 180, 254, 0.44);
+      color: #fce7f3;
+    }
+
+    [data-theme="dark"] .quick-nav,
+    [data-theme="dark"] .subject-tabs {
+      background: rgba(22, 12, 36, 0.88);
+      border-color: rgba(216, 180, 254, 0.42);
+    }
+
+    [data-theme="dark"] .quick-nav-btn {
+      background: linear-gradient(180deg, #3a2257 0%, #2b1843 100%);
+      color: #fce7f3;
+    }
+
+    [data-theme="dark"] .subj-btn { color: #d7b8df; }
+
+    [data-theme="dark"] .subj-banner,
+    [data-theme="dark"] .pomo-msg,
+    [data-theme="dark"] .elem-detail,
+    [data-theme="dark"] .fact-display,
+    [data-theme="dark"] .prac-solution {
+      background: linear-gradient(180deg, #2d1a47 0%, #231338 100%);
+      border-color: rgba(216, 180, 254, 0.5);
+      color: #fce7f3;
+    }
+
+    [data-theme="dark"] .study-card {
+      background: linear-gradient(160deg, #331e4d 0%, #26153b 100%);
+      border-color: rgba(216, 180, 254, 0.42);
+    }
+
+    [data-theme="dark"] .study-card.is-open {
+      background: linear-gradient(160deg, #432466 0%, #31194d 100%);
+      border-color: #ff75b5;
+    }
+
+    [data-theme="dark"] .sc-trick {
+      background: rgba(24, 13, 40, 0.82);
+      border-color: rgba(255, 117, 181, 0.42);
+      color: #f5edff;
+    }
+
+    [data-theme="dark"] .mode-chip.is-active {
+      background: linear-gradient(135deg, #4b2369 0%, #63276b 100%);
+      border-color: #ff75b5;
+      color: #ffb3d9;
+    }
+
+    [data-theme="dark"] .pomo-ring-bg {
+      fill: rgba(28, 16, 46, 0.92);
+      stroke: #3c2159;
+    }
+
+    [data-theme="dark"] .elem-detail-meta {
+      background: #3d215c;
+      color: #e9d5ff;
+    }
+
+    [data-theme="dark"] .elem-tile.cat-sparkle {
+      background: #2b1844;
+      color: #d7b8df;
+    }
+
+    [data-theme="dark"] .prac-opt.is-correct {
+      background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+      border-color: #4ade80;
+      color: #dcfce7;
+    }
+
+    [data-theme="dark"] .prac-opt.is-wrong {
+      background: linear-gradient(135deg, #7f1d1d 0%, #9f1239 100%);
+      border-color: #fb7185;
+      color: #ffe4e6;
+    }
+
+    [data-theme="dark"] #toast {
+      background: #47256b;
+      border-color: #ff75b5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Inline Die-Cut Kawaii Sticker Definitions (Matching index.html!) -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <filter id="diecut" x="-20%" y="-20%" width="140%" height="140%">
+        <feMorphology in="SourceAlpha" result="DILATED" operator="dilate" radius="4.5" />
+        <feFlood flood-color="#ffffff" flood-opacity="1" result="WHITE" />
+        <feComposite in="WHITE" in2="DILATED" operator="in" result="OUTLINE" />
+        <feMerge>
+          <feMergeNode in="OUTLINE" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+
+      <!-- Hello Kitty -->
+      <g id="svg-kitty" filter="url(#diecut)">
+        <path d="M24 38 L19 16 Q24 12 37 26 Z" fill="#ffffff" stroke="#4a2c3a" stroke-width="2.6" stroke-linejoin="round" />
+        <path d="M76 38 L81 16 Q76 12 63 26 Z" fill="#ffffff" stroke="#4a2c3a" stroke-width="2.6" stroke-linejoin="round" />
+        <ellipse cx="50" cy="54" rx="34" ry="27" fill="#ffffff" stroke="#4a2c3a" stroke-width="2.6" />
+        <ellipse cx="30" cy="60" rx="6.5" ry="3.8" fill="#ffb3c6" opacity="0.8" />
+        <ellipse cx="70" cy="60" rx="6.5" ry="3.8" fill="#ffb3c6" opacity="0.8" />
+        <ellipse cx="35" cy="53" rx="3.2" ry="4.5" fill="#3a232e" />
+        <ellipse cx="65" cy="53" rx="3.2" ry="4.5" fill="#3a232e" />
+        <circle cx="36" cy="51.2" r="1.1" fill="#ffffff" />
+        <circle cx="66" cy="51.2" r="1.1" fill="#ffffff" />
+        <ellipse cx="50" cy="58.5" rx="4.2" ry="3" fill="#ffd166" stroke="#4a2c3a" stroke-width="1.8" />
+        <path d="M12 49 L25 51 M11 56 L24 56 M13 63 L25 61 M88 49 L75 51 M89 56 L76 56 M87 63 L75 61" stroke="#4a2c3a" stroke-width="2.2" stroke-linecap="round" />
+        <g transform="translate(65, 29) rotate(18)">
+          <ellipse cx="-10" cy="0" rx="9" ry="7" fill="#ff4d8d" stroke="#4a2c3a" stroke-width="2.2" />
+          <ellipse cx="10" cy="0" rx="9" ry="7" fill="#ff4d8d" stroke="#4a2c3a" stroke-width="2.2" />
+          <circle cx="0" cy="0" r="5" fill="#ff7aa2" stroke="#4a2c3a" stroke-width="2.2" />
+        </g>
+      </g>
+
+      <!-- Kuromi -->
+      <g id="svg-kuromi" filter="url(#diecut)">
+        <path d="M30 34 Q18 14 14 16 Q18 34 26 44 Z" fill="#3d294f" stroke="#261733" stroke-width="2.4" stroke-linejoin="round" />
+        <circle cx="13" cy="16" r="6" fill="#ff8fab" stroke="#261733" stroke-width="2" />
+        <path d="M70 34 Q82 14 86 16 Q82 34 74 44 Z" fill="#3d294f" stroke="#261733" stroke-width="2.4" stroke-linejoin="round" />
+        <circle cx="87" cy="16" r="6" fill="#ff8fab" stroke="#261733" stroke-width="2" />
+        <path d="M18 56 C18 28 32 22 50 22 C68 22 82 28 82 56 C82 74 68 82 50 82 C32 82 18 74 18 56 Z" fill="#3d294f" stroke="#261733" stroke-width="2.5" />
+        <path d="M25 58 C25 41 35 37 50 43 C65 37 75 41 75 58 C75 72 64 78 50 78 C36 78 25 72 25 58 Z" fill="#ffffff" stroke="#261733" stroke-width="2" />
+        <g transform="translate(50, 32)">
+          <circle cx="0" cy="-1" r="6.2" fill="#ff8fab" stroke="#261733" stroke-width="1.6" />
+          <rect x="-3.4" y="2.5" width="6.8" height="3.2" rx="1.4" fill="#ff8fab" stroke="#261733" stroke-width="1.2" />
+          <circle cx="-2.2" cy="-1" r="1.3" fill="#3d294f" />
+          <circle cx="2.2" cy="-1" r="1.3" fill="#3d294f" />
+        </g>
+        <ellipse cx="38" cy="57" rx="3.4" ry="4.4" fill="#261733" />
+        <ellipse cx="62" cy="57" rx="3.4" ry="4.4" fill="#261733" />
+        <ellipse cx="31" cy="63" rx="5.5" ry="3" fill="#d8b4fe" opacity="0.85" />
+        <ellipse cx="69" cy="63" rx="5.5" ry="3" fill="#d8b4fe" opacity="0.85" />
+        <path d="M45 63 Q50 67.5 55 62" fill="none" stroke="#261733" stroke-width="2.1" stroke-linecap="round" />
+        <ellipse cx="50" cy="59.5" rx="2.4" ry="1.6" fill="#ff8fab" />
+      </g>
+
+      <!-- Kawaii Pink Potion / Science Flask Sticker -->
+      <g id="svg-flask" filter="url(#diecut)">
+        <circle cx="44" cy="18" r="4" fill="#ff9ebb" stroke="#592941" stroke-width="1.8" />
+        <circle cx="56" cy="12" r="2.8" fill="#d8b4fe" stroke="#592941" stroke-width="1.6" />
+        <path d="M40 24 L60 24 L57 42 L77 73 Q81 80 73 82 L27 82 Q19 80 23 73 L43 42 Z" fill="#fff8fc" stroke="#592941" stroke-width="2.6" stroke-linejoin="round" />
+        <path d="M31 61 Q50 67 69 61 L75 73 Q78 78 72 80 L28 80 Q22 78 25 73 Z" fill="#ff7aa2" />
+        <rect x="37" y="21" width="26" height="6" rx="3" fill="#d8b4fe" stroke="#592941" stroke-width="2.2" />
+        <circle cx="42" cy="70" r="2.4" fill="#592941" />
+        <circle cx="58" cy="70" r="2.4" fill="#592941" />
+        <path d="M47 72 Q50 75 53 72" fill="none" stroke="#592941" stroke-width="1.9" stroke-linecap="round" />
+        <circle cx="36" cy="72" r="2.2" fill="#ffd6e8" opacity="0.85" />
+        <circle cx="64" cy="72" r="2.2" fill="#ffd6e8" opacity="0.85" />
+      </g>
+    </defs>
+  </svg>
+
+  <div id="fx-layer" aria-hidden="true"></div>
+
+  <!-- Top Navigation Bar (Same-Tab Back Link + Synced Dark Mode & Sound) -->
+  <header class="top-bar">
+    <a class="top-pill" href="index.html?open=1" id="back-link">← Back to Surprise 💗</a>
+    <div class="top-bar-right">
+      <button class="top-pill" id="theme-toggle" type="button" aria-label="Toggle dark theme">
+        <span id="theme-icon">🌙</span>
+        <span id="theme-label">Dark</span>
+      </button>
+      <button class="top-pill" id="sound-toggle" type="button" aria-label="Toggle sound effects">
+        <span id="sound-icon">🎵</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+
+    <!-- HERO HEADER -->
+    <section class="card-box hero-card">
+      <div class="hero-stickers">
+        <svg class="sticker-svg s-left" viewBox="0 0 100 100"><use href="#svg-kitty" /></svg>
+        <svg class="sticker-svg s-mid" viewBox="0 0 100 100"><use href="#svg-flask" /></svg>
+        <svg class="sticker-svg s-right" viewBox="0 0 100 100"><use href="#svg-kuromi" /></svg>
+      </div>
+      <h1 class="hero-title">Zinia's Science Corner</h1>
+      <span class="hero-pill">Biology • Physics • Chemistry • Maths 🔬🎀</span><br />
+      <span class="rank-strip" id="scientist-rank">🎀 Lab Cutie • 0 XP</span>
+    </section>
+
+    <!-- QUICK JUMP NAV -->
+    <nav class="quick-nav" aria-label="Jump to study tools">
+      <button class="quick-nav-btn" type="button" data-jump="sec-subjects">📚 Formulas</button>
+      <button class="quick-nav-btn" type="button" data-jump="sec-practice">✏️ Practice</button>
+      <button class="quick-nav-btn" type="button" data-jump="sec-timer">⏱️ Timer</button>
+      <button class="quick-nav-btn" type="button" data-jump="sec-chem">🧪 Elements</button>
+    </nav>
+
+    <!-- MODULE 1: 4-SUBJECT FUNNY & EASY STUDY CARDS -->
+    <section class="card-box" id="sec-subjects" aria-label="Funny and easy science formulas">
+      <h2 class="section-title">Funny &amp; Easy Cheat Sheets 📚✨</h2>
+      <p class="section-sub">Pick a subject and tap any card to unlock its funny memory trick!</p>
+
+      <div class="subject-tabs" role="tablist" aria-label="Choose science subject">
+        <button class="subj-btn is-active" type="button" role="tab" aria-selected="true" data-subj="bio">🧬 Bio</button>
+        <button class="subj-btn" type="button" role="tab" aria-selected="false" data-subj="physics">⚡ Physics</button>
+        <button class="subj-btn" type="button" role="tab" aria-selected="false" data-subj="chem">🧪 Chem</button>
+        <button class="subj-btn" type="button" role="tab" aria-selected="false" data-subj="maths">📐 Maths</button>
+      </div>
+
+      <div class="subj-banner" id="subj-banner">🧬 Biology: Life, cells &amp; DNA made ridiculously easy to remember!</div>
+      <div class="study-grid" id="study-grid"></div>
+    </section>
+
+    <!-- MODULE 2: INTERACTIVE PRACTICE LAB (Bio, Physics, Chem, Maths!) -->
+    <section class="card-box" id="sec-practice" aria-label="Interactive Science and Maths Practice Lab">
+      <h2 class="section-title">Zinia's Practice Lab ✏️🎯</h2>
+      <p class="section-sub">Unlimited mini practice drills with instant step-by-step solutions!</p>
+
+      <div class="subject-tabs" role="tablist" aria-label="Choose practice subject">
+        <button class="subj-btn is-active" type="button" data-prac="bio">🧬 Bio</button>
+        <button class="subj-btn" type="button" data-prac="physics">⚡ Physics</button>
+        <button class="subj-btn" type="button" data-prac="chem">🧪 Chem</button>
+        <button class="subj-btn" type="button" data-prac="maths">📐 Maths</button>
+      </div>
+
+      <div class="practice-top">
+        <span class="prac-pill" id="prac-tag">🧬 Biology Rapid-Fire</span>
+        <span class="prac-pill" id="prac-streak">🔥 Streak 0 • XP 0</span>
+      </div>
+
+      <div class="prac-q-box" id="prac-question">Loading question...</div>
+      <div class="prac-opts" id="prac-options"></div>
+      <div class="prac-solution" id="prac-solution"></div>
+      <button class="btn-primary-pill prac-next-btn" id="prac-next-btn" type="button">Next Practice Problem → ✨</button>
+    </section>
+
+    <!-- MODULE 3: KAWAII "STUDY WITH ME" POMODORO TIMER -->
+    <section class="card-box" id="sec-timer" aria-label="Kawaii study timer">
+      <h2 class="section-title">Study With Me Timer ⏱️🎀</h2>
+      <p class="section-sub">Kitty &amp; Kuromi cheer you on while you crush your chapters!</p>
+
+      <div class="pomo-modes" role="group" aria-label="Study timer mode">
+        <button class="mode-chip is-active" type="button" data-pomo-mode="focus">🔬 Focus 25m</button>
+        <button class="mode-chip" type="button" data-pomo-mode="short">🍜 Break 5m</button>
+        <button class="mode-chip" type="button" data-pomo-mode="long">🌙 Rest 15m</button>
+      </div>
+
+      <div class="pomo-stage" id="pomo-stage">
+        <svg class="sticker-svg pomo-cheer" viewBox="0 0 100 100"><use href="#svg-kitty" /></svg>
+        <div class="pomo-ring-wrap">
+          <svg class="pomo-ring-svg" viewBox="0 0 140 140" aria-hidden="true">
+            <defs>
+              <linearGradient id="pomo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff5c97" />
+                <stop offset="100%" stop-color="#c084fc" />
+              </linearGradient>
+            </defs>
+            <circle class="pomo-ring-bg" cx="70" cy="70" r="60" />
+            <circle class="pomo-ring-prog" id="pomo-ring-prog" cx="70" cy="70" r="60" />
+          </svg>
+          <div class="pomo-center">
+            <span class="pomo-time" id="pomo-time">25:00</span>
+            <span class="pomo-tag" id="pomo-tag">Focus Mode</span>
+          </div>
+        </div>
+        <svg class="sticker-svg pomo-cheer" viewBox="0 0 100 100"><use href="#svg-kuromi" /></svg>
+      </div>
+
+      <p class="pomo-msg" id="pomo-cheer-msg">Ready when you are, Future Scientist Zinia! 🧪💗</p>
+
+      <div class="pomo-actions">
+        <button class="btn-primary-pill" id="pomo-toggle-btn" type="button">▶ Start Studying</button>
+        <button class="btn-ghost-pill" id="pomo-reset-btn" type="button">↺ Reset</button>
+      </div>
+
+      <div class="pomo-sessions" id="pomo-sessions">🏆 Study Sessions Completed: 0</div>
+    </section>
+
+    <!-- MODULE 4: 118-ELEMENT PERIODIC TABLE WORD SPELLER -->
+    <section class="card-box" id="sec-chem" aria-label="Periodic Table Word Speller">
+      <h2 class="section-title">Periodic Table Word Speller 🧪💗</h2>
+      <p class="section-sub">Spell words with all 118 real elements &amp; tap any tile for fun chemistry facts!</p>
+
+      <div class="elem-presets" role="group" aria-label="Preset periodic words">
+        <button class="elem-preset-btn is-active" type="button" data-word="CuTe">Cu·Te</button>
+        <button class="elem-preset-btn" type="button" data-word="GeNiUS">Ge·Ni·U·S</button>
+        <button class="elem-preset-btn" type="button" data-word="SPICY">S·P·I·C·Y 🔥</button>
+        <button class="elem-preset-btn" type="button" data-word="PHySiCs">P·H·Y·Si·Cs</button>
+        <button class="elem-preset-btn" type="button" data-word="BiO">Bi·O</button>
+        <button class="elem-preset-btn" type="button" data-word="BRaInY">B·Ra·In·Y</button>
+      </div>
+
+      <input class="elem-input" id="elem-input" type="text" maxlength="16" value="CuTe" placeholder="Type any word (e.g. cute, physics, icon)..." aria-label="Type word to spell with Periodic Table elements" />
+
+      <div class="elem-tiles" id="elem-tiles" aria-live="polite"></div>
+
+      <div class="elem-detail" id="elem-detail">
+        <p class="elem-detail-head" id="elem-detail-head">29 • Copper (Cu)</p>
+        <span class="elem-detail-meta" id="elem-detail-meta">Metal • 63.546 u</span>
+        <p class="elem-detail-fact" id="elem-detail-fact">Tap any element tile above to see its real chemistry fact!</p>
+      </div>
+    </section>
+
+    <!-- MODULE 5: MIND-BLOWING SCIENCE & SPICE FACT JAR -->
+    <section class="card-box" id="sec-facts" aria-label="Mind-blowing science facts">
+      <h2 class="section-title">Mind-Blowing Science Facts 🧠✨</h2>
+      <p class="section-sub">Fun study-break facts (including the chemistry of your spicy noodles!)</p>
+
+      <div class="fact-display" id="sci-fact-text"></div>
+      <button class="btn-primary-pill prac-next-btn" id="sci-fact-btn" type="button">Pop Another Science Fact 🧪✨</button>
+    </section>
+
+    <footer class="page-footer">
+      <p class="footer-sign">Joy is always cheering for Future Scientist Zinia! 🎓💗</p>
+      <a class="btn-ghost-pill" href="index.html?open=1" style="text-decoration:none;display:inline-block;">← Return to Your Pink Surprise 🎀</a>
+    </footer>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         Shared Helpers: Audio, Toast, Confetti & Synced Theme Toggle
+         ---------------------------------------------------------------------- */
+      const THEME_KEY = 'zinia_card_theme_v1';
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeLabel = document.getElementById('theme-label');
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      const soundToggle = document.getElementById('sound-toggle');
+      const soundIcon = document.getElementById('sound-icon');
+      const fxLayer = document.getElementById('fx-layer');
+      const toastEl = document.getElementById('toast');
+
+      let isMuted = false;
+      let audioCtx = null;
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+      }
+
+      function ensureAudioCtx() {
+        if (isMuted) return null;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          return audioCtx;
+        } catch (e) { return null; }
+      }
+
+      function playPop(freqStart = 660, freqEnd = 990) {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const now = ctx.currentTime;
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freqStart, now);
+          osc.frequency.exponentialRampToValueAtTime(freqEnd, now + 0.09);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.16);
+        } catch (e) {}
+      }
+
+      function playChime() {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        try {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          const now = ctx.currentTime;
+          notes.forEach((f, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now + idx * 0.11);
+            gain.gain.setValueAtTime(0.0001, now + idx * 0.11);
+            gain.gain.exponentialRampToValueAtTime(0.09, now + idx * 0.11 + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.11 + 0.42);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.11);
+            osc.stop(now + idx * 0.11 + 0.44);
+          });
+        } catch (e) {}
+      }
+
+      function launchConfetti(count = 36) {
+        const symbols = ['✨', '💗', '🧪', '🔬', '🎀', '⭐'];
+        const colors = ['#ff4d8d', '#c084fc', '#ffd166', '#ff8fab', '#70e000'];
+        for (let i = 0; i < count; i++) {
+          const piece = document.createElement('div');
+          piece.className = 'confetti-piece';
+          piece.style.left = `${50 + (Math.random() - 0.5) * 20}vw`;
+          piece.style.top = `${42 + (Math.random() - 0.5) * 10}vh`;
+          const a = Math.random() * Math.PI * 2;
+          const v = 100 + Math.random() * 210;
+          const dx = Math.cos(a) * v;
+          const dy = Math.sin(a) * v - 70;
+          const rot = (Math.random() - 0.5) * 600;
+          if (i % 3 === 0) {
+            piece.textContent = symbols[i % symbols.length];
+            piece.style.fontSize = `${14 + Math.random() * 10}px`;
+          } else {
+            piece.style.width = '8px';
+            piece.style.height = '8px';
+            piece.style.background = colors[i % colors.length];
+            piece.style.borderRadius = i % 2 === 0 ? '50%' : '2px';
+          }
+          fxLayer.appendChild(piece);
+          const anim = piece.animate([
+            { transform: 'translate(0,0) rotate(0deg) scale(0.7)', opacity: 1 },
+            { transform: `translate(${dx}px,${dy}px) rotate(${rot}deg) scale(1.1)`, opacity: 1, offset: 0.55 },
+            { transform: `translate(${dx * 1.1}px,${dy + 220}px) rotate(${rot * 1.3}deg) scale(0.5)`, opacity: 0 }
+          ], { duration: 1100 + Math.random() * 600, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'forwards' });
+          anim.onfinish = () => piece.remove();
+        }
+      }
+
+      function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+
+      function applyTheme(theme, announce) {
+        const dark = theme === 'dark';
+        if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+        else document.documentElement.removeAttribute('data-theme');
+        if (themeIcon) themeIcon.textContent = dark ? '🌸' : '🌙';
+        if (themeLabel) themeLabel.textContent = dark ? 'Light' : 'Dark';
+        if (themeMeta) themeMeta.setAttribute('content', dark ? '#1b1028' : '#ffd6e8');
+        try { window.localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+        if (announce) {
+          playPop();
+          showToast(dark ? 'Kuromi Dark Mode on! 💜🌙' : 'Sweet Pink Mode on! 🌸💗');
+        }
+      }
+
+      applyTheme(isDark() ? 'dark' : 'light', false);
+      themeToggle?.addEventListener('click', () => applyTheme(isDark() ? 'light' : 'dark', true));
+      soundToggle?.addEventListener('click', () => {
+        isMuted = !isMuted;
+        if (soundIcon) soundIcon.textContent = isMuted ? '🔇' : '🎵';
+        showToast(isMuted ? 'Sound muted 🔇' : 'Sound on 🎵');
+      });
+
+      /* Quick-Jump Buttons */
+      document.querySelectorAll('.quick-nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playPop();
+          const el = document.getElementById(btn.dataset.jump);
+          if (el && typeof el.scrollIntoView === 'function') {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         Scientist XP & Rank Strip (Shared across Practice Lab & Pomodoro)
+         ---------------------------------------------------------------------- */
+      const XP_KEY = 'zinia_science_xp_v1';
+      const rankEl = document.getElementById('scientist-rank');
+      let totalXP = 0;
+      try { totalXP = parseInt(window.localStorage.getItem(XP_KEY) || '0', 10) || 0; } catch (e) {}
+
+      function getRankLabel(xp) {
+        if (xp >= 300) return '👑 Dr. Zinia PhD';
+        if (xp >= 180) return '💜 Nobel Cutie';
+        if (xp >= 90)  return '✨ Formula Fairy';
+        if (xp >= 30)  return '🧪 Beaker Boss';
+        return '🎀 Lab Cutie';
+      }
+
+      function addXP(amount) {
+        const prevRank = getRankLabel(totalXP);
+        totalXP += amount;
+        try { window.localStorage.setItem(XP_KEY, String(totalXP)); } catch (e) {}
+        const newRank = getRankLabel(totalXP);
+        renderRank();
+        if (newRank !== prevRank) {
+          launchConfetti(42);
+          playChime();
+          showToast(`Level Up!! ${newRank} 🎉`);
+        }
+      }
+
+      function renderRank() {
+        if (rankEl) rankEl.textContent = `${getRankLabel(totalXP)} • ${totalXP} XP`;
+      }
+      renderRank();
+
+      /* ----------------------------------------------------------------------
+         MODULE 1: 4-SUBJECT FUNNY & EASY CHEAT SHEETS (32 Curated Cards!)
+         ---------------------------------------------------------------------- */
+      const SUBJECT_INFO = {
+        bio:     '🧬 Biology: Life, cells, DNA & organs with funny memory tricks!',
+        physics: '⚡ Physics: Motion, energy, electricity & waves made crystal clear!',
+        chem:    '🧪 Chemistry: Moles, gases, redox & periodic trends without the headache!',
+        maths:   '📐 Maths: Algebra, trig, exponents & calculus shortcuts you’ll never forget!'
+      };
+
+      const STUDY_CARDS = {
+        bio: [
+          {
+            name: 'Photosynthesis',
+            eq: '6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂',
+            meaning: 'Plants use sunlight in chloroplasts to turn carbon dioxide + water into glucose and oxygen.',
+            trick: '🌱 Funny Trick: Plants inhale your breath (CO₂), sip water, sunbathe, then bake sugar and gift us O₂!'
+          },
+          {
+            name: 'Cellular Respiration',
+            eq: 'C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP',
+            meaning: 'Mitochondria break down glucose with oxygen to generate ATP cell energy.',
+            trick: '🔋 Funny Trick: Literally Photosynthesis in REVERSE—except mitochondria print ATP cash!'
+          },
+          {
+            name: 'DNA Base Pairing',
+            eq: 'A = T (2)  •  G ≡ C (3)',
+            meaning: 'Adenine pairs with Thymine (2 H-bonds); Guanine pairs with Cytosine (3 H-bonds).',
+            trick: '🍎 Funny Trick: "Apples in the Tree (A-T), Cars in the Garage (C-G)"—and G-C are extra clingy with 3 bonds!'
+          },
+          {
+            name: 'Mitosis Order (PMAT)',
+            eq: 'P → M → A → T',
+            meaning: 'Prophase, Metaphase, Anaphase, Telophase — divides 1 cell into 2 identical daughter cells.',
+            trick: '👯 Funny Trick: "Please Make Another Twin" — M = Middle line-up, A = pulled Apart!'
+          },
+          {
+            name: 'Central Dogma',
+            eq: 'DNA → RNA → Protein',
+            meaning: 'Transcription copies DNA into mRNA; Translation reads mRNA at ribosomes to make proteins.',
+            trick: '📖 Funny Trick: DNA is the VIP recipe book locked in the nucleus; mRNA sneaks a photocopy out to the Ribosome chef!'
+          },
+          {
+            name: 'Taxonomy Order',
+            eq: 'D · K · P · C · O · F · G · S',
+            meaning: 'Domain, Kingdom, Phylum, Class, Order, Family, Genus, Species.',
+            trick: '🍜 Funny Trick: "Dear King Philip Came Over For Good Spicy-noodles!" 🔥'
+          },
+          {
+            name: 'Enzyme Action',
+            eq: 'E + S → ES → E + P',
+            meaning: 'Enzymes lower activation energy without being used up; extreme heat/pH denatures their active site.',
+            trick: '🔑 Funny Trick: Enzymes are picky VIP bouncers—only the matching substrate key fits the lock!'
+          },
+          {
+            name: 'Osmosis Rule',
+            eq: 'High Ψ → Low Ψ',
+            meaning: 'Water diffuses across a semipermeable membrane toward the side with higher solute concentration.',
+            trick: '🧂 Funny Trick: "Salt sucks!" Water always rushes toward the saltier/more crowded side to chill it out.'
+          }
+        ],
+        physics: [
+          {
+            name: "Newton's 2nd Law",
+            eq: 'F = m · a',
+            meaning: 'Net force (N) equals mass (kg) multiplied by acceleration (m/s²).',
+            trick: '🛒 Funny Trick: A cart loaded with 50 noodle packs (big m) needs a way bigger push (F) to zoom!'
+          },
+          {
+            name: 'Kinematics (SUVAT)',
+            eq: 'v = u + at  •  s = ut + ½at²',
+            meaning: 'Also v² = u² + 2as — connects displacement (s), initial (u), final (v), acceleration (a), time (t).',
+            trick: '🕵️ Funny Trick: Spot the ONE variable the question forgot to mention—then pick the formula without it!'
+          },
+          {
+            name: 'Kinetic & Potential',
+            eq: 'KE = ½mv²  •  PE = mgh',
+            meaning: 'Energy of motion (KE) vs stored height energy (PE), both measured in Joules (J).',
+            trick: '🎢 Funny Trick: Kinetic = Kicking/moving (2× speed = 4× KE!); Potential = Parked up high!'
+          },
+          {
+            name: "Ohm's Law & Power",
+            eq: 'V = I · R  •  P = V · I',
+            meaning: 'Voltage (V), Current (A), Resistance (Ω), Electrical Power (Watts).',
+            trick: '🔺 Funny Trick: Picture a VIR triangle (V on top)—cover the letter you want with your thumb!'
+          },
+          {
+            name: 'Wave Equation',
+            eq: 'v = f · λ',
+            meaning: 'Wave speed (m/s) = frequency (Hz) × wavelength (m).',
+            trick: '🚶‍♀️ Funny Trick: Your walking speed = how Frequently you step × how Long (λ) each stride is!'
+          },
+          {
+            name: 'Momentum & Impulse',
+            eq: 'p = m·v  •  F·Δt = Δp',
+            meaning: 'Impulse equals change in momentum; conserved in isolated collisions.',
+            trick: '🎈 Funny Trick: Airbags stretch crash time (Δt ↑) so the impact force (F ↓) becomes soft!'
+          },
+          {
+            name: 'Gravity Law',
+            eq: 'F = G·m₁m₂ / r²',
+            meaning: 'Gravitational pull weakens with the square of distance (G = 6.67×10⁻¹¹ N·m²/kg²).',
+            trick: '🪐 Funny Trick: Move 2× farther away → gravity drops to ¼ (inverse-square drama!).'
+          },
+          {
+            name: 'Work & Pressure',
+            eq: 'W = F·d·cosθ  •  P = F / A',
+            meaning: 'Work (J) requires movement in force direction; Pressure (Pa) = Force ÷ Area.',
+            trick: '👠 Funny Trick: Pointy heels sink into grass while sneakers don’t—tiny area (A ↓) = huge pressure!'
+          }
+        ],
+        chem: [
+          {
+            name: 'Ideal Gas Law',
+            eq: 'P · V = n · R · T',
+            meaning: 'Pressure × Volume = moles × gas constant (R = 8.314 J/mol·K) × Kelvin temperature.',
+            trick: '🍜 Funny Trick: "Pink Vibes = noodles Really Tasty!" (And ALWAYS convert °C to Kelvin: +273.15!)'
+          },
+          {
+            name: 'Mole Formula',
+            eq: 'n = m / M  •  N = n·Nₐ',
+            meaning: 'Moles = mass (g) ÷ molar mass (g/mol). Avogadro’s number Nₐ = 6.022 × 10²³.',
+            trick: '🧁 Funny Trick: A mole is just a chemist’s mega-dozen—6.022×10²³ atoms instead of 12 donuts!'
+          },
+          {
+            name: 'Redox (OIL RIG)',
+            eq: 'Oxidation = Loss • Reduction = Gain',
+            meaning: 'Electrons are lost during oxidation and gained during reduction.',
+            trick: '🦁 Funny Trick: "OIL RIG" or "LEO the lion says GER" (Lose Electrons Oxidation, Gain Electrons Reduction)!'
+          },
+          {
+            name: 'pH & Acid-Base',
+            eq: 'pH = −log[H⁺] • pH+pOH = 14',
+            meaning: 'At 25°C: pH < 7 is acidic, 7 is neutral, > 7 is basic/alkaline.',
+            trick: '🌈 Funny Trick: "BAR" = Blue litmus turns Red in Acid! (Remember: spicy capsaicin loves milk’s casein, not water!)'
+          },
+          {
+            name: 'Dilution Law',
+            eq: 'M₁ · V₁ = M₂ · V₂',
+            meaning: 'Moles of solute stay identical before and after adding solvent.',
+            trick: '🍲 Funny Trick: Adding water to spicy noodle soup doesn’t erase the spice—just spreads it into a bigger bowl!'
+          },
+          {
+            name: 'Molarity',
+            eq: 'M = n / V (Liters)',
+            meaning: 'Concentration in mol/L (moles of solute per liter of solution).',
+            trick: '⚠️ Funny Trick: Exam trap alert! Always divide mL by 1000 to get Liters first!'
+          },
+          {
+            name: 'Periodic Trends',
+            eq: 'Electronegativity: → and ↑',
+            meaning: 'Atomic radius shrinks → across a period, while electronegativity & ionization energy rise → and ↑.',
+            trick: '👑 Funny Trick: Fluorine (top-right) is the ultimate diva electron-thief of the Periodic Table!'
+          },
+          {
+            name: 'Photon Energy',
+            eq: 'E = h·f = h·c / λ',
+            meaning: 'Planck’s constant h = 6.626×10⁻³⁴ J·s; c = 3.00×10⁸ m/s.',
+            trick: '💜 Funny Trick: Tiny wavelength (UV / Kuromi violet) = super fast frequency = way higher energy!'
+          }
+        ],
+        maths: [
+          {
+            name: 'Quadratic Formula',
+            eq: 'x = (−b ± √(b²−4ac)) / 2a',
+            meaning: 'Solves ax² + bx + c = 0. Discriminant D = b² − 4ac tells you how many real roots exist.',
+            trick: '✨ Funny Trick: D > 0 = 2 real roots; D = 0 = 1 twin root; D < 0 = imaginary vibes only!'
+          },
+          {
+            name: 'SOH CAH TOA',
+            eq: 'sin=O/H • cos=A/H • tan=O/A',
+            meaning: 'Right-triangle ratios using Opposite (O), Adjacent (A), and Hypotenuse (H).',
+            trick: '🐴 Funny Trick: "Some Old Horses Can Always Hear Their Owners Approach!"'
+          },
+          {
+            name: 'Pythagoras & Distance',
+            eq: 'a² + b² = c²',
+            meaning: 'Also distance between points: d = √((x₂−x₁)² + (y₂−y₁)²).',
+            trick: '📐 Funny Trick: Hypotenuse c is ALWAYS the longest side—standing right across from the 90° corner!'
+          },
+          {
+            name: 'Algebra Identities',
+            eq: '(a±b)² = a²±2ab+b² • a²−b²=(a−b)(a+b)',
+            meaning: 'Essential expansion & factoring shortcuts for quick exam algebra.',
+            trick: '🚨 Funny Trick: NEVER write (a+b)² = a²+b² — forgetting the middle 2ab makes math teachers cry! 😂'
+          },
+          {
+            name: 'Exponent Laws',
+            eq: 'aᵐ·aⁿ = aᵐ⁺ⁿ  •  (aᵐ)ⁿ = aᵐⁿ',
+            meaning: 'Also a⁰ = 1 (a ≠ 0) and a⁻ⁿ = 1 / aⁿ.',
+            trick: '⚡ Funny Trick: Multiply matching bases → ADD powers; power on power → MULTIPLY powers!'
+          },
+          {
+            name: 'Logarithm Rules',
+            eq: 'log(ab) = log a + log b',
+            meaning: 'Also log(a/b) = log a − log b and log(aⁿ) = n·log a.',
+            trick: '🪄 Funny Trick: Logs just ask "what exponent do I need?" and turn scary × into friendly +!'
+          },
+          {
+            name: 'Calculus Power Rule',
+            eq: 'd/dx(xⁿ)=nxⁿ⁻¹ • ∫xⁿdx=xⁿ⁺¹/(n+1)+C',
+            meaning: 'Core differentiation & integration rules (for n ≠ −1 in integrals).',
+            trick: '🎢 Funny Trick: Derivative = bring power down, minus 1; Integral = add 1, divide, and NEVER forget + C!'
+          },
+          {
+            name: 'Circles & Slope',
+            eq: 'A = πr² • C = 2πr • m = Δy/Δx',
+            meaning: 'Area & circumference of a circle plus straight-line gradient (rise over run).',
+            trick: '🥧 Funny Trick: "Cherry pie’s delicious (C = πd), Apple pies are too (A = πr²)!"'
+          }
+        ]
+      };
+
+      const subjBtns = Array.from(document.querySelectorAll('.subj-btn[data-subj]'));
+      const subjBanner = document.getElementById('subj-banner');
+      const studyGrid = document.getElementById('study-grid');
+
+      function renderStudySubject(key) {
+        const list = STUDY_CARDS[key] || STUDY_CARDS.bio;
+        if (subjBanner) subjBanner.textContent = SUBJECT_INFO[key] || '';
+        if (!studyGrid) return;
+        studyGrid.innerHTML = '';
+        list.forEach((item) => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'study-card';
+          card.innerHTML = `
+            <p class="sc-name">${item.name}</p>
+            <p class="sc-formula">${item.eq}</p>
+            <p class="sc-tap-hint">tap for funny trick ✨</p>
+            <div class="sc-details">
+              <p><strong>Meaning:</strong> ${item.meaning}</p>
+              <p class="sc-trick">${item.trick}</p>
+            </div>`;
+          card.addEventListener('click', () => {
+            playPop();
+            const willOpen = !card.classList.contains('is-open');
+            studyGrid.querySelectorAll('.study-card.is-open').forEach((c) => c.classList.remove('is-open'));
+            if (willOpen) card.classList.add('is-open');
+          });
+          studyGrid.appendChild(card);
+        });
+      }
+
+      subjBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playPop();
+          const key = btn.dataset.subj || 'bio';
+          subjBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          renderStudySubject(key);
+        });
+      });
+
+      renderStudySubject('bio');
+
+      /* ----------------------------------------------------------------------
+         MODULE 2: INTERACTIVE PRACTICE LAB (Unlimited Bio, Physics, Chem, Maths!)
+         ---------------------------------------------------------------------- */
+      const pracBtns = Array.from(document.querySelectorAll('.subj-btn[data-prac]'));
+      const pracTagEl = document.getElementById('prac-tag');
+      const pracStreakEl = document.getElementById('prac-streak');
+      const pracQEl = document.getElementById('prac-question');
+      const pracOptsEl = document.getElementById('prac-options');
+      const pracSolEl = document.getElementById('prac-solution');
+      const pracNextBtn = document.getElementById('prac-next-btn');
+
+      let activePrac = 'bio';
+      let pracStreak = 0;
+      let bioCursor = 0;
+
+      function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+      function shuffleChoices(correct, distractors) {
+        const uniq = [correct];
+        distractors.forEach((d) => {
+          if (!uniq.includes(d) && uniq.length < 4) uniq.push(d);
+        });
+        while (uniq.length < 4) uniq.push(`${Number(correct) ? Number(correct) + uniq.length + 2 : 'None of these'}`);
+        for (let i = uniq.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [uniq[i], uniq[j]] = [uniq[j], uniq[i]];
+        }
+        return { opts: uniq, ans: uniq.indexOf(correct) };
+      }
+
+      const BIO_DRILLS = [
+        {
+          q: 'During which Mitosis phase do chromosomes line up neatly along the MIDDLE equator of the cell?',
+          opts: ['Prophase', 'Metaphase', 'Anaphase', 'Telophase'],
+          ans: 1,
+          sol: 'Metaphase = Middle! Remember PMAT ("Please Make Another Twin"). 🧬'
+        },
+        {
+          q: 'If one DNA strand reads 5′-A T G C-3′, what is the complementary strand?',
+          opts: ['3′-T A C G-5′', '3′-A T G C-5′', '3′-U A C G-5′', '3′-C G T A-5′'],
+          ans: 0,
+          sol: 'Apples in the Tree (A↔T) and Cars in the Garage (G↔C) → T A C G!'
+        },
+        {
+          q: 'In a classic monohybrid cross (Tt × Tt), what is the expected dominant-to-recessive phenotype ratio?',
+          opts: ['1 : 1', '2 : 1', '3 : 1', '9 : 3 : 3 : 1'],
+          ans: 2,
+          sol: 'Punnett square gives TT, Tt, Tt, tt → 3 tall (dominant) : 1 short (recessive) = 3 : 1!'
+        },
+        {
+          q: 'A red blood cell is dropped into super salty water (hypertonic solution). What happens to the cell?',
+          opts: ['It swells and bursts', 'Water leaves and the cell shrivels', 'Nothing changes', 'It turns into a plant cell'],
+          ans: 1,
+          sol: 'Remember "Salt sucks!" Water rushes OUT of the cell into the salty water, making it shrivel (crenate).'
+        },
+        {
+          q: 'Which organelle packages, modifies, and ships proteins like a cellular post office?',
+          opts: ['Golgi apparatus', 'Mitochondria', 'Chloroplast', 'Vacuole'],
+          ans: 0,
+          sol: 'The Golgi apparatus tags and ships proteins in vesicles to their exact destination! 📦'
+        },
+        {
+          q: 'Why does cold milk soothe Mr. Noodles Korean Super Spicy way better than water?',
+          opts: ['Milk’s casein binds oily capsaicin', 'Water adds more acid', 'Milk freezes taste buds', 'Capsaicin dissolves best in pure water'],
+          ans: 0,
+          sol: 'Capsaicin is hydrophobic (oily), so milk’s casein protein grabs and washes it away! 🔥🥛'
+        },
+        {
+          q: 'Which process makes mRNA from a DNA template inside the nucleus?',
+          opts: ['Translation', 'Transcription', 'Osmosis', 'Fermentation'],
+          ans: 1,
+          sol: 'DNA → mRNA is Transcription (writing the script); mRNA → Protein is Translation!'
+        },
+        {
+          q: 'Which red-blood-cell type is the universal emergency red-cell donor?',
+          opts: ['AB+', 'O−', 'A+', 'B−'],
+          ans: 1,
+          sol: 'O negative (O−) has no A, B, or Rh antigens on its surface to trigger recipient antibodies.'
+        }
+      ];
+
+      function generatePhysicsProblem() {
+        const kind = randInt(0, 4);
+        if (kind === 0) {
+          const m = randInt(2, 12), a = randInt(2, 9), f = m * a;
+          const { opts, ans } = shuffleChoices(`${f} N`, [`${m + a} N`, `${f + m} N`, `${Math.max(1, f - a)} N`]);
+          return {
+            tag: '⚡ Physics • F = ma',
+            q: `A ${m} kg cart accelerates at ${a} m/s². What net force is pushing it?`,
+            opts, ans, singleCol: false,
+            sol: `Use Newton's 2nd Law: F = m × a = ${m} × ${a} = ${f} N! ⚡`
+          };
+        }
+        if (kind === 1) {
+          const I = randInt(2, 8), R = randInt(3, 12), V = I * R;
+          const { opts, ans } = shuffleChoices(`${V} V`, [`${I + R} V`, `${V + R} V`, `${Math.max(1, Math.round(R / I))} V`]);
+          return {
+            tag: "⚡ Physics • Ohm's Law",
+            q: `A current of ${I} A flows through a ${R} Ω resistor. What is the voltage (V)?`,
+            opts, ans, singleCol: false,
+            sol: `Ohm's Law: V = I × R = ${I} × ${R} = ${V} V! 🔺`
+          };
+        }
+        if (kind === 2) {
+          const m = randInt(1, 5) * 2, v = randInt(2, 8), ke = 0.5 * m * v * v;
+          const { opts, ans } = shuffleChoices(`${ke} J`, [`${m * v} J`, `${m * v * v} J`, `${ke + m} J`]);
+          return {
+            tag: '⚡ Physics • Kinetic Energy',
+            q: `Find the kinetic energy of a ${m} kg object moving at ${v} m/s.`,
+            opts, ans, singleCol: false,
+            sol: `KE = ½mv² = ½ × ${m} × ${v}² = ${0.5 * m} × ${v * v} = ${ke} J! 🎢`
+          };
+        }
+        if (kind === 3) {
+          const f = randInt(2, 10), lam = randInt(2, 8), spd = f * lam;
+          const { opts, ans } = shuffleChoices(`${spd} m/s`, [`${f + lam} m/s`, `${spd + f} m/s`, `${Math.max(1, spd - lam)} m/s`]);
+          return {
+            tag: '⚡ Physics • Waves',
+            q: `A wave has frequency ${f} Hz and wavelength ${lam} m. What is its speed (v)?`,
+            opts, ans, singleCol: false,
+            sol: `Wave equation: v = f × λ = ${f} × ${lam} = ${spd} m/s! 🌊`
+          };
+        }
+        const u = randInt(2, 10), a = randInt(2, 6), t = randInt(2, 6), v = u + a * t;
+        const { opts, ans } = shuffleChoices(`${v} m/s`, [`${u + a + t} m/s`, `${a * t} m/s`, `${v + a} m/s`]);
+        return {
+          tag: '⚡ Physics • Kinematics',
+          q: `Starting at u = ${u} m/s with acceleration a = ${a} m/s² for t = ${t} s, find final velocity v.`,
+          opts, ans, singleCol: false,
+          sol: `Use v = u + at = ${u} + (${a} × ${t}) = ${u} + ${a * t} = ${v} m/s! 🚀`
+        };
+      }
+
+      function generateChemProblem() {
+        const kind = randInt(0, 3);
+        if (kind === 0) {
+          const ph = randInt(1, 13), poh = 14 - ph;
+          const { opts, ans } = shuffleChoices(`${poh}`, [`${Math.max(0, ph - 1)}`, `${14 + ph}`, `${Math.abs(7 - ph)}`]);
+          return {
+            tag: '🧪 Chemistry • pH & pOH',
+            q: `At 25°C, a solution has pH = ${ph}. What is its pOH?`,
+            opts, ans, singleCol: false,
+            sol: `Remember pH + pOH = 14 → pOH = 14 − ${ph} = ${poh}! (${ph < 7 ? 'Acidic' : ph === 7 ? 'Neutral' : 'Basic'} solution) 🧪`
+          };
+        }
+        if (kind === 1) {
+          const c = randInt(10, 45), k = c + 273;
+          const { opts, ans } = shuffleChoices(`${k} K`, [`${c + 100} K`, `${273 - c} K`, `${k + 10} K`]);
+          return {
+            tag: '🧪 Chemistry • Kelvin',
+            q: `Convert ${c}°C into Kelvin (rounded to nearest whole Kelvin) for PV = nRT.`,
+            opts, ans, singleCol: false,
+            sol: `Always add 273 to °C: ${c} + 273 = ${k} K! 🌡️`
+          };
+        }
+        if (kind === 2) {
+          const mol = randInt(2, 6);
+          const samples = [
+            { name: 'H₂O', M: 18 },
+            { name: 'CO₂', M: 44 },
+            { name: 'CH₄', M: 16 },
+            { name: 'NH₃', M: 17 }
+          ];
+          const s = samples[randInt(0, samples.length - 1)];
+          const mass = mol * s.M;
+          const { opts, ans } = shuffleChoices(`${mass} g`, [`${s.M + mol} g`, `${mass + s.M} g`, `${Math.round(s.M / mol)} g`]);
+          return {
+            tag: '🧪 Chemistry • Moles',
+            q: `What is the mass of ${mol} moles of ${s.name}? (Molar mass M = ${s.M} g/mol)`,
+            opts, ans, singleCol: false,
+            sol: `From n = m / M → m = n × M = ${mol} × ${s.M} = ${mass} g! ⚖️`
+          };
+        }
+        const m1 = randInt(2, 6), v1 = randInt(2, 5) * 10, m2 = randInt(1, 2);
+        const v2 = (m1 * v1) / m2;
+        const { opts, ans } = shuffleChoices(`${v2} mL`, [`${v1 + m1 * 10} mL`, `${v2 + 20} mL`, `${Math.max(10, v1 / m2)} mL`]);
+        return {
+          tag: '🧪 Chemistry • Dilution',
+          q: `Using M₁V₁ = M₂V₂: diluting ${v1} mL of ${m1} M acid down to ${m2} M gives what final volume V₂?`,
+          opts, ans, singleCol: false,
+          sol: `V₂ = (M₁ × V₁) / M₂ = (${m1} × ${v1}) / ${m2} = ${v2} mL! 💧`
+        };
+      }
+
+      function generateMathsProblem() {
+        const kind = randInt(0, 4);
+        if (kind === 0) {
+          const a = randInt(2, 6), x = randInt(2, 9), b = randInt(3, 12), rhs = a * x + b;
+          const { opts, ans } = shuffleChoices(`x = ${x}`, [`x = ${x + 2}`, [`x = ${Math.max(1, x - 1)}`][0], `x = ${x + a}`]);
+          return {
+            tag: '📐 Maths • Algebra',
+            q: `Solve for x:   ${a}x + ${b} = ${rhs}`,
+            opts, ans, singleCol: false,
+            sol: `Subtract ${b} → ${a}x = ${rhs - b}, then divide by ${a} → x = ${x}! ✨`
+          };
+        }
+        if (kind === 1) {
+          const c = randInt(2, 7), n = randInt(2, 5);
+          const coef = c * n, exp = n - 1;
+          const ansStr = exp === 1 ? `${coef}x` : `${coef}x^${exp}`;
+          const { opts, ans } = shuffleChoices(ansStr, [`${c}x^${exp}`, `${coef}x^${n}`, `${c + n}x^${exp}`]);
+          return {
+            tag: '📐 Maths • Calculus',
+            q: `Find the derivative:   d/dx ( ${c}x^${n} )`,
+            opts, ans, singleCol: false,
+            sol: `Power Rule: bring ${n} down & multiply (${c}×${n} = ${coef}), subtract 1 from exponent → ${ansStr}! 🎢`
+          };
+        }
+        if (kind === 2) {
+          const trigBank = [
+            { q: 'What is the exact value of sin(30°)?', a: '1/2', w: ['√3 / 2', '1', '0'], s: 'Classic special angle: sin(30°) = 1/2 (and cos(60°) = 1/2 too!).' },
+            { q: 'What is the exact value of tan(45°)?', a: '1', w: ['0', '1/2', '√3'], s: 'At 45°, Opposite = Adjacent, so tan(45°) = O/A = 1!' },
+            { q: 'What is the exact value of cos(60°)?', a: '1/2', w: ['√3 / 2', '1', '√2 / 2'], s: 'cos(60°) = sin(30°) = 1/2!' },
+            { q: 'What is the exact value of sin(90°)?', a: '1', w: ['0', '1/2', '−1'], s: 'At 90°, the unit circle hits its top point (0, 1) → sin(90°) = 1!' }
+          ];
+          const t = trigBank[randInt(0, trigBank.length - 1)];
+          const { opts, ans } = shuffleChoices(t.a, t.w);
+          return { tag: '📐 Maths • Trig', q: t.q, opts, ans, singleCol: false, sol: t.s };
+        }
+        if (kind === 3) {
+          const m = randInt(2, 5), n = randInt(2, 5);
+          const { opts, ans } = shuffleChoices(`x^${m + n}`, [`x^${m * n}`, `2x^${m + n}`, `x^${Math.abs(m - n) + 1}`]);
+          return {
+            tag: '📐 Maths • Exponents',
+            q: `Simplify:   x^${m} · x^${n}`,
+            opts, ans, singleCol: false,
+            sol: `Same base multiplied → ADD the exponents: ${m} + ${n} = ${m + n} → x^${m + n}! ⚡`
+          };
+        }
+        const pairs = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17]];
+        const [a, b, c] = pairs[randInt(0, pairs.length - 1)];
+        const { opts, ans } = shuffleChoices(`${c}`, [`${a + b}`, `${c + 2}`, `${c - 1}`]);
+        return {
+          tag: '📐 Maths • Pythagoras',
+          q: `A right triangle has legs a = ${a} and b = ${b}. What is hypotenuse c?`,
+          opts, ans, singleCol: false,
+          sol: `c = √(${a}² + ${b}²) = √(${a * a} + ${b * b}) = √${c * c} = ${c}! 📐`
+        };
+      }
+
+      function nextPracticeProblem() {
+        let prob;
+        if (activePrac === 'bio') {
+          const b = BIO_DRILLS[bioCursor % BIO_DRILLS.length];
+          bioCursor += 1;
+          prob = { tag: '🧬 Biology Rapid-Fire', q: b.q, opts: b.opts, ans: b.ans, sol: b.sol, singleCol: true };
+        } else if (activePrac === 'physics') {
+          prob = generatePhysicsProblem();
+        } else if (activePrac === 'chem') {
+          prob = generateChemProblem();
+        } else {
+          prob = generateMathsProblem();
+        }
+
+        if (pracTagEl) pracTagEl.textContent = prob.tag;
+        if (pracStreakEl) pracStreakEl.textContent = `🔥 Streak ${pracStreak} • ${totalXP} XP`;
+        if (pracQEl) pracQEl.textContent = prob.q;
+        if (pracSolEl) { pracSolEl.classList.remove('is-shown'); pracSolEl.textContent = ''; }
+        if (!pracOptsEl) return;
+
+        pracOptsEl.classList.toggle('is-single-col', !!prob.singleCol);
+        pracOptsEl.innerHTML = '';
+
+        prob.opts.forEach((txt, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'prac-opt';
+          btn.textContent = txt;
+          btn.addEventListener('click', () => {
+            const all = pracOptsEl.querySelectorAll('.prac-opt');
+            all.forEach((b, bi) => {
+              b.disabled = true;
+              if (bi === prob.ans) b.classList.add('is-correct');
+            });
+
+            if (i === prob.ans) {
+              pracStreak += 1;
+              addXP(15);
+              playPop(680, 1080);
+              navigator.vibrate?.(18);
+              if (pracSolEl) pracSolEl.textContent = `✨ Nailed it (+15 XP)! ${prob.sol}`;
+              if (pracStreak > 0 && pracStreak % 3 === 0) {
+                launchConfetti(30);
+                showToast(`Genius ${pracStreak}-in-a-row streak!! 🧠💗`);
+              }
+            } else {
+              btn.classList.add('is-wrong');
+              pracStreak = 0;
+              playPop(420, 290);
+              if (pracSolEl) pracSolEl.textContent = `💗 Almost! Step-by-step: ${prob.sol}`;
+            }
+
+            if (pracStreakEl) pracStreakEl.textContent = `🔥 Streak ${pracStreak} • ${totalXP} XP`;
+            if (pracSolEl) pracSolEl.classList.add('is-shown');
+          });
+          pracOptsEl.appendChild(btn);
+        });
+      }
+
+      pracBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playPop();
+          activePrac = btn.dataset.prac || 'bio';
+          pracBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          nextPracticeProblem();
+        });
+      });
+
+      pracNextBtn?.addEventListener('click', () => {
+        playPop();
+        nextPracticeProblem();
+      });
+
+      nextPracticeProblem();
+
+      /* ----------------------------------------------------------------------
+         MODULE 3: KAWAII STUDY POMODORO TIMER (Wall-Clock Accurate)
+         ---------------------------------------------------------------------- */
+      const POMO_MODES = {
+        focus: { sec: 25 * 60, tag: 'Focus Mode',   cheer: 'Focus mode ON — Future Scientist Zinia at work! 🧪💗' },
+        short: { sec: 5 * 60,  tag: 'Noodle Break', cheer: 'Break time! Sip water, stretch, or grab spicy noodles! 🍜💧' },
+        long:  { sec: 15 * 60, tag: 'Cozy Rest',    cheer: 'Long rest earned! Breathe deep & recharge your genius brain 🌙✨' }
+      };
+      const POMO_KEY = 'zinia_study_sessions_v1';
+      const CIRC = 2 * Math.PI * 60;
+
+      const pomoModeBtns = Array.from(document.querySelectorAll('.mode-chip[data-pomo-mode]'));
+      const pomoStage = document.getElementById('pomo-stage');
+      const pomoRing = document.getElementById('pomo-ring-prog');
+      const pomoTimeEl = document.getElementById('pomo-time');
+      const pomoTagEl = document.getElementById('pomo-tag');
+      const pomoMsgEl = document.getElementById('pomo-cheer-msg');
+      const pomoToggleBtn = document.getElementById('pomo-toggle-btn');
+      const pomoResetBtn = document.getElementById('pomo-reset-btn');
+      const pomoSessionsEl = document.getElementById('pomo-sessions');
+
+      let pomoMode = 'focus', pomoTotal = 1500, pomoLeft = 1500, pomoRunning = false, pomoEndAt = 0, pomoTimer = null;
+      let studySessions = 0;
+      try { studySessions = parseInt(window.localStorage.getItem(POMO_KEY) || '0', 10) || 0; } catch (e) {}
+
+      function fmtClock(sec) {
+        const s = Math.max(0, Math.ceil(sec));
+        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      }
+
+      function renderPomo() {
+        if (pomoTimeEl) pomoTimeEl.textContent = fmtClock(pomoLeft);
+        if (pomoTagEl) pomoTagEl.textContent = POMO_MODES[pomoMode].tag;
+        if (pomoRing) {
+          const frac = pomoTotal > 0 ? Math.max(0, Math.min(1, pomoLeft / pomoTotal)) : 1;
+          pomoRing.style.strokeDasharray = CIRC.toFixed(1);
+          pomoRing.style.strokeDashoffset = (CIRC * (1 - frac)).toFixed(1);
+        }
+        pomoStage?.classList.toggle('is-running', pomoRunning);
+        if (pomoToggleBtn) {
+          pomoToggleBtn.textContent = pomoRunning ? '⏸ Pause' : (pomoLeft < pomoTotal && pomoLeft > 0 ? '▶ Resume' : '▶ Start Studying');
+        }
+        if (pomoSessionsEl) pomoSessionsEl.textContent = `🏆 Study Sessions Completed: ${studySessions}`;
+      }
+
+      function stopPomo() {
+        pomoRunning = false;
+        if (pomoTimer) { clearInterval(pomoTimer); pomoTimer = null; }
+      }
+
+      function selectPomo(mode, quiet) {
+        stopPomo();
+        pomoMode = mode;
+        pomoTotal = POMO_MODES[mode].sec;
+        pomoLeft = pomoTotal;
+        pomoModeBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.pomoMode === mode));
+        if (pomoMsgEl) pomoMsgEl.textContent = mode === 'focus' ? 'Ready when you are, Future Scientist Zinia! 🧪💗' : POMO_MODES[mode].cheer;
+        if (!quiet) playPop();
+        renderPomo();
+      }
+
+      pomoModeBtns.forEach((b) => b.addEventListener('click', () => selectPomo(b.dataset.pomoMode || 'focus', false)));
+
+      pomoToggleBtn?.addEventListener('click', () => {
+        ensureAudioCtx();
+        playPop();
+        if (pomoRunning) {
+          pomoLeft = Math.max(0, (pomoEndAt - Date.now()) / 1000);
+          stopPomo();
+          if (pomoMsgEl) pomoMsgEl.textContent = 'Paused — take your time, smartie! 🎀';
+          renderPomo();
+        } else {
+          if (pomoLeft <= 0) pomoLeft = pomoTotal;
+          pomoRunning = true;
+          pomoEndAt = Date.now() + pomoLeft * 1000;
+          if (pomoMsgEl) pomoMsgEl.textContent = POMO_MODES[pomoMode].cheer;
+          pomoTimer = setInterval(() => {
+            pomoLeft = Math.max(0, (pomoEndAt - Date.now()) / 1000);
+            if (pomoLeft <= 0) {
+              stopPomo();
+              pomoLeft = 0;
+              playChime();
+              if (pomoMode === 'focus') {
+                studySessions += 1;
+                try { window.localStorage.setItem(POMO_KEY, String(studySessions)); } catch (e) {}
+                addXP(30);
+                launchConfetti(42);
+                showToast('Study session done! +30 XP! 🎓💗');
+                if (pomoMsgEl) pomoMsgEl.textContent = 'Amazing focus!! Take a 5-min water & spicy-noodle break! 🍜✨';
+              } else {
+                showToast('Break complete — ready to shine! 🔬');
+              }
+              renderPomo();
+            } else {
+              renderPomo();
+            }
+          }, 250);
+          renderPomo();
+        }
+      });
+
+      pomoResetBtn?.addEventListener('click', () => selectPomo(pomoMode, false));
+      renderPomo();
+
+      /* ----------------------------------------------------------------------
+         MODULE 4: 118-ELEMENT PERIODIC TABLE WORD SPELLER
+         ---------------------------------------------------------------------- */
+      const RAW_ELEMENTS = [
+        [1,'H','Hydrogen','1.008','nonmetal'],[2,'He','Helium','4.003','noble'],[3,'Li','Lithium','6.94','metal'],
+        [4,'Be','Beryllium','9.012','metal'],[5,'B','Boron','10.81','metalloid'],[6,'C','Carbon','12.011','nonmetal'],
+        [7,'N','Nitrogen','14.007','nonmetal'],[8,'O','Oxygen','15.999','nonmetal'],[9,'F','Fluorine','18.998','halogen'],
+        [10,'Ne','Neon','20.180','noble'],[11,'Na','Sodium','22.990','metal'],[12,'Mg','Magnesium','24.305','metal'],
+        [13,'Al','Aluminum','26.982','metal'],[14,'Si','Silicon','28.085','metalloid'],[15,'P','Phosphorus','30.974','nonmetal'],
+        [16,'S','Sulfur','32.06','nonmetal'],[17,'Cl','Chlorine','35.45','halogen'],[18,'Ar','Argon','39.948','noble'],
+        [19,'K','Potassium','39.098','metal'],[20,'Ca','Calcium','40.078','metal'],[21,'Sc','Scandium','44.956','metal'],
+        [22,'Ti','Titanium','47.867','metal'],[23,'V','Vanadium','50.942','metal'],[24,'Cr','Chromium','51.996','metal'],
+        [25,'Mn','Manganese','54.938','metal'],[26,'Fe','Iron','55.845','metal'],[27,'Co','Cobalt','58.933','metal'],
+        [28,'Ni','Nickel','58.693','metal'],[29,'Cu','Copper','63.546','metal'],[30,'Zn','Zinc','65.38','metal'],
+        [31,'Ga','Gallium','69.723','metal'],[32,'Ge','Germanium','72.630','metalloid'],[33,'As','Arsenic','74.922','metalloid'],
+        [34,'Se','Selenium','78.971','nonmetal'],[35,'Br','Bromine','79.904','halogen'],[36,'Kr','Krypton','83.798','noble'],
+        [37,'Rb','Rubidium','85.468','metal'],[38,'Sr','Strontium','87.62','metal'],[39,'Y','Yttrium','88.906','metal'],
+        [40,'Zr','Zirconium','91.224','metal'],[41,'Nb','Niobium','92.906','metal'],[42,'Mo','Molybdenum','95.95','metal'],
+        [43,'Tc','Technetium','98','metal'],[44,'Ru','Ruthenium','101.07','metal'],[45,'Rh','Rhodium','102.91','metal'],
+        [46,'Pd','Palladium','106.42','metal'],[47,'Ag','Silver','107.87','metal'],[48,'Cd','Cadmium','112.41','metal'],
+        [49,'In','Indium','114.82','metal'],[50,'Sn','Tin','118.71','metal'],[51,'Sb','Antimony','121.76','metalloid'],
+        [52,'Te','Tellurium','127.60','metalloid'],[53,'I','Iodine','126.90','halogen'],[54,'Xe','Xenon','131.29','noble'],
+        [55,'Cs','Cesium','132.91','metal'],[56,'Ba','Barium','137.33','metal'],[57,'La','Lanthanum','138.91','lanthanide'],
+        [58,'Ce','Cerium','140.12','lanthanide'],[59,'Pr','Praseodymium','140.91','lanthanide'],[60,'Nd','Neodymium','144.24','lanthanide'],
+        [61,'Pm','Promethium','145','lanthanide'],[62,'Sm','Samarium','150.36','lanthanide'],[63,'Eu','Europium','151.96','lanthanide'],
+        [64,'Gd','Gadolinium','157.25','lanthanide'],[65,'Tb','Terbium','158.93','lanthanide'],[66,'Dy','Dysprosium','162.50','lanthanide'],
+        [67,'Ho','Holmium','164.93','lanthanide'],[68,'Er','Erbium','167.26','lanthanide'],[69,'Tm','Thulium','168.93','lanthanide'],
+        [70,'Yb','Ytterbium','173.05','lanthanide'],[71,'Lu','Lutetium','174.97','lanthanide'],[72,'Hf','Hafnium','178.49','metal'],
+        [73,'Ta','Tantalum','180.95','metal'],[74,'W','Tungsten','183.84','metal'],[75,'Re','Rhenium','186.21','metal'],
+        [76,'Os','Osmium','190.23','metal'],[77,'Ir','Iridium','192.22','metal'],[78,'Pt','Platinum','195.08','metal'],
+        [79,'Au','Gold','196.97','metal'],[80,'Hg','Mercury','200.59','metal'],[81,'Tl','Thallium','204.38','metal'],
+        [82,'Pb','Lead','207.2','metal'],[83,'Bi','Bismuth','208.98','metal'],[84,'Po','Polonium','209','metalloid'],
+        [85,'At','Astatine','210','halogen'],[86,'Rn','Radon','222','noble'],[87,'Fr','Francium','223','metal'],
+        [88,'Ra','Radium','226','metal'],[89,'Ac','Actinium','227','lanthanide'],[90,'Th','Thorium','232.04','lanthanide'],
+        [91,'Pa','Protactinium','231.04','lanthanide'],[92,'U','Uranium','238.03','lanthanide'],[93,'Np','Neptunium','237','lanthanide'],
+        [94,'Pu','Plutonium','244','lanthanide'],[95,'Am','Americium','243','lanthanide'],[96,'Cm','Curium','247','lanthanide'],
+        [97,'Bk','Berkelium','247','lanthanide'],[98,'Cf','Californium','251','lanthanide'],[99,'Es','Einsteinium','252','lanthanide'],
+        [100,'Fm','Fermium','257','lanthanide'],[101,'Md','Mendelevium','258','lanthanide'],[102,'No','Nobelium','259','lanthanide'],
+        [103,'Lr','Lawrencium','266','lanthanide'],[104,'Rf','Rutherfordium','267','metal'],[105,'Db','Dubnium','268','metal'],
+        [106,'Sg','Seaborgium','269','metal'],[107,'Bh','Bohrium','270','metal'],[108,'Hs','Hassium','277','metal'],
+        [109,'Mt','Meitnerium','278','metal'],[110,'Ds','Darmstadtium','281','metal'],[111,'Rg','Roentgenium','282','metal'],
+        [112,'Cn','Copernicium','285','metal'],[113,'Nh','Nihonium','286','metal'],[114,'Fl','Flerovium','289','metal'],
+        [115,'Mc','Moscovium','290','metal'],[116,'Lv','Livermorium','293','metal'],[117,'Ts','Tennessine','294','halogen'],
+        [118,'Og','Oganesson','294','noble']
+      ];
+
+      const CAT_LABELS = { nonmetal:'Reactive Nonmetal', metal:'Metal', metalloid:'Metalloid', halogen:'Halogen', noble:'Noble Gas', lanthanide:'Lanthanide / Actinide' };
+      const ELEM_FACTS = {
+        H: 'Lightest & most abundant element in the universe—fueling the Sun and stars!',
+        Li: 'Burns with a gorgeous bright pink-magenta flame in chemistry lab! 💗',
+        B: 'Makes Pyrex borosilicate lab glassware tough enough for high heat.',
+        C: 'The backbone of all organic chemistry—from DNA to sparkling diamonds!',
+        N: 'Makes up ~78% of Earth’s air and builds every amino acid in your body.',
+        O: 'Makes up ~21% of the air we breathe and ~65% of the human body by mass.',
+        Si: 'Powers every smartphone microchip, quartz watch, and fiber-optic cable.',
+        P: 'Powers cells via ATP energy molecules and forms the backbone of DNA!',
+        S: 'Bright lemon-yellow crystals found near volcanoes—and behind garlic’s kick!',
+        K: 'Essential for nerve signals—and burns with a dreamy Kuromi lilac flame! 💜',
+        Ni: 'A silvery magnetic metal common in meteorites and stainless steel.',
+        Cu: 'Gives octopuses blue blood and turns fireworks bright blue-green! ✨',
+        Ge: 'A lustrous semiconductor used in fiber optics and night-vision lenses.',
+        Y: 'Used in bright white LEDs and pink-red laser crystals.',
+        In: 'So soft you can dent it with a fingernail, and bending it makes a "tin cry"!',
+        Te: 'Named after Tellus (Earth)—and paired with Cu it literally spells CuTe! 💗',
+        I: 'Sublimes into a dramatic Kuromi-purple vapor and keeps your thyroid healthy. 💜',
+        Cs: 'Cesium atomic clocks define the exact length of one second!',
+        Bi: 'Forms stunning rainbow-iridescent hopper crystals—one of the prettiest metals in chemistry! 🌈',
+        Ra: 'Discovered by Marie & Pierre Curie—glowed a faint eerie blue in the dark.',
+        U: 'Named after planet Uranus; one of the heaviest naturally occurring elements.'
+      };
+
+      const ELEM_MAP = {};
+      RAW_ELEMENTS.forEach(([num, sym, name, mass, cat]) => { ELEM_MAP[sym.toLowerCase()] = { num, sym, name, mass, cat }; });
+
+      const elemInput = document.getElementById('elem-input');
+      const elemTiles = document.getElementById('elem-tiles');
+      const elemHead = document.getElementById('elem-detail-head');
+      const elemMeta = document.getElementById('elem-detail-meta');
+      const elemFact = document.getElementById('elem-detail-fact');
+      const elemPresetBtns = Array.from(document.querySelectorAll('.elem-preset-btn'));
+
+      function spellWord(raw) {
+        const clean = (raw || '').replace(/[^a-zA-Z]/g, '');
+        const n = clean.length;
+        if (!n) return [];
+        const dp = new Array(n + 1);
+        dp[n] = { covered: 0, tiles: 0, items: [] };
+        for (let i = n - 1; i >= 0; i--) {
+          let best = null;
+          if (i + 2 <= n) {
+            const e2 = ELEM_MAP[clean.slice(i, i + 2).toLowerCase()];
+            if (e2) {
+              const nx = dp[i + 2];
+              best = { covered: nx.covered + 2, tiles: nx.tiles + 1, items: [e2, ...nx.items] };
+            }
+          }
+          const e1 = ELEM_MAP[clean[i].toLowerCase()];
+          if (e1) {
+            const nx = dp[i + 1];
+            const c = { covered: nx.covered + 1, tiles: nx.tiles + 1, items: [e1, ...nx.items] };
+            if (!best || c.covered > best.covered || (c.covered === best.covered && c.tiles < best.tiles)) best = c;
+          }
+          const ns = dp[i + 1];
+          const sk = { covered: ns.covered, tiles: ns.tiles + 1, items: [{ sparkle: true, sym: clean[i].toUpperCase() }, ...ns.items] };
+          if (!best || sk.covered > best.covered) best = sk;
+          dp[i] = best;
+        }
+        return dp[0].items;
+      }
+
+      function showElem(el) {
+        if (!el || el.sparkle) return;
+        if (elemHead) elemHead.textContent = `${el.num} • ${el.name} (${el.sym})`;
+        if (elemMeta) elemMeta.textContent = `${CAT_LABELS[el.cat] || 'Element'} • ${el.mass} u`;
+        if (elemFact) elemFact.textContent = ELEM_FACTS[el.sym] || `${el.name} is element #${el.num} on the Periodic Table (${CAT_LABELS[el.cat] || 'element'}).`;
+      }
+
+      function renderElemWord(word) {
+        if (!elemTiles) return;
+        const items = spellWord(word);
+        elemTiles.innerHTML = '';
+        let first = null;
+        items.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          if (item.sparkle) {
+            btn.className = 'elem-tile cat-sparkle';
+            btn.innerHTML = `<span class="elem-num">✨</span><span class="elem-sym">${item.sym}</span><span class="elem-name">cute</span>`;
+            btn.disabled = true;
+          } else {
+            btn.className = `elem-tile cat-${item.cat}`;
+            btn.innerHTML = `<span class="elem-num">${item.num}</span><span class="elem-sym">${item.sym}</span><span class="elem-name">${item.name}</span>`;
+            btn.addEventListener('click', () => {
+              playPop();
+              elemTiles.querySelectorAll('.elem-tile').forEach((t) => t.classList.remove('is-selected'));
+              btn.classList.add('is-selected');
+              showElem(item);
+            });
+            if (!first) first = { item, btn };
+          }
+          elemTiles.appendChild(btn);
+        });
+        if (first) { first.btn.classList.add('is-selected'); showElem(first.item); }
+      }
+
+      elemPresetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playPop();
+          const w = btn.dataset.word || 'CuTe';
+          elemPresetBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          if (elemInput) elemInput.value = w;
+          renderElemWord(w);
+        });
+      });
+
+      elemInput?.addEventListener('input', () => {
+        const v = elemInput.value;
+        elemPresetBtns.forEach((b) => b.classList.toggle('is-active', (b.dataset.word || '').toLowerCase() === v.trim().toLowerCase()));
+        renderElemWord(v);
+      });
+
+      renderElemWord('CuTe');
+
+      /* ----------------------------------------------------------------------
+         MODULE 5: MIND-BLOWING SCIENCE FACT JAR
+         ---------------------------------------------------------------------- */
+      const FACTS = [
+        '🔥 Capsaicin in Mr. Noodles Korean Super Spicy doesn’t actually burn your tongue—it hacks TRPV1 heat-receptor proteins so your brain thinks your mouth is on fire!',
+        '🐙 Octopuses have 3 hearts, 9 brains, and blue blood powered by copper instead of iron.',
+        '🗼 Because of thermal expansion, the iron Eiffel Tower grows up to 15 cm taller in summer heat!',
+        '🍌 Bananas contain tiny harmless traces of radioactive Potassium-40—physicists jokingly measure small doses in "Banana Equivalent Doses".',
+        '🍯 Pure honey practically never spoils: 3,000-year-old Egyptian honey was found still edible!',
+        '⭐ Almost all the iron in your blood’s hemoglobin was forged inside ancient exploding stars billions of years ago!',
+        '🦋 Butterflies have taste sensors on their feet—they literally taste flowers just by standing on them! 🌸',
+        '💎 Deep inside Uranus and Neptune, crushing pressure is thought to split methane into literal diamond rain!',
+        '🌌 A single teaspoon of neutron star matter would weigh around a billion metric tons on Earth.',
+        '🧬 If you uncoiled all the DNA inside every cell in your body, it could stretch past Pluto and back!'
+      ];
+
+      const factTextEl = document.getElementById('sci-fact-text');
+      const factBtn = document.getElementById('sci-fact-btn');
+      let factIdx = 0;
+      if (factTextEl) factTextEl.textContent = FACTS[0];
+      factBtn?.addEventListener('click', () => {
+        playPop();
+        factIdx = (factIdx + 1) % FACTS.length;
+        if (factTextEl) factTextEl.textContent = FACTS[factIdx];
+      });
+    })();
+  </script>
+</body>
+</html>
