@@ -2339,7 +2339,7 @@
       color: var(--accent-hot);
     }
 
-    /* Unified 2-Tab Arcade Card */
+    /* Unified 3-Tab Arcade Card */
     .arcade-hub-card {
       background: linear-gradient(180deg, rgba(255, 250, 253, 0.97) 0%, rgba(255, 234, 244, 0.96) 100%);
       border: 2.5px solid #ffb3c6;
@@ -2348,9 +2348,9 @@
 
     .arcade-tabs {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-      padding: 5px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
       margin-bottom: 14px;
       background: rgba(255, 255, 255, 0.85);
       border: 2px solid #ffc2d4;
@@ -2363,14 +2363,15 @@
       background: transparent;
       color: var(--text-soft);
       border-radius: 999px;
-      padding: 9px 10px;
+      padding: 8px 4px;
       font-family: 'Fredoka', sans-serif;
-      font-size: 0.86rem;
+      font-size: clamp(0.71rem, 3.1vw, 0.82rem);
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 4px;
+      white-space: nowrap;
       cursor: pointer;
       transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
@@ -2384,6 +2385,263 @@
     }
 
     .arcade-tab-btn:active { transform: scale(0.96); }
+
+    /* ==========================================================================
+       4D. MINI-GAME 3: SAFETY PIN ENGINEER (INSIDE JOKE TRIBUTE)
+       ========================================================================== */
+    .pin-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pin-lives-chip {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: #ffffff;
+      border: 1.5px solid #ffb3c6;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.84rem;
+      line-height: 1;
+      letter-spacing: 1px;
+      box-shadow: 0 3px 8px rgba(255, 77, 141, 0.1);
+      transition: transform 0.18s ease;
+    }
+
+    .pin-lives-chip.is-hurt {
+      transform: scale(1.12);
+      border-color: #ef4444;
+      background: #fff1f2;
+    }
+
+    .pin-progress-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .pin-progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .pin-streak-tag {
+      color: var(--accent-hot);
+      white-space: nowrap;
+    }
+
+    .pin-stage-wrap {
+      aspect-ratio: 360 / 360;
+      background: linear-gradient(180deg, #fff9f2 0%, #ffeef6 65%, #f6ebff 100%);
+    }
+
+    .pin-stage-wrap.is-perfect-flash {
+      box-shadow: 0 0 0 3px #ffd166, 0 10px 28px rgba(251, 191, 36, 0.45);
+    }
+
+    #pin-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+
+    .pin-overlay-hero {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 4px;
+      animation: peekBob 2.6s ease-in-out infinite;
+    }
+
+    .pin-overlay-sub {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      max-width: 280px;
+      margin: 0 auto 10px;
+      line-height: 1.4;
+    }
+
+    .pin-deck {
+      margin-top: 10px;
+      background: linear-gradient(180deg, #fff4f9 0%, #ffe3f0 100%);
+      border: 2px solid #ffb3c6;
+      border-radius: 18px;
+      padding: 10px 12px 12px;
+      text-align: center;
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.8);
+    }
+
+    .pin-deck-tip {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-plum);
+      margin: 0 0 8px;
+      min-height: 1.2em;
+    }
+
+    .pin-fire-btn {
+      width: 100%;
+      border: 3px solid #ffffff;
+      border-radius: 999px;
+      padding: 12px 20px;
+      background: linear-gradient(135deg, #fbbf24 0%, #ff5c97 52%, #ff3d81 100%);
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.04rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #c92561, 0 10px 22px rgba(255, 77, 141, 0.36);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.18s ease;
+      touch-action: manipulation;
+    }
+
+    .pin-fire-btn:active,
+    .pin-fire-btn.is-pressed {
+      transform: translateY(4px) scale(0.98);
+      box-shadow: 0 2px 0 #c92561, 0 4px 10px rgba(255, 77, 141, 0.3);
+    }
+
+    .pin-fire-btn:disabled {
+      opacity: 0.6;
+      filter: grayscale(0.25);
+      cursor: default;
+    }
+
+    /* Official Pin-gineer Badges Shelf */
+    .pin-badge-shelf {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 2px dashed #ffb3c6;
+      border-radius: 18px;
+      padding: 11px 10px 10px;
+    }
+
+    .pin-badge-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+
+    .pin-badge-title {
+      margin: 0;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-plum);
+    }
+
+    .pin-badge-count {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-hot);
+      background: #fff0f6;
+      border: 1.5px solid #ffc2d4;
+      border-radius: 999px;
+      padding: 2px 9px;
+    }
+
+    .pin-badge-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .pin-badge-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 3px;
+      padding: 9px 5px 8px;
+      border-radius: 14px;
+      border: 2px dashed #e2bfd0;
+      background: rgba(255, 248, 252, 0.75);
+      color: var(--text-soft);
+      font-family: 'Fredoka', sans-serif;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .pin-badge-card:active {
+      transform: scale(0.95);
+    }
+
+    .pin-badge-icon {
+      font-size: 1.35rem;
+      line-height: 1.1;
+      filter: grayscale(0.9) opacity(0.5);
+      transition: filter 0.3s ease, transform 0.3s ease;
+    }
+
+    .pin-badge-name {
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--text-soft);
+    }
+
+    .pin-badge-req {
+      font-size: 0.61rem;
+      font-weight: 600;
+      color: #a6768f;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 999px;
+      padding: 1px 6px;
+      margin-top: 1px;
+    }
+
+    .pin-badge-card.is-earned {
+      border-style: solid;
+      border-color: #f59e0b;
+      background: linear-gradient(155deg, #fffbeb 0%, #fff0f7 55%, #f5edff 100%);
+      box-shadow: 0 6px 14px rgba(245, 158, 11, 0.22);
+    }
+
+    .pin-badge-card.is-earned .pin-badge-icon {
+      filter: none;
+      transform: scale(1.08);
+    }
+
+    .pin-badge-card.is-earned .pin-badge-name {
+      color: var(--text-plum);
+    }
+
+    .pin-badge-card.is-earned .pin-badge-req {
+      background: linear-gradient(135deg, #ff7aa2 0%, #f59e0b 100%);
+      color: #ffffff;
+    }
+
+    .pin-badge-card.is-chief.is-earned {
+      border-color: #ff4d8d;
+      background: linear-gradient(145deg, #fef3c7 0%, #fce7f3 50%, #ede9fe 100%);
+      box-shadow: 0 8px 18px rgba(255, 77, 141, 0.26);
+    }
 
     .arcade-panel {
       display: none;
@@ -3461,6 +3719,79 @@
       border-color: #ffe4f0;
     }
 
+    /* Dark Mode: Safety Pin Engineer Mini-Game */
+    [data-theme="dark"] .pin-lives-chip {
+      background: #231436;
+      border-color: rgba(255, 117, 181, 0.5);
+    }
+
+    [data-theme="dark"] .pin-lives-chip.is-hurt {
+      background: #4a1932;
+      border-color: #fb7185;
+    }
+
+    [data-theme="dark"] .pin-stage-wrap {
+      background: #1b102b;
+    }
+
+    [data-theme="dark"] .pin-deck {
+      background: linear-gradient(180deg, #3c2057 0%, #2a1540 100%);
+      border-color: rgba(216, 180, 254, 0.45);
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.06);
+    }
+
+    [data-theme="dark"] .pin-deck-tip {
+      color: #fce7f3;
+    }
+
+    [data-theme="dark"] .pin-fire-btn {
+      border-color: #ffe4f0;
+      box-shadow: 0 6px 0 #7a123b, 0 10px 24px rgba(255, 77, 141, 0.45);
+    }
+
+    [data-theme="dark"] .pin-fire-btn:active,
+    [data-theme="dark"] .pin-fire-btn.is-pressed {
+      box-shadow: 0 2px 0 #7a123b, 0 4px 10px rgba(255, 77, 141, 0.32);
+    }
+
+    [data-theme="dark"] .pin-badge-shelf {
+      background: rgba(28, 16, 44, 0.85);
+      border-color: rgba(216, 180, 254, 0.45);
+    }
+
+    [data-theme="dark"] .pin-badge-count {
+      background: #2f1a48;
+      border-color: #c084fc;
+      color: #fde68a;
+    }
+
+    [data-theme="dark"] .pin-badge-card {
+      background: rgba(41, 24, 64, 0.72);
+      border-color: rgba(216, 180, 254, 0.3);
+      color: #a98bc4;
+    }
+
+    [data-theme="dark"] .pin-badge-req {
+      background: rgba(22, 12, 36, 0.78);
+      color: #b799d4;
+    }
+
+    [data-theme="dark"] .pin-badge-card.is-earned {
+      border-color: #fbbf24;
+      background: linear-gradient(155deg, #4b3118 0%, #4a1f45 55%, #371c56 100%);
+      box-shadow: 0 6px 16px rgba(251, 191, 36, 0.22);
+    }
+
+    [data-theme="dark"] .pin-badge-card.is-earned .pin-badge-name {
+      color: #fef3c7;
+    }
+
+    [data-theme="dark"] .pin-badge-card.is-chief.is-earned {
+      border-color: #ff75b5;
+      background: linear-gradient(145deg, #573616 0%, #5c1f49 52%, #3f1d66 100%);
+      box-shadow: 0 8px 20px rgba(255, 117, 181, 0.3);
+    }
+
     [data-theme="dark"] .flip-front.is-spicy {
       background: linear-gradient(160deg, #451c2d 0%, #2f1423 100%);
       border-color: rgba(255, 130, 130, 0.55);
@@ -4377,17 +4708,20 @@
         </div>
       </section>
 
-      <!-- 5. ZINIA'S ARCADE (2-TAB SWITCHER: CLAW MACHINE & KAWAII CATCH) -->
+      <!-- 5. ZINIA'S ARCADE (3-TAB SWITCHER: CLAW MACHINE, KAWAII CATCH & SAFETY PIN ENGINEER) -->
       <section class="card-box arcade-hub-card jump-target" id="zinia-arcade-card" aria-label="Zinia's Arcade Mini-Games">
         <h2 class="section-title">Zinia's Arcade 🕹️✨</h2>
-        <p class="section-sub">Switch between both games &amp; unlock hidden treats from Joy!</p>
+        <p class="section-sub">Switch between all 3 games &amp; unlock prizes, badges &amp; hidden treats!</p>
 
         <div class="arcade-tabs" role="tablist" aria-label="Choose a mini-game">
           <button class="arcade-tab-btn is-active" id="tab-btn-claw" type="button" role="tab" aria-selected="true" aria-controls="claw-machine-card" data-arcade-tab="claw">
-            <span>🧸</span><span>Claw Machine</span>
+            <span>🧸</span><span>Claw</span>
           </button>
           <button class="arcade-tab-btn" id="tab-btn-catch" type="button" role="tab" aria-selected="false" aria-controls="kawaii-game-card" data-arcade-tab="catch">
-            <span>🎮</span><span>Kawaii Catch</span>
+            <span>🎮</span><span>Catch</span>
+          </button>
+          <button class="arcade-tab-btn" id="tab-btn-pin" type="button" role="tab" aria-selected="false" aria-controls="pin-game-card" data-arcade-tab="pin">
+            <span>📎</span><span>Pin-gineer</span>
           </button>
         </div>
 
@@ -4570,6 +4904,122 @@
               <p>
                 Psst — you unlocked my hidden note! Just like you caught all those cute treats, you effortlessly make every moment sweeter just by being you. Screenshot your high score and send it to Joy — bragging rights &amp; extra packs of Mr. Noodles Korean Super Spicy are officially waiting for you! 🔥🍜💗
               </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB PANEL 3: SAFETY PIN ENGINEER (INSIDE JOKE TRIBUTE!) -->
+        <div class="arcade-panel" id="pin-game-card" role="tabpanel" aria-labelledby="tab-btn-pin">
+          <p class="panel-sub">Tap at the exact right moment to fasten missing buttons with a shiny kawaii safety pin! 📎✨</p>
+
+          <!-- HUD Strip -->
+          <div class="game-hud">
+            <div class="hud-pill">
+              <span class="hud-label">Score</span>
+              <span class="hud-value" id="pin-score">0</span>
+            </div>
+            <div class="hud-pill">
+              <span class="hud-label">Pinned 📎</span>
+              <span class="hud-value" id="pin-count">0</span>
+            </div>
+            <div class="hud-pill hud-best">
+              <span class="hud-label">Best 🏆</span>
+              <span class="hud-value" id="pin-best">0</span>
+            </div>
+          </div>
+
+          <!-- Lives + Badge Progress Strip -->
+          <div class="pin-status-row">
+            <span class="pin-lives-chip" id="pin-lives" aria-label="Lives remaining">💗💗💗</span>
+            <div class="pin-progress-wrap">
+              <div class="pin-progress-meta">
+                <span id="pin-next-badge">Next: Apprentice Pin-gineer (0/4)</span>
+                <span class="pin-streak-tag" id="pin-streak">Combo 0x</span>
+              </div>
+              <div class="fever-track" aria-label="Next badge progress">
+                <div class="fever-fill" id="pin-progress-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Safety Pin Workshop Canvas -->
+          <div class="game-stage-wrap pin-stage-wrap" id="pin-stage-wrap">
+            <canvas id="pin-canvas" width="360" height="360" aria-label="Safety Pin Engineer mini-game area"></canvas>
+
+            <!-- Start Overlay -->
+            <div class="game-overlay" id="pin-start-overlay">
+              <svg class="sticker-svg pin-overlay-hero" viewBox="0 0 100 100" aria-hidden="true">
+                <use href="#svg-aw-safetypin" />
+              </svg>
+              <p class="overlay-title">Safety Pin Engineer! 📎✨</p>
+              <p class="pin-overlay-sub">
+                Buttons? Never heard of her. Fasten drifting wardrobe emergencies right inside the glowing target!
+              </p>
+
+              <div class="game-legend" aria-hidden="true">
+                <span class="legend-chip">🧸 Torn Teddy</span>
+                <span class="legend-chip">🧥 Loose Cardigan</span>
+                <span class="legend-chip">🎒 Backpack Strap</span>
+                <span class="legend-chip">👑 Royal Cape</span>
+              </div>
+
+              <button class="game-play-btn" id="pin-start-btn" type="button">
+                Start Pinning! 📎✨
+              </button>
+              <p class="game-hint">Tap the workshop, PIN IT! button, or press Space</p>
+            </div>
+
+            <!-- Results Overlay -->
+            <div class="game-overlay is-hidden" id="pin-over-overlay">
+              <span class="rank-badge" id="pin-over-rank">Apprentice Pin-gineer 📎</span>
+              <div class="victory-score-row">
+                <span class="victory-score" id="pin-final-score">0</span>
+                <span class="new-best-pill" id="pin-new-best">NEW BEST ✨</span>
+              </div>
+              <div class="victory-stats">
+                <div class="v-stat">Pinned<strong id="pin-stat-pinned">0</strong></div>
+                <div class="v-stat">Perfects<strong id="pin-stat-perfect">0</strong></div>
+                <div class="v-stat">Best Combo<strong id="pin-stat-streak">0</strong></div>
+              </div>
+              <p class="victory-msg" id="pin-over-msg">Buttons officially retired! 📎💗</p>
+              <div class="victory-actions">
+                <button class="game-play-btn" id="pin-replay-btn" type="button">Pin Again! 📎</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tactile Arcade Launch Deck -->
+          <div class="pin-deck">
+            <p class="pin-deck-tip" id="pin-deck-tip">Wait for the glowing missing button to hit center, then tap!</p>
+            <button class="pin-fire-btn" id="pin-fire-btn" type="button" disabled>
+              <span>📎</span>
+              <span>PIN IT NOW!</span>
+              <span>✨</span>
+            </button>
+          </div>
+
+          <!-- Official Badges Showcase Shelf -->
+          <div class="pin-badge-shelf" id="pin-badge-shelf">
+            <div class="pin-badge-head">
+              <p class="pin-badge-title">🏅 Official Engineering Badges</p>
+              <span class="pin-badge-count" id="pin-badge-count">0 / 3 Earned</span>
+            </div>
+            <div class="pin-badge-grid" aria-label="Safety Pin Engineer badges">
+              <button class="pin-badge-card" type="button" data-pin-badge="apprentice">
+                <span class="pin-badge-icon" aria-hidden="true">🧷</span>
+                <span class="pin-badge-name">Apprentice Pin-gineer</span>
+                <span class="pin-badge-req">🔒 Pin 4</span>
+              </button>
+              <button class="pin-badge-card" type="button" data-pin-badge="master">
+                <span class="pin-badge-icon" aria-hidden="true">✨</span>
+                <span class="pin-badge-name">Master of Fasteners</span>
+                <span class="pin-badge-req">🔒 Pin 10</span>
+              </button>
+              <button class="pin-badge-card is-chief" type="button" data-pin-badge="chief">
+                <span class="pin-badge-icon" aria-hidden="true">👑</span>
+                <span class="pin-badge-name">Safety Pin Chief Officer</span>
+                <span class="pin-badge-req">🔒 Pin 18</span>
+              </button>
             </div>
           </div>
         </div>
@@ -5382,20 +5832,24 @@
       });
 
       const arcadeTabBtns = Array.from(document.querySelectorAll('.arcade-tab-btn'));
-      const clawPanelEl = document.getElementById('claw-machine-card');
-      const catchPanelEl = document.getElementById('kawaii-game-card');
+      const arcadePanels = {
+        claw: document.getElementById('claw-machine-card'),
+        catch: document.getElementById('kawaii-game-card'),
+        pin: document.getElementById('pin-game-card')
+      };
 
       function selectArcadeTab(tabName) {
-        const isClaw = tabName !== 'catch';
+        const activeTab = arcadePanels[tabName] ? tabName : 'claw';
         arcadeTabBtns.forEach((b) => {
-          const active = b.dataset.arcadeTab === (isClaw ? 'claw' : 'catch');
+          const active = b.dataset.arcadeTab === activeTab;
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-selected', active ? 'true' : 'false');
         });
-        if (clawPanelEl) clawPanelEl.classList.toggle('is-active', isClaw);
-        if (catchPanelEl) catchPanelEl.classList.toggle('is-active', !isClaw);
+        Object.keys(arcadePanels).forEach((key) => {
+          if (arcadePanels[key]) arcadePanels[key].classList.toggle('is-active', key === activeTab);
+        });
         try {
-          window.dispatchEvent(new CustomEvent('zinia-arcade-tab', { detail: { tab: isClaw ? 'claw' : 'catch' } }));
+          window.dispatchEvent(new CustomEvent('zinia-arcade-tab', { detail: { tab: activeTab } }));
         } catch (err) {}
       }
 
@@ -8073,6 +8527,1798 @@
         }
 
         requestAnimationFrame(clawTick);
+      })();
+
+      /* ----------------------------------------------------------------------
+         MINI-GAME ENGINE 3: SAFETY PIN ENGINEER! (Inside Joke Tribute)
+         Cute physics/timing workshop mini-game where items drift across a
+         ribbon rail with missing buttons (torn teddy bear, loose cardigan,
+         backpack strap, royal cape) and Zinia taps right on time to fasten
+         them with a shiny kawaii safety pin & earn official badges!
+         ---------------------------------------------------------------------- */
+      (function initSafetyPinGame() {
+        const PW = 360;
+        const PH = 360;
+        const RAIL_Y = 148;
+        const TARGET_Y = 192;
+        const CENTER_X = PW / 2;
+        const LAUNCHER_Y = 316;
+        const MAX_LIVES = 3;
+
+        const PERFECT_WIN = 16;
+        const GOOD_WIN = 36;
+        const CLOSE_WIN = 52;
+
+        const STORAGE_PIN_BEST = 'zinia_pin_engineer_best_v1';
+        const STORAGE_PIN_BADGES = 'zinia_pin_engineer_badges_v1';
+
+        const PIN_BADGES = [
+          {
+            id: 'apprentice',
+            name: 'Apprentice Pin-gineer',
+            icon: '🧷',
+            threshold: 4,
+            quote: 'First safety-pin patent filed! Buttons are officially nervous! 🧷✨'
+          },
+          {
+            id: 'master',
+            name: 'Master of Fasteners',
+            icon: '✨',
+            threshold: 10,
+            quote: 'Teddy bears, cardigans, backpacks & capes — zero loose seams on Zinia’s watch! ✨📎'
+          },
+          {
+            id: 'chief',
+            name: 'Safety Pin Chief Officer',
+            icon: '👑',
+            threshold: 18,
+            quote: 'All hail the Safety Pin Chief Officer! Buttons have officially retired worldwide! 👑📎'
+          }
+        ];
+
+        const ITEM_CATALOG = [
+          { type: 'teddy',    label: 'Torn Teddy Bear', targetOffX: 0,  targetOffY: 22, hangOffY: 44, speedMul: 0.96 },
+          { type: 'cardigan', label: 'Loose Cardigan',  targetOffX: 0,  targetOffY: 16, hangOffY: 44, speedMul: 1.0  },
+          { type: 'backpack', label: 'Backpack Strap',  targetOffX: 16, targetOffY: 18, hangOffY: 44, speedMul: 1.04 },
+          { type: 'cape',     label: 'Royal Cape',      targetOffX: 0,  targetOffY: 4,  hangOffY: 48, speedMul: 1.08 }
+        ];
+
+        const PERFECT_CALLOUTS = [
+          'PERFECT PIN! ✨',
+          'Buttons? Retired! 📎',
+          'Nobel Pin-gineer! 🏆',
+          'Pure Precision! ⚡'
+        ];
+        const GOOD_CALLOUTS = [
+          'PINNED! 💗',
+          'Snug & Cozy! 🎀',
+          'Fastened! 📎',
+          'Nice Save! ✨'
+        ];
+        const CLOSE_CALLOUTS = [
+          'Crooked... Still Works! 😂',
+          'Held By Faith! 📎',
+          'Close Pin! 😅'
+        ];
+
+        const canvas = document.getElementById('pin-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+
+        const stageWrap = document.getElementById('pin-stage-wrap');
+        const scoreEl = document.getElementById('pin-score');
+        const countEl = document.getElementById('pin-count');
+        const bestEl = document.getElementById('pin-best');
+        const livesEl = document.getElementById('pin-lives');
+        const nextBadgeEl = document.getElementById('pin-next-badge');
+        const streakEl = document.getElementById('pin-streak');
+        const progressFillEl = document.getElementById('pin-progress-fill');
+        const deckTipEl = document.getElementById('pin-deck-tip');
+
+        const startOverlay = document.getElementById('pin-start-overlay');
+        const overOverlay = document.getElementById('pin-over-overlay');
+        const startBtn = document.getElementById('pin-start-btn');
+        const replayGameBtn = document.getElementById('pin-replay-btn');
+        const fireBtn = document.getElementById('pin-fire-btn');
+
+        const overRankEl = document.getElementById('pin-over-rank');
+        const finalScoreEl = document.getElementById('pin-final-score');
+        const newBestPill = document.getElementById('pin-new-best');
+        const statPinnedEl = document.getElementById('pin-stat-pinned');
+        const statPerfectEl = document.getElementById('pin-stat-perfect');
+        const statStreakEl = document.getElementById('pin-stat-streak');
+        const overMsgEl = document.getElementById('pin-over-msg');
+
+        const badgeCountEl = document.getElementById('pin-badge-count');
+        const badgeCards = Array.from(document.querySelectorAll('.pin-badge-card[data-pin-badge]'));
+
+        /* HiDPI Setup */
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+        function setupPinDPR() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.round(PW * dpr);
+          canvas.height = Math.round(PH * dpr);
+        }
+        setupPinDPR();
+        window.addEventListener('resize', setupPinDPR);
+
+        function roundRect(c, x, y, w, h, r) {
+          const rad = Math.min(r, w / 2, h / 2);
+          c.beginPath();
+          c.moveTo(x + rad, y);
+          c.arcTo(x + w, y, x + w, y + h, rad);
+          c.arcTo(x + w, y + h, x, y + h, rad);
+          c.arcTo(x, y + h, x, y, rad);
+          c.arcTo(x, y, x + w, y, rad);
+          c.closePath();
+        }
+
+        /* Persisted High Score & Badges */
+        let bestScore = 0;
+        let earnedBadges = [];
+        try {
+          bestScore = parseInt(window.localStorage.getItem(STORAGE_PIN_BEST) || '0', 10) || 0;
+          const rawBadges = window.localStorage.getItem(STORAGE_PIN_BADGES);
+          if (rawBadges) {
+            const parsed = JSON.parse(rawBadges);
+            if (Array.isArray(parsed)) {
+              earnedBadges = parsed.filter((id) => PIN_BADGES.some((b) => b.id === id));
+            }
+          }
+        } catch (e) {}
+
+        function savePinProgress() {
+          try {
+            window.localStorage.setItem(STORAGE_PIN_BEST, String(bestScore));
+            window.localStorage.setItem(STORAGE_PIN_BADGES, JSON.stringify(earnedBadges));
+          } catch (e) {}
+        }
+
+        function renderBadgeShelf() {
+          badgeCards.forEach((card) => {
+            const id = card.dataset.pinBadge;
+            const meta = PIN_BADGES.find((b) => b.id === id);
+            if (!meta) return;
+            const earned = earnedBadges.includes(id);
+            card.classList.toggle('is-earned', earned);
+            const reqEl = card.querySelector('.pin-badge-req');
+            if (reqEl) {
+              reqEl.textContent = earned ? 'EARNED ✓' : `🔒 Pin ${meta.threshold}`;
+            }
+          });
+          if (badgeCountEl) {
+            badgeCountEl.textContent = `${earnedBadges.length} / ${PIN_BADGES.length} Earned`;
+          }
+        }
+
+        badgeCards.forEach((card) => {
+          card.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = card.dataset.pinBadge;
+            const meta = PIN_BADGES.find((b) => b.id === id);
+            if (!meta) return;
+            playTinyPop();
+            navigator.vibrate?.(14);
+            if (earnedBadges.includes(id)) {
+              showToast(`${meta.icon} ${meta.name}: ${meta.quote}`);
+            } else {
+              showToast(`🔒 Pin ${meta.threshold} items in one run to earn ${meta.name}!`);
+            }
+          });
+        });
+
+        /* Web Audio SFX */
+        const PIN_NOTES = [587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51];
+
+        function playPinSnapSfx(tier, comboVal) {
+          const ac = ensureAudioCtx();
+          if (!ac) return;
+          try {
+            const now = ac.currentTime;
+            const baseFreq = PIN_NOTES[Math.min(comboVal, PIN_NOTES.length - 1)];
+
+            // Crisp metallic safety-pin clasp click
+            const clickOsc = ac.createOscillator();
+            const clickGain = ac.createGain();
+            clickOsc.type = 'triangle';
+            clickOsc.frequency.setValueAtTime(1650, now);
+            clickOsc.frequency.exponentialRampToValueAtTime(920, now + 0.045);
+            clickGain.gain.setValueAtTime(0.08, now);
+            clickGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+            clickOsc.connect(clickGain);
+            clickGain.connect(ac.destination);
+            clickOsc.start(now);
+            clickOsc.stop(now + 0.06);
+
+            // Cheerful chime note (double sparkle on Perfect!)
+            const notes = tier === 'perfect' ? [baseFreq, baseFreq * 1.5] : [baseFreq];
+            notes.forEach((f, idx) => {
+              const osc = ac.createOscillator();
+              const gain = ac.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(f, now + 0.03 + idx * 0.055);
+              gain.gain.setValueAtTime(0.0001, now + 0.03 + idx * 0.055);
+              gain.gain.exponentialRampToValueAtTime(tier === 'perfect' ? 0.1 : 0.075, now + 0.045 + idx * 0.055);
+              gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24 + idx * 0.07);
+              osc.connect(gain);
+              gain.connect(ac.destination);
+              osc.start(now + 0.03 + idx * 0.055);
+              osc.stop(now + 0.34 + idx * 0.07);
+            });
+          } catch (e) {}
+        }
+
+        function playPinMissSfx() {
+          const ac = ensureAudioCtx();
+          if (!ac) return;
+          try {
+            const now = ac.currentTime;
+            const osc = ac.createOscillator();
+            const gain = ac.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(340, now);
+            osc.frequency.exponentialRampToValueAtTime(165, now + 0.16);
+            osc.frequency.exponentialRampToValueAtTime(220, now + 0.24);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
+            osc.connect(gain);
+            gain.connect(ac.destination);
+            osc.start(now);
+            osc.stop(now + 0.28);
+          } catch (e) {}
+        }
+
+        function playPinBadgeSfx(isChief) {
+          const ac = ensureAudioCtx();
+          if (!ac) return;
+          try {
+            const now = ac.currentTime;
+            const notes = isChief
+              ? [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98]
+              : [523.25, 659.25, 783.99, 1046.5];
+            notes.forEach((f, i) => {
+              const osc = ac.createOscillator();
+              const gain = ac.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(f, now + i * 0.07);
+              gain.gain.setValueAtTime(0.0001, now + i * 0.07);
+              gain.gain.exponentialRampToValueAtTime(0.1, now + i * 0.07 + 0.02);
+              gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.07 + 0.36);
+              osc.connect(gain);
+              gain.connect(ac.destination);
+              osc.start(now + i * 0.07);
+              osc.stop(now + i * 0.07 + 0.4);
+            });
+          } catch (e) {}
+        }
+
+        /* Game State */
+        let state = 'idle'; // 'idle' | 'playing' | 'over'
+        let isTabVisible = false;
+        let score = 0;
+        let pinnedCount = 0;
+        let perfectCount = 0;
+        let streak = 0;
+        let maxStreak = 0;
+        let lives = MAX_LIVES;
+        let spawnTimer = 0.4;
+        let fireCooldown = 0;
+        let launcherRecoil = 0;
+        let shakeTimer = 0;
+        let bannerText = '';
+        let bannerTimer = 0;
+        let lastTypeIndex = -1;
+        let runEarnedIds = [];
+
+        let items = [];
+        let flyingPins = [];
+        let particles = [];
+        let floatTexts = [];
+        let retiredButtons = [];
+
+        /* Idle showcase preview item so the blurred backdrop looks adorable */
+        let demoItem = {
+          type: 'teddy',
+          label: 'Torn Teddy Bear',
+          x: 110,
+          y: RAIL_Y + 44,
+          dir: 1,
+          speed: 58,
+          targetOffX: 0,
+          targetOffY: 22,
+          hangOffY: 44,
+          pinned: false,
+          pinIncoming: false,
+          pinAngle: -0.22,
+          pinPop: 0,
+          swayAngle: 0,
+          swayVel: 0,
+          scaleBump: 0,
+          phase: 0,
+          isGolden: false
+        };
+
+        function getRankForCount(count) {
+          if (count >= 18) return { name: 'Safety Pin Chief Officer', icon: '👑', tier: 3 };
+          if (count >= 10) return { name: 'Master of Fasteners', icon: '✨', tier: 2 };
+          if (count >= 4)  return { name: 'Apprentice Pin-gineer', icon: '🧷', tier: 1 };
+          return { name: 'Rookie Button-Retirer', icon: '📎', tier: 0 };
+        }
+
+        function updatePinHud(bumpScore) {
+          if (scoreEl) {
+            scoreEl.textContent = String(score);
+            if (bumpScore) {
+              scoreEl.classList.remove('bump');
+              void scoreEl.offsetWidth;
+              scoreEl.classList.add('bump');
+              setTimeout(() => scoreEl.classList.remove('bump'), 150);
+            }
+          }
+          if (countEl) countEl.textContent = String(pinnedCount);
+          if (bestEl) bestEl.textContent = String(bestScore);
+
+          if (livesEl) {
+            let hearts = '';
+            for (let i = 0; i < MAX_LIVES; i++) {
+              hearts += i < lives ? '💗' : '🤍';
+            }
+            livesEl.textContent = hearts;
+          }
+
+          if (streakEl) {
+            streakEl.textContent = streak >= 3 ? `Combo ${streak}x 🔥` : `Combo ${streak}x`;
+          }
+
+          // Progress bar toward next badge
+          const nextBadge = PIN_BADGES.find((b) => pinnedCount < b.threshold);
+          if (nextBadgeEl && progressFillEl) {
+            if (nextBadge) {
+              const prevThreshold = nextBadge.id === 'apprentice' ? 0 : (nextBadge.id === 'master' ? 4 : 10);
+              const pct = Math.max(0, Math.min(100, ((pinnedCount - prevThreshold) / (nextBadge.threshold - prevThreshold)) * 100));
+              nextBadgeEl.textContent = `Next: ${nextBadge.name} (${pinnedCount}/${nextBadge.threshold})`;
+              progressFillEl.style.width = `${pct}%`;
+              progressFillEl.classList.remove('is-fever');
+            } else {
+              nextBadgeEl.textContent = '👑 Safety Pin Chief Officer Achieved!';
+              progressFillEl.style.width = '100%';
+              progressFillEl.classList.add('is-fever');
+            }
+          }
+        }
+
+        function checkBadgeUnlocks() {
+          PIN_BADGES.forEach((badge) => {
+            if (pinnedCount >= badge.threshold && !runEarnedIds.includes(badge.id)) {
+              runEarnedIds.push(badge.id);
+              const isBrandNew = !earnedBadges.includes(badge.id);
+              if (isBrandNew) {
+                earnedBadges.push(badge.id);
+                savePinProgress();
+                renderBadgeShelf();
+              }
+              const isChief = badge.id === 'chief';
+              bannerText = `${badge.icon} ${isBrandNew ? 'BADGE UNLOCKED' : 'RANK REACHED'}: ${badge.name.toUpperCase()}!`;
+              bannerTimer = 2.8;
+              playPinBadgeSfx(isChief);
+              navigator.vibrate?.(isChief ? [25, 35, 50] : [20, 30]);
+              launchConfettiBurst(isChief ? 56 : 26);
+              if (isBrandNew) {
+                showToast(`🏅 Badge Unlocked: ${badge.name}! ${badge.icon}`);
+              }
+            }
+          });
+        }
+
+        function spawnWorkshopItem() {
+          // Cycle through all 4 items playfully without repeating back-to-back
+          let idx;
+          if (pinnedCount < 4) {
+            idx = pinnedCount % ITEM_CATALOG.length;
+          } else {
+            do {
+              idx = Math.floor(Math.random() * ITEM_CATALOG.length);
+            } while (idx === lastTypeIndex);
+          }
+          lastTypeIndex = idx;
+          const spec = ITEM_CATALOG[idx];
+
+          // First 2 items always drift left -> right so timing feels immediately intuitive
+          const dir = pinnedCount < 2 ? 1 : (Math.random() < 0.52 ? 1 : -1);
+          const baseSpeed = Math.min(188, 94 + pinnedCount * 4.8);
+          const isGolden = pinnedCount >= 4 && Math.random() < 0.22;
+          const speed = baseSpeed * spec.speedMul * (isGolden ? 1.08 : 1);
+
+          const startX = dir === 1 ? -62 : PW + 62;
+          items.push({
+            type: spec.type,
+            label: spec.label,
+            x: startX,
+            y: RAIL_Y + spec.hangOffY,
+            dir,
+            speed,
+            baseSpeed: speed,
+            targetOffX: spec.targetOffX,
+            targetOffY: spec.targetOffY,
+            hangOffY: spec.hangOffY,
+            pinned: false,
+            pinIncoming: false,
+            pinAngle: -0.22,
+            pinPop: 0,
+            swayAngle: -dir * 0.12,
+            swayVel: 0,
+            scaleBump: 0,
+            phase: Math.random() * Math.PI * 2,
+            waveAmp: pinnedCount >= 6 ? Math.min(24, (pinnedCount - 5) * 3) : 0,
+            isGolden
+          });
+
+          if (deckTipEl && state === 'playing') {
+            deckTipEl.textContent = isGolden
+              ? `✨ Golden ${spec.label} (2x!) — Pin right in the center!`
+              : `Incoming: ${spec.label}! Tap when the button hits center 📎`;
+          }
+        }
+
+        function spawnPinSparks(x, y, count, isPerfect) {
+          const colors = isPerfect
+            ? ['#ffd166', '#ff4d8d', '#ffffff', '#f59e0b', '#d8b4fe']
+            : ['#ff7aa2', '#ff4d8d', '#ffd166', '#ffffff'];
+          for (let i = 0; i < count; i++) {
+            const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+            const spd = (isPerfect ? 75 : 55) + Math.random() * 115;
+            particles.push({
+              x,
+              y,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd - 30,
+              size: 2.6 + Math.random() * 3.4,
+              color: colors[i % colors.length],
+              star: i % 2 === 0,
+              life: 0.45 + Math.random() * 0.3,
+              maxLife: 0.75
+            });
+          }
+        }
+
+        function spawnRetiredButton(x, y, dir) {
+          retiredButtons.push({
+            x,
+            y,
+            vx: dir * (45 + Math.random() * 55),
+            vy: -135 - Math.random() * 55,
+            angle: 0,
+            vAngle: dir * (7 + Math.random() * 5),
+            life: 0.95,
+            maxLife: 0.95
+          });
+        }
+
+        function addFloatText(x, y, text, color, big) {
+          floatTexts.push({
+            x: Math.max(58, Math.min(PW - 58, x)),
+            y,
+            text,
+            color,
+            big: !!big,
+            life: 0.95,
+            maxLife: 0.95
+          });
+        }
+
+        function losePinLife(reasonText, fxX, fxY) {
+          lives = Math.max(0, lives - 1);
+          streak = 0;
+          shakeTimer = 0.24;
+          playPinMissSfx();
+          navigator.vibrate?.([22, 25]);
+          addFloatText(fxX, fxY, reasonText, '#ef4444', false);
+          if (livesEl) {
+            livesEl.classList.add('is-hurt');
+            setTimeout(() => livesEl.classList.remove('is-hurt'), 260);
+          }
+          if (deckTipEl) {
+            deckTipEl.textContent = lives > 0
+              ? `Oops! ${lives} heart${lives === 1 ? '' : 's'} left — aim for the glowing center!`
+              : 'Out of hearts — tallying your Engineering Report... 📎';
+          }
+          updatePinHud(false);
+          if (lives <= 0) {
+            finishPinGame();
+          }
+        }
+
+        function startPinGame() {
+          state = 'playing';
+          score = 0;
+          pinnedCount = 0;
+          perfectCount = 0;
+          streak = 0;
+          maxStreak = 0;
+          lives = MAX_LIVES;
+          spawnTimer = 0.22;
+          fireCooldown = 0;
+          launcherRecoil = 0;
+          shakeTimer = 0;
+          bannerText = '';
+          bannerTimer = 0;
+          lastTypeIndex = -1;
+          runEarnedIds = [];
+          items = [];
+          flyingPins = [];
+          particles = [];
+          floatTexts = [];
+          retiredButtons = [];
+
+          startOverlay.classList.add('is-hidden');
+          overOverlay.classList.add('is-hidden');
+          if (fireBtn) fireBtn.disabled = false;
+          if (deckTipEl) deckTipEl.textContent = 'Wait for the glowing missing button to hit center, then tap!';
+          updatePinHud(false);
+          playTinyPop();
+          navigator.vibrate?.(16);
+        }
+
+        function finishPinGame() {
+          state = 'over';
+          flyingPins = [];
+          if (fireBtn) fireBtn.disabled = true;
+
+          const isNewBest = score > bestScore && score > 0;
+          if (isNewBest) {
+            bestScore = score;
+            savePinProgress();
+          }
+          updatePinHud(false);
+
+          const rank = getRankForCount(pinnedCount);
+          if (overRankEl) overRankEl.textContent = `${rank.icon} ${rank.name}`;
+          if (finalScoreEl) finalScoreEl.textContent = String(score);
+          if (newBestPill) newBestPill.classList.toggle('is-shown', isNewBest);
+          if (statPinnedEl) statPinnedEl.textContent = String(pinnedCount);
+          if (statPerfectEl) statPerfectEl.textContent = String(perfectCount);
+          if (statStreakEl) statStreakEl.textContent = `${maxStreak}x`;
+
+          const msgs = {
+            3: 'LEGENDARY! Fashion houses worldwide just canceled buttons in honor of Zinia! 👑📎💗',
+            2: 'Master of Fasteners! Not a single teddy, cardigan, or royal cape left unpinned! ✨📎',
+            1: 'Official Apprentice Pin-gineer! Why use buttons when you have a shiny safety pin?! 🧷😂',
+            0: 'Warm-up shift complete! Tap right when the glowing button crosses center — you got this! 💗'
+          };
+          if (overMsgEl) overMsgEl.textContent = msgs[rank.tier];
+
+          overOverlay.classList.remove('is-hidden');
+          if (pinnedCount >= 4 || isNewBest) {
+            playChimeMelody();
+            launchConfettiBurst(pinnedCount >= 18 ? 64 : 36);
+          }
+        }
+
+        function pausePinToIdle() {
+          if (state === 'playing') {
+            state = 'idle';
+            items = [];
+            flyingPins = [];
+            particles = [];
+            floatTexts = [];
+            retiredButtons = [];
+            if (fireBtn) fireBtn.disabled = true;
+            startOverlay.classList.remove('is-hidden');
+            overOverlay.classList.add('is-hidden');
+          }
+        }
+
+        /* Core Timing Shot Mechanic */
+        function fireSafetyPin() {
+          if (state !== 'playing' || fireCooldown > 0) return;
+
+          fireCooldown = 0.22;
+          launcherRecoil = 1.0;
+
+          if (fireBtn) {
+            fireBtn.classList.add('is-pressed');
+            setTimeout(() => fireBtn.classList.remove('is-pressed'), 120);
+          }
+
+          // Find closest unpinned item not already targeted
+          let bestItem = null;
+          let bestAbsDx = Infinity;
+          let signedDx = 0;
+
+          for (let i = 0; i < items.length; i++) {
+            const it = items[i];
+            if (it.pinned || it.pinIncoming) continue;
+            const targetWorldX = it.x + it.targetOffX;
+            const dx = targetWorldX - CENTER_X;
+            const absDx = Math.abs(dx);
+            if (absDx < bestAbsDx) {
+              bestAbsDx = absDx;
+              signedDx = dx;
+              bestItem = it;
+            }
+          }
+
+          if (bestItem && bestAbsDx <= CLOSE_WIN) {
+            // HIT! Lock a fast-zipping safety pin directly onto the missing-button seam
+            let tier = 'close';
+            if (bestAbsDx <= PERFECT_WIN) tier = 'perfect';
+            else if (bestAbsDx <= GOOD_WIN) tier = 'good';
+
+            bestItem.pinIncoming = true;
+            flyingPins.push({
+              mode: 'hit',
+              targetItem: bestItem,
+              tier,
+              signedDx,
+              startX: CENTER_X,
+              startY: LAUNCHER_Y - 18,
+              x: CENTER_X,
+              y: LAUNCHER_Y - 18,
+              elapsed: 0,
+              duration: 0.088
+            });
+          } else {
+            // MISS! Launch pin straight up so it visibly boings off-course
+            flyingPins.push({
+              mode: 'miss',
+              phase: 'rise',
+              x: CENTER_X,
+              y: LAUNCHER_Y - 18,
+              vx: 0,
+              vy: -980,
+              angle: -Math.PI / 2,
+              vAngle: 0,
+              life: 0.9
+            });
+          }
+        }
+
+        function resolvePinHit(proj) {
+          const it = proj.targetItem;
+          const tier = proj.tier;
+          it.pinned = true;
+          it.pinIncoming = false;
+          it.pinPop = 1.0;
+          it.scaleBump = 0.22;
+          it.swayVel += -it.dir * 3.2;
+          it.pinAngle = tier === 'close' ? (proj.signedDx >= 0 ? 0.34 : -0.58) : -0.22;
+
+          pinnedCount++;
+          streak++;
+          if (streak > maxStreak) maxStreak = streak;
+          if (tier === 'perfect') perfectCount++;
+
+          const basePts = tier === 'perfect' ? 150 : (tier === 'good' ? 85 : 45);
+          const streakBonus = Math.min(streak - 1, 10) * 15;
+          const goldenMul = it.isGolden ? 2 : 1;
+          const gained = (basePts + streakBonus) * goldenMul;
+          score += gained;
+
+          if (score > bestScore) {
+            bestScore = score;
+            savePinProgress();
+          }
+
+          const wx = it.x + it.targetOffX;
+          const wy = it.y + it.targetOffY;
+
+          playPinSnapSfx(tier, streak - 1);
+          navigator.vibrate?.(tier === 'perfect' ? [18, 20] : 14);
+          spawnPinSparks(wx, wy, tier === 'perfect' ? 18 : 11, tier === 'perfect' || it.isGolden);
+          spawnRetiredButton(wx, wy, it.dir);
+
+          const pool = tier === 'perfect' ? PERFECT_CALLOUTS : (tier === 'good' ? GOOD_CALLOUTS : CLOSE_CALLOUTS);
+          const msg = pool[pinnedCount % pool.length];
+          const color = tier === 'perfect' ? '#f59e0b' : (tier === 'good' ? '#ff4d8d' : '#a855f7');
+          addFloatText(wx, wy - 24, `${msg} +${gained}`, color, tier === 'perfect' || it.isGolden);
+
+          if (tier === 'perfect' && stageWrap) {
+            stageWrap.classList.add('is-perfect-flash');
+            setTimeout(() => stageWrap.classList.remove('is-perfect-flash'), 240);
+          }
+
+          // Speed up repaired item happily off-screen and queue next item quickly
+          it.speed = Math.max(it.speed * 1.45, 225);
+          spawnTimer = Math.min(spawnTimer, 0.42);
+
+          updatePinHud(true);
+          checkBadgeUnlocks();
+        }
+
+        /* Input Listeners */
+        if (startBtn) startBtn.addEventListener('click', (e) => { e.stopPropagation(); startPinGame(); });
+        if (replayGameBtn) replayGameBtn.addEventListener('click', (e) => { e.stopPropagation(); startPinGame(); });
+
+        if (fireBtn) {
+          fireBtn.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            fireSafetyPin();
+          });
+          fireBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              fireSafetyPin();
+            }
+          });
+        }
+
+        canvas.addEventListener('pointerdown', (e) => {
+          if (state !== 'playing') return;
+          e.preventDefault();
+          fireSafetyPin();
+        });
+
+        window.addEventListener('keydown', (e) => {
+          if (!isTabVisible || state !== 'playing') return;
+          if (e.code === 'Space' || e.key === ' ') {
+            const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+            if (tag === 'input' || tag === 'textarea') return;
+            e.preventDefault();
+            fireSafetyPin();
+          }
+        });
+
+        replayBtn.addEventListener('click', pausePinToIdle);
+        window.addEventListener('zinia-arcade-tab', (e) => {
+          isTabVisible = !!(e && e.detail && e.detail.tab === 'pin');
+          if (isTabVisible) {
+            setupPinDPR();
+          } else {
+            pausePinToIdle();
+          }
+        });
+
+        /* ====================================================================
+           KAWAII CANVAS DRAWING: SAFETY PIN, 4 ITEMS & WORKSHOP STAGE
+           ==================================================================== */
+        function drawKawaiiSafetyPin(c, x, y, angle, scale, claspOpen) {
+          c.save();
+          c.translate(x, y);
+          c.rotate(angle);
+          c.scale(scale, scale);
+
+          // Metallic back shaft & spring coil
+          c.lineCap = 'round';
+          c.lineJoin = 'round';
+          const openLift = claspOpen ? -5.5 : 0;
+
+          // Dark outline stroke of wire
+          c.strokeStyle = '#334155';
+          c.lineWidth = 6.2;
+          c.beginPath();
+          c.moveTo(-17, -4.5 + openLift);
+          c.lineTo(17, -6.5);
+          c.bezierCurveTo(25, -7, 25, 6.5, 17, 6.5);
+          c.lineTo(-16, 6.5);
+          c.stroke();
+
+          // Gleaming silver inner wire
+          c.strokeStyle = '#e2e8f0';
+          c.lineWidth = 3.2;
+          c.stroke();
+
+          // White specular shine on upper wire
+          c.strokeStyle = '#ffffff';
+          c.lineWidth = 1.3;
+          c.beginPath();
+          c.moveTo(-12, -5.2 + openLift * 0.7);
+          c.lineTo(14, -6.8);
+          c.stroke();
+
+          // Spring coil ring at right end
+          c.fillStyle = '#cbd5e1';
+          c.strokeStyle = '#334155';
+          c.lineWidth = 2;
+          c.beginPath();
+          c.arc(20, 0, 6.2, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+
+          c.fillStyle = '#fff9eb';
+          c.beginPath();
+          c.arc(20, 0, 2.5, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+
+          // Golden Clasp Head with adorable kawaii face!
+          c.fillStyle = '#ffd166';
+          c.strokeStyle = '#592941';
+          c.lineWidth = 2.1;
+          roundRect(c, -28, -9.5, 20, 19, 7);
+          c.fill();
+          c.stroke();
+
+          // Clasp shine
+          c.strokeStyle = 'rgba(255,255,255,0.85)';
+          c.lineWidth = 1.8;
+          c.beginPath();
+          c.moveTo(-24, -6.5);
+          c.lineTo(-13, -6.5);
+          c.stroke();
+
+          // Cute tiny face on clasp
+          c.fillStyle = '#3a232e';
+          c.beginPath();
+          c.arc(-21.5, -1, 1.5, 0, Math.PI * 2);
+          c.arc(-14.5, -1, 1.5, 0, Math.PI * 2);
+          c.fill();
+
+          c.fillStyle = 'rgba(255, 102, 153, 0.75)';
+          c.beginPath();
+          c.ellipse(-24, 2.2, 2.1, 1.2, 0, 0, Math.PI * 2);
+          c.ellipse(-12, 2.2, 2.1, 1.2, 0, 0, Math.PI * 2);
+          c.fill();
+
+          c.strokeStyle = '#3a232e';
+          c.lineWidth = 1.4;
+          c.beginPath();
+          c.moveTo(-20, 2.4);
+          c.quadraticCurveTo(-18, 5, -16, 2.4);
+          c.stroke();
+
+          // Tiny coquette pink bow tied on shaft
+          c.save();
+          c.translate(2, -7.2);
+          c.rotate(0.1);
+          c.fillStyle = '#ff4d8d';
+          c.strokeStyle = '#592941';
+          c.lineWidth = 1.5;
+          c.beginPath();
+          c.ellipse(-5, 0, 4.6, 3.3, 0, 0, Math.PI * 2);
+          c.ellipse(5, 0, 4.6, 3.3, 0, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+          c.fillStyle = '#ff9ebb';
+          c.beginPath();
+          c.arc(0, 0, 2.5, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+          c.restore();
+
+          c.restore();
+        }
+
+        function drawMissingButtonSpot(c, x, y, worldX, timeSec, isGolden) {
+          const dist = Math.abs(worldX - CENTER_X);
+          const inPerfect = dist <= PERFECT_WIN;
+          const inZone = dist <= GOOD_WIN;
+          const pulse = 1 + Math.sin(timeSec * 9) * 0.14;
+
+          c.save();
+          c.translate(x, y);
+
+          // Glowing target halo
+          c.fillStyle = inPerfect
+            ? 'rgba(251, 191, 36, 0.36)'
+            : (inZone ? 'rgba(255, 77, 141, 0.28)' : 'rgba(255, 122, 162, 0.18)');
+          c.beginPath();
+          c.arc(0, 0, (inZone ? 16 : 13) * pulse, 0, Math.PI * 2);
+          c.fill();
+
+          // Dashed missing-button outline
+          c.strokeStyle = inPerfect ? '#f59e0b' : (isGolden ? '#fbbf24' : '#ff2e7a');
+          c.lineWidth = inZone ? 2.4 : 1.9;
+          c.setLineDash([4, 3]);
+          c.beginPath();
+          c.arc(0, 0, 9.5, 0, Math.PI * 2);
+          c.stroke();
+          c.setLineDash([]);
+
+          // Tiny dangling loose sewing threads (X + tail)
+          c.strokeStyle = '#ff4d8d';
+          c.lineWidth = 1.6;
+          c.lineCap = 'round';
+          c.beginPath();
+          c.moveTo(-3.2, -3.2);
+          c.lineTo(3.2, 3.2);
+          c.moveTo(3.2, -3.2);
+          c.lineTo(-3.2, 3.2);
+          c.stroke();
+
+          // Little wiggly dangling thread strand
+          const wig = Math.sin(timeSec * 10) * 2.5;
+          c.strokeStyle = '#ff7aa2';
+          c.lineWidth = 1.4;
+          c.beginPath();
+          c.moveTo(2, 3);
+          c.quadraticCurveTo(5 + wig, 9, 2 - wig * 0.6, 13);
+          c.stroke();
+
+          c.restore();
+        }
+
+        function drawWorkshopItem(c, it, timeSec, dark) {
+          c.save();
+          // Pivot from the hanger clip right on the rail!
+          c.translate(it.x, RAIL_Y);
+
+          // Tiny metal clothes-clip riding on rail
+          c.fillStyle = dark ? '#e9d5ff' : '#94a3b8';
+          c.strokeStyle = '#592941';
+          c.lineWidth = 1.8;
+          roundRect(c, -6, -7, 12, 14, 4);
+          c.fill();
+          c.stroke();
+
+          // Pendulum sway + joyful pop scale on pin!
+          c.rotate(it.swayAngle);
+          const popScale = 1 + it.scaleBump;
+          c.translate(0, it.hangOffY);
+          c.scale(popScale, popScale);
+
+          // Golden 2x bonus halo
+          if (it.isGolden) {
+            c.save();
+            const gGrad = c.createRadialGradient(0, 8, 8, 0, 8, 56);
+            gGrad.addColorStop(0, 'rgba(253, 224, 71, 0.36)');
+            gGrad.addColorStop(1, 'rgba(253, 224, 71, 0)');
+            c.fillStyle = gGrad;
+            c.beginPath();
+            c.arc(0, 8, 56, 0, Math.PI * 2);
+            c.fill();
+            c.restore();
+          }
+
+          // Hanging string from clip to item top
+          c.strokeStyle = dark ? '#d8b4fe' : '#b88ca0';
+          c.lineWidth = 2;
+          c.beginPath();
+          c.moveTo(0, -it.hangOffY + 6);
+          c.lineTo(0, -30);
+          c.stroke();
+
+          const strokeInk = '#4a2538';
+
+          if (it.type === 'teddy') {
+            /* --- 1. TORN TEDDY BEAR --- */
+            // Ears
+            c.fillStyle = '#c88d5c';
+            c.strokeStyle = strokeInk;
+            c.lineWidth = 2.4;
+            [-19, 19].forEach((ex) => {
+              c.beginPath();
+              c.arc(ex, -27, 9.5, 0, Math.PI * 2);
+              c.fill();
+              c.stroke();
+              c.fillStyle = '#f8d5b0';
+              c.beginPath();
+              c.arc(ex, -27, 4.8, 0, Math.PI * 2);
+              c.fill();
+              c.fillStyle = '#c88d5c';
+            });
+
+            // Arms & feet
+            c.fillStyle = '#c88d5c';
+            [-27, 27].forEach((ax) => {
+              c.beginPath();
+              c.ellipse(ax, 12, 8.5, 11, ax < 0 ? 0.35 : -0.35, 0, Math.PI * 2);
+              c.fill();
+              c.stroke();
+            });
+            [-14, 14].forEach((fx) => {
+              c.beginPath();
+              c.ellipse(fx, 40, 10, 8, 0, 0, Math.PI * 2);
+              c.fill();
+              c.stroke();
+              c.fillStyle = '#f8d5b0';
+              c.beginPath();
+              c.ellipse(fx, 40.5, 5.5, 4.2, 0, 0, Math.PI * 2);
+              c.fill();
+              c.fillStyle = '#c88d5c';
+            });
+
+            // Chubby tummy
+            c.fillStyle = '#d49a6a';
+            c.beginPath();
+            c.ellipse(0, 20, 24, 23, 0, 0, Math.PI * 2);
+            c.fill();
+            c.stroke();
+
+            // Cream tummy patch
+            c.fillStyle = '#fdebd0';
+            c.beginPath();
+            c.ellipse(0, 22, 14.5, 14, 0, 0, Math.PI * 2);
+            c.fill();
+
+            // Cute seam tear when unpinned!
+            if (!it.pinned) {
+              const gap = 3 + Math.sin(timeSec * 8) * 1.2;
+              c.fillStyle = '#ffccd9';
+              c.beginPath();
+              c.ellipse(0, 22, 7.5, gap + 2, 0, 0, Math.PI * 2);
+              c.fill();
+              c.strokeStyle = '#9f3a5c';
+              c.lineWidth = 1.6;
+              c.stroke();
+            } else {
+              c.strokeStyle = '#b07b54';
+              c.lineWidth = 1.6;
+              c.setLineDash([3, 3]);
+              c.beginPath();
+              c.moveTo(-8, 22);
+              c.lineTo(8, 22);
+              c.stroke();
+              c.setLineDash([]);
+            }
+
+            // Head
+            c.fillStyle = '#d49a6a';
+            c.strokeStyle = strokeInk;
+            c.lineWidth = 2.4;
+            c.beginPath();
+            c.ellipse(0, -13, 24, 20, 0, 0, Math.PI * 2);
+            c.fill();
+            c.stroke();
+
+            // Snout + nose
+            c.fillStyle = '#fdebd0';
+            c.beginPath();
+            c.ellipse(0, -7.5, 9.5, 7, 0, 0, Math.PI * 2);
+            c.fill();
+            c.fillStyle = '#592941';
+            c.beginPath();
+            c.ellipse(0, -10, 4, 2.8, 0, 0, Math.PI * 2);
+            c.fill();
+
+            // Blush cheeks
+            c.fillStyle = 'rgba(255, 122, 162, 0.65)';
+            c.beginPath();
+            c.ellipse(-14, -9, 4.5, 2.6, 0, 0, Math.PI * 2);
+            c.ellipse(14, -9, 4.5, 2.6, 0, 0, Math.PI * 2);
+            c.fill();
+
+            // Eyes & expression (worried -> beaming happy!)
+            c.strokeStyle = '#3a232e';
+            c.fillStyle = '#3a232e';
+            c.lineWidth = 2;
+            c.lineCap = 'round';
+            if (it.pinned) {
+              // Happy ^ ^ eyes
+              c.beginPath();
+              c.arc(-9.5, -14, 3.6, Math.PI * 1.15, Math.PI * 1.85);
+              c.stroke();
+              c.beginPath();
+              c.arc(9.5, -14, 3.6, Math.PI * 1.15, Math.PI * 1.85);
+              c.stroke();
+              // Happy w smile
+              c.beginPath();
+              c.moveTo(-4, -5.5);
+              c.quadraticCurveTo(0, -2, 4, -5.5);
+              c.stroke();
+            } else {
+              // Cute worried dot eyes
+              c.beginPath();
+              c.arc(-9.5, -15, 2.6, 0, Math.PI * 2);
+              c.arc(9.5, -15, 2.6, 0, Math.PI * 2);
+              c.fill();
+              // Worried tiny o mouth
+              c.beginPath();
+              c.arc(0, -4.5, 2.1, 0, Math.PI * 2);
+              c.stroke();
+              // Cute blue sweatdrop
+              c.fillStyle = '#93c5fd';
+              c.beginPath();
+              c.moveTo(19, -22);
+              c.quadraticCurveTo(22.5, -16, 19, -15);
+              c.quadraticCurveTo(15.5, -16, 19, -22);
+              c.fill();
+            }
+          } else if (it.type === 'cardigan') {
+            /* --- 2. LOOSE CARDIGAN --- */
+            // Wooden coat hanger top
+            c.strokeStyle = '#b45309';
+            c.lineWidth = 3;
+            c.lineCap = 'round';
+            c.beginPath();
+            c.moveTo(-24, -22);
+            c.quadraticCurveTo(0, -34, 24, -22);
+            c.stroke();
+
+            const flutter = it.pinned ? 0 : (3.5 + Math.sin(timeSec * 8) * 1.6);
+
+            // Left & right sleeves
+            c.fillStyle = '#ff85b3';
+            c.strokeStyle = strokeInk;
+            c.lineWidth = 2.4;
+            c.beginPath();
+            c.moveTo(-22, -22);
+            c.lineTo(-42, 16);
+            c.lineTo(-31, 22);
+            c.lineTo(-18, -2);
+            c.closePath();
+            c.fill();
+            c.stroke();
+
+            c.beginPath();
+            c.moveTo(22, -22);
+            c.lineTo(42, 16);
+            c.lineTo(31, 22);
+            c.lineTo(18, -2);
+            c.closePath();
+            c.fill();
+            c.stroke();
+
+            // Left cardigan panel
+            c.fillStyle = '#ff9ebb';
+            c.beginPath();
+            c.moveTo(-22, -22);
+            c.lineTo(-6, -22);
+            c.lineTo(-flutter, 38);
+            c.lineTo(-24, 38);
+            c.closePath();
+            c.fill();
+            c.stroke();
+
+            // Right cardigan panel
+            c.beginPath();
+            c.moveTo(22, -22);
+            c.lineTo(6, -22);
+            c.lineTo(flutter, 38);
+            c.lineTo(24, 38);
+            c.closePath();
+            c.fill();
+            c.stroke();
+
+            // Cream V-neck & center trim
+            c.strokeStyle = '#fff5f8';
+            c.lineWidth = 3.2;
+            c.beginPath();
+            c.moveTo(-6, -20);
+            c.lineTo(-flutter, 36);
+            c.moveTo(6, -20);
+            c.lineTo(flutter, 36);
+            c.stroke();
+
+            // Cute front pockets
+            c.fillStyle = '#ffe4ef';
+            c.strokeStyle = strokeInk;
+            c.lineWidth = 1.8;
+            roundRect(c, -20, 20, 11, 10, 3);
+            c.fill();
+            c.stroke();
+            roundRect(c, 9, 20, 11, 10, 3);
+            c.fill();
+            c.stroke();
+
+            // Intact top & bottom cream buttons (middle one is MISSING!)
+            c.fillStyle = '#fffbeb';
+            c.strokeStyle = strokeInk;
+            c.lineWidth = 1.7;
+            [-2, 31].forEach((by) => {
+              c.beginPath();
+              c.arc(0, by, 3.8, 0, Math.PI * 2);
+              c.fill();
+              c.stroke();
+            });
+          } else if (it.type === 'backpack') {
+            /* --- 3. BACKPACK STRAP --- */
+            // Top carry handle
+            c.strokeStyle = '#7e22ce';
+            c.lineWidth = 4.5;
+            c.beginPath();
+            c.arc(0, -24, 9, Math.PI, 0);
+            c.stroke();
+
+            // Left intact shoulder strap
+            c.strokeStyle = '#a855f7';
+            c.lineWidth = 7;
+            c.lineCap = 'round';
+            c.beginPath();
+            c.moveTo(-22, -14);
+            c.quadraticCurveTo(-36, 10, -24, 34);
+            c.stroke();
+            c.strokeStyle = strokeInk;
+            c.lineWidth = 2;
+            c.stroke();
+
+            // Main lilac kawaii backpack body
+            c.fillStyle = '#d8b4fe';
+            c.strokeStyle = strokeInk;
+            c.lineWidth = 2.4;
+            roundRect(c, -26, -24, 52, 62, 16);
+            c.fill();
+            c.stroke();
+
+            // Top zip arc
+            c.strokeStyle = '#9333ea';
+            c.lineWidth = 2;
+            c.setLineDash([4, 3]);
+            c.beginPath();
+            c.moveTo(-18, -12);
+            c.quadraticCurveTo(0, -18, 18, -12);
+            c.stroke();
+            c.setLineDash([]);
+
+            // Pink front pocket
+            c.fillStyle = '#ff9ebb';
+            c.strokeStyle = strokeInk;
+            c.lineWidth = 2.2;
+            roundRect(c, -18, 4, 36, 26, 10);
+            c.fill();
+            c.stroke();
+
+            // Cute Kuromi-style skull/bow charm on front pocket
+            c.fillStyle = '#ff4d8d';
+            c.beginPath();
+            c.ellipse(-5, 16, 4.5, 3, 0, 0, Math.PI * 2);
+            c.ellipse(5, 16, 4.5, 3, 0, 0, Math.PI * 2);
+            c.fill();
+            c.fillStyle = '#fff';
+            c.beginPath();
+            c.arc(0, 16, 2.5, 0, Math.PI * 2);
+            c.fill();
+
+            // Right shoulder strap (DANGLING LOOSE until pinned!)
+            const dangle = it.pinned ? 0 : Math.sin(timeSec * 8) * 6;
+            c.save();
+            c.strokeStyle = '#a855f7';
+            c.lineWidth = 7;
+            c.lineCap = 'round';
+            c.beginPath();
+            c.moveTo(22, -14);
+            if (it.pinned) {
+              c.quadraticCurveTo(34, 6, 18, 22);
+            } else {
+              c.quadraticCurveTo(38 + dangle * 0.4, 8, 28 + dangle, 36);
+            }
+            c.stroke();
+            c.strokeStyle = strokeInk;
+            c.lineWidth = 2;
+            c.stroke();
+            c.restore();
+          } else if (it.type === 'cape') {
+            /* --- 4. ROYAL CAPE --- */
+            const billow = Math.sin(timeSec * 6.5) * 4.5;
+            const collarGap = it.pinned ? 0 : (5 + Math.sin(timeSec * 7.5) * 1.5);
+
+            // Flowing royal velvet cape body
+            c.fillStyle = '#e11d62';
+            c.strokeStyle = strokeInk;
+            c.lineWidth = 2.4;
+            c.beginPath();
+            c.moveTo(-20, -14);
+            c.lineTo(20, -14);
+            c.quadraticCurveTo(34, 12, 38 + billow, 40);
+            c.quadraticCurveTo(18, 34, 0, 42);
+            c.quadraticCurveTo(-18, 34, -38 + billow, 40);
+            c.quadraticCurveTo(-34, 12, -20, -14);
+            c.closePath();
+            c.fill();
+            c.stroke();
+
+            // Golden royal bottom trim
+            c.strokeStyle = '#fbbf24';
+            c.lineWidth = 3.5;
+            c.beginPath();
+            c.moveTo(-34 + billow, 36);
+            c.quadraticCurveTo(-16, 31, 0, 38);
+            c.quadraticCurveTo(16, 31, 34 + billow, 36);
+            c.stroke();
+
+            // Inner blush lining V-gap when unpinned
+            if (!it.pinned) {
+              c.fillStyle = '#ffe4ef';
+              c.beginPath();
+              c.moveTo(-collarGap, -6);
+              c.lineTo(collarGap, -6);
+              c.lineTo(0, 26);
+              c.closePath();
+              c.fill();
+            }
+
+            // Fluffy cream ermine collar
+            c.fillStyle = '#fffaf0';
+            c.strokeStyle = strokeInk;
+            c.lineWidth = 2.2;
+            c.beginPath();
+            c.ellipse(-13 - collarGap * 0.4, -12, 13, 9, -0.2, 0, Math.PI * 2);
+            c.ellipse(13 + collarGap * 0.4, -12, 13, 9, 0.2, 0, Math.PI * 2);
+            c.fill();
+            c.stroke();
+
+            // Tiny regal ermine dots on collar
+            c.fillStyle = '#592941';
+            [-16, -9, 9, 16].forEach((dx) => {
+              c.beginPath();
+              c.arc(dx, -12, 1.5, 0, Math.PI * 2);
+              c.fill();
+            });
+
+            // Mini golden crown resting above collar
+            c.fillStyle = '#fbbf24';
+            c.strokeStyle = strokeInk;
+            c.lineWidth = 1.9;
+            c.beginPath();
+            c.moveTo(-11, -21);
+            c.lineTo(-13, -32);
+            c.lineTo(-5, -26);
+            c.lineTo(0, -35);
+            c.lineTo(5, -26);
+            c.lineTo(13, -32);
+            c.lineTo(11, -21);
+            c.closePath();
+            c.fill();
+            c.stroke();
+          }
+
+          // Missing button bullseye OR fastened gleaming safety pin!
+          if (!it.pinned) {
+            drawMissingButtonSpot(c, it.targetOffX, it.targetOffY, it.x + it.targetOffX, timeSec, it.isGolden);
+          } else {
+            const pinScale = 0.92 + it.pinPop * 0.36;
+            drawKawaiiSafetyPin(c, it.targetOffX, it.targetOffY, it.pinAngle, pinScale, false);
+          }
+
+          // Tiny "2x" sparkle tag on golden items
+          if (it.isGolden && !it.pinned) {
+            c.fillStyle = '#f59e0b';
+            c.strokeStyle = '#ffffff';
+            c.lineWidth = 1.8;
+            roundRect(c, -16, -46, 32, 16, 8);
+            c.fill();
+            c.stroke();
+            c.fillStyle = '#ffffff';
+            c.font = '700 10px Fredoka, sans-serif';
+            c.textAlign = 'center';
+            c.textBaseline = 'middle';
+            c.fillText('2x ✨', 0, -38);
+          }
+
+          c.restore();
+        }
+
+        function drawWorkshopScene(c, timeSec, dark) {
+          // Soft Craft Workshop Backdrop
+          const bgGrad = c.createLinearGradient(0, 0, 0, PH);
+          if (dark) {
+            bgGrad.addColorStop(0, '#221238');
+            bgGrad.addColorStop(0.62, '#2d1847');
+            bgGrad.addColorStop(1, '#1b0f2e');
+          } else {
+            bgGrad.addColorStop(0, '#fff9f2');
+            bgGrad.addColorStop(0.62, '#ffecf5');
+            bgGrad.addColorStop(1, '#f4e6ff');
+          }
+          c.fillStyle = bgGrad;
+          c.fillRect(0, 0, PW, PH);
+
+          // Soft pastel workshop stripes
+          c.fillStyle = dark ? 'rgba(216, 180, 254, 0.04)' : 'rgba(255, 182, 213, 0.14)';
+          for (let x = 0; x < PW; x += 36) {
+            c.fillRect(x, 0, 18, PH);
+          }
+
+          // Cute decorative pennant bunting along the top!
+          const flagColors = dark
+            ? ['#ff75b5', '#c084fc', '#fbbf24', '#f472b6']
+            : ['#ff8fab', '#d8b4fe', '#ffd166', '#ff5c97'];
+          c.strokeStyle = dark ? 'rgba(216, 180, 254, 0.45)' : 'rgba(133, 77, 105, 0.35)';
+          c.lineWidth = 2;
+          c.beginPath();
+          c.moveTo(0, 12);
+          c.quadraticCurveTo(PW / 2, 28, PW, 12);
+          c.stroke();
+
+          for (let i = 0; i < 9; i++) {
+            const fx = 20 + i * 40;
+            const fy = 14 + Math.sin((i / 8) * Math.PI) * 9;
+            c.fillStyle = flagColors[i % flagColors.length];
+            c.beginPath();
+            c.moveTo(fx - 13, fy);
+            c.lineTo(fx + 13, fy);
+            c.lineTo(fx, fy + 16);
+            c.closePath();
+            c.fill();
+          }
+
+          // Subtle Engineering Grid Label at top-right
+          c.fillStyle = dark ? 'rgba(233, 213, 255, 0.42)' : 'rgba(133, 77, 105, 0.38)';
+          c.font = '700 10px Fredoka, sans-serif';
+          c.textAlign = 'center';
+          c.fillText('✦ ZINIA’S SAFETY PIN LAB • PATENT #2026 ✦', CENTER_X, 50);
+
+          // Center Vertical Aiming Beam & Precision Pin Zone
+          let itemInSweetSpot = false;
+          let itemInGoodSpot = false;
+          for (let i = 0; i < items.length; i++) {
+            const it = items[i];
+            if (!it.pinned && !it.pinIncoming) {
+              const d = Math.abs((it.x + it.targetOffX) - CENTER_X);
+              if (d <= PERFECT_WIN) itemInSweetSpot = true;
+              else if (d <= GOOD_WIN) itemInGoodSpot = true;
+            }
+          }
+
+          // Vertical lane highlight column
+          const laneW = GOOD_WIN * 2;
+          c.fillStyle = itemInSweetSpot
+            ? (dark ? 'rgba(251, 191, 36, 0.16)' : 'rgba(251, 191, 36, 0.2)')
+            : (itemInGoodSpot
+              ? (dark ? 'rgba(255, 117, 181, 0.13)' : 'rgba(255, 77, 141, 0.11)')
+              : (dark ? 'rgba(216, 180, 254, 0.06)' : 'rgba(255, 122, 162, 0.07)'));
+          c.fillRect(CENTER_X - laneW / 2, 62, laneW, LAUNCHER_Y - 70);
+
+          // Dashed center laser-stitch guide
+          c.strokeStyle = itemInSweetSpot
+            ? '#f59e0b'
+            : (dark ? 'rgba(255, 117, 181, 0.45)' : 'rgba(255, 77, 141, 0.35)');
+          c.lineWidth = itemInSweetSpot ? 2.6 : 2;
+          c.setLineDash([6, 5]);
+          c.beginPath();
+          c.moveTo(CENTER_X, 66);
+          c.lineTo(CENTER_X, LAUNCHER_Y - 22);
+          c.stroke();
+          c.setLineDash([]);
+
+          // Clothesline / Workshop Rail (RAIL_Y)
+          c.strokeStyle = dark ? '#6d3f9c' : '#e5b8cc';
+          c.lineWidth = 7;
+          c.lineCap = 'round';
+          c.beginPath();
+          c.moveTo(8, RAIL_Y);
+          c.lineTo(PW - 8, RAIL_Y);
+          c.stroke();
+
+          c.strokeStyle = dark ? '#c084fc' : '#ffffff';
+          c.lineWidth = 2.6;
+          c.beginPath();
+          c.moveTo(10, RAIL_Y - 1);
+          c.lineTo(PW - 10, RAIL_Y - 1);
+          c.stroke();
+
+          // Cute center precision crosshair ring (drawn behind/around target height)
+          const reticlePulse = 1 + Math.sin(timeSec * 6) * 0.06;
+          c.save();
+          c.translate(CENTER_X, TARGET_Y + 14);
+          c.strokeStyle = itemInSweetSpot
+            ? '#f59e0b'
+            : (itemInGoodSpot ? '#ff4d8d' : (dark ? 'rgba(216, 180, 254, 0.55)' : 'rgba(255, 77, 141, 0.45)'));
+          c.lineWidth = itemInSweetSpot ? 3.2 : 2.2;
+          c.setLineDash([6, 4]);
+          c.beginPath();
+          c.arc(0, 0, 24 * reticlePulse, 0, Math.PI * 2);
+          c.stroke();
+          c.setLineDash([]);
+
+          // Small "TAP!" cue pill above rail when aligned!
+          if (state === 'playing' && (itemInSweetSpot || itemInGoodSpot)) {
+            c.fillStyle = itemInSweetSpot ? '#f59e0b' : '#ff4d8d';
+            roundRect(c, -28, -118, 56, 20, 10);
+            c.fill();
+            c.fillStyle = '#ffffff';
+            c.font = '700 11px Fredoka, sans-serif';
+            c.textAlign = 'center';
+            c.textBaseline = 'middle';
+            c.fillText(itemInSweetSpot ? 'PIN NOW!' : 'TAP! 📎', 0, -108);
+          }
+          c.restore();
+
+          // Bottom Craft Desk Shelf
+          const deskGrad = c.createLinearGradient(0, PH - 68, 0, PH);
+          if (dark) {
+            deskGrad.addColorStop(0, '#371f54');
+            deskGrad.addColorStop(1, '#25133b');
+          } else {
+            deskGrad.addColorStop(0, '#ffd6e8');
+            deskGrad.addColorStop(1, '#ffc0dc');
+          }
+          c.fillStyle = deskGrad;
+          c.fillRect(0, PH - 64, PW, 64);
+
+          c.strokeStyle = dark ? '#c084fc' : '#ffffff';
+          c.lineWidth = 3;
+          c.beginPath();
+          c.moveTo(0, PH - 64);
+          c.lineTo(PW, PH - 64);
+          c.stroke();
+
+          // Spring-Loaded Kawaii Pin Launcher Pedestal at bottom center
+          const recoilY = launcherRecoil * 10;
+          c.save();
+          c.translate(CENTER_X, LAUNCHER_Y + recoilY);
+
+          // Cushion base
+          c.fillStyle = dark ? '#4c2670' : '#ff7aa2';
+          c.strokeStyle = '#ffffff';
+          c.lineWidth = 2.6;
+          roundRect(c, -44, -6, 88, 32, 16);
+          c.fill();
+          c.stroke();
+
+          // Cute label on launcher base
+          c.fillStyle = '#ffffff';
+          c.font = '700 10px Fredoka, sans-serif';
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillText('PIN LAUNCHER', 0, 12);
+
+          // Loaded gleaming safety pin poised upward!
+          if (fireCooldown < 0.08) {
+            const idleBob = Math.sin(timeSec * 5) * 2.2;
+            drawKawaiiSafetyPin(c, 0, -24 + idleBob, -Math.PI / 2, 0.96, true);
+          }
+
+          c.restore();
+        }
+
+        function drawRetiredButton(c, btn) {
+          c.save();
+          c.globalAlpha = Math.max(0, btn.life / btn.maxLife);
+          c.translate(btn.x, btn.y);
+          c.rotate(btn.angle);
+
+          c.fillStyle = '#fde68a';
+          c.strokeStyle = '#78350f';
+          c.lineWidth = 1.8;
+          c.beginPath();
+          c.arc(0, 0, 8.5, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+
+          c.fillStyle = '#78350f';
+          [[-2.5, -2.5], [2.5, -2.5], [-2.5, 2.5], [2.5, 2.5]].forEach(([hx, hy]) => {
+            c.beginPath();
+            c.arc(hx, hy, 1.2, 0, Math.PI * 2);
+            c.fill();
+          });
+
+          // Red slash ("Buttons retired!")
+          c.strokeStyle = '#ef4444';
+          c.lineWidth = 2.4;
+          c.lineCap = 'round';
+          c.beginPath();
+          c.moveTo(-7.5, -7.5);
+          c.lineTo(7.5, 7.5);
+          c.stroke();
+          c.restore();
+        }
+
+        /* ====================================================================
+           60FPS PHYSICS & RENDER LOOP
+           ==================================================================== */
+        renderBadgeShelf();
+        updatePinHud(false);
+
+        let lastTs = performance.now();
+
+        function pinTick(ts) {
+          const dt = Math.min((ts - lastTs) / 1000, 0.05);
+          lastTs = ts;
+          const timeSec = ts / 1000;
+
+          if (isTabVisible) {
+            // Update cooldowns & timers
+            if (fireCooldown > 0) fireCooldown = Math.max(0, fireCooldown - dt);
+            if (launcherRecoil > 0) launcherRecoil = Math.max(0, launcherRecoil - dt * 6.5);
+            if (shakeTimer > 0) shakeTimer = Math.max(0, shakeTimer - dt);
+            if (bannerTimer > 0) bannerTimer = Math.max(0, bannerTimer - dt);
+
+            if (state === 'playing') {
+              // Check if we need to spawn the next drifting item
+              const hasActiveUnpinned = items.some((it) => !it.pinned);
+              if (!hasActiveUnpinned) {
+                spawnTimer -= dt;
+                if (spawnTimer <= 0) {
+                  spawnWorkshopItem();
+                  spawnTimer = 0.55;
+                }
+              }
+
+              // Update drifting items + pendulum sway physics
+              for (let i = items.length - 1; i >= 0; i--) {
+                const it = items[i];
+                const wave = (!it.pinned && it.waveAmp > 0)
+                  ? Math.sin(timeSec * 3.4 + it.phase) * it.waveAmp
+                  : 0;
+                it.x += it.dir * (it.speed + wave) * dt;
+
+                // Damped spring pendulum sway
+                const targetSway = Math.sin(timeSec * 3.2 + it.phase) * 0.075 - it.dir * 0.05;
+                it.swayVel += ((targetSway - it.swayAngle) * 28 - it.swayVel * 5.2) * dt;
+                it.swayAngle = Math.max(-0.4, Math.min(0.4, it.swayAngle + it.swayVel * dt));
+
+                if (it.scaleBump > 0) it.scaleBump = Math.max(0, it.scaleBump - dt * 1.4);
+                if (it.pinPop > 0) it.pinPop = Math.max(0, it.pinPop - dt * 3.2);
+
+                // Offscreen check
+                const offRight = it.dir === 1 && it.x > PW + 74;
+                const offLeft = it.dir === -1 && it.x < -74;
+                if (offRight || offLeft) {
+                  const missedIt = !it.pinned && !it.pinIncoming;
+                  items.splice(i, 1);
+                  if (missedIt) {
+                    losePinLife('Stayed Loose! 😱', CENTER_X, TARGET_Y - 12);
+                    spawnTimer = 0.55;
+                  }
+                }
+              }
+
+              // Update flying safety pins
+              for (let i = flyingPins.length - 1; i >= 0; i--) {
+                const p = flyingPins[i];
+                if (p.mode === 'hit') {
+                  p.elapsed += dt;
+                  const t = Math.min(1, p.elapsed / p.duration);
+                  const ease = 1 - Math.pow(1 - t, 3);
+                  const destX = p.targetItem.x + p.targetItem.targetOffX;
+                  const destY = p.targetItem.y + p.targetItem.targetOffY;
+                  p.x = p.startX + (destX - p.startX) * ease;
+                  p.y = p.startY + (destY - p.startY) * ease;
+                  p.angle = -Math.PI / 2 + (Math.PI / 2 - 0.22) * ease;
+
+                  if (t >= 1) {
+                    flyingPins.splice(i, 1);
+                    resolvePinHit(p);
+                  }
+                } else {
+                  p.life -= dt;
+                  if (p.phase === 'rise') {
+                    p.y += p.vy * dt;
+                    if (p.y <= TARGET_Y + 6) {
+                      p.phase = 'boing';
+                      p.vx = (Math.random() < 0.5 ? -1 : 1) * (95 + Math.random() * 55);
+                      p.vy = -140;
+                      p.vAngle = (p.vx > 0 ? 1 : -1) * 14;
+                      losePinLife('Whiffed! 💨', CENTER_X, TARGET_Y - 10);
+                    }
+                  } else {
+                    p.vy += 860 * dt;
+                    p.x += p.vx * dt;
+                    p.y += p.vy * dt;
+                    p.angle += p.vAngle * dt;
+                  }
+                  if (p.life <= 0 || p.y > PH + 40) {
+                    flyingPins.splice(i, 1);
+                  }
+                }
+              }
+            } else {
+              // Gentle animated idle preview behind the start/results overlay
+              demoItem.x += demoItem.dir * demoItem.speed * dt;
+              demoItem.swayAngle = Math.sin(timeSec * 2.8) * 0.08;
+              if (demoItem.x > PW + 66) {
+                demoItem.x = -66;
+                const nextIdx = (ITEM_CATALOG.findIndex((s) => s.type === demoItem.type) + 1) % ITEM_CATALOG.length;
+                const spec = ITEM_CATALOG[nextIdx];
+                demoItem.type = spec.type;
+                demoItem.targetOffX = spec.targetOffX;
+                demoItem.targetOffY = spec.targetOffY;
+                demoItem.hangOffY = spec.hangOffY;
+              }
+            }
+
+            // Update sparkles, retired buttons & floating callouts
+            for (let i = particles.length - 1; i >= 0; i--) {
+              const pt = particles[i];
+              pt.life -= dt;
+              if (pt.life <= 0) {
+                particles.splice(i, 1);
+                continue;
+              }
+              pt.x += pt.vx * dt;
+              pt.y += pt.vy * dt;
+              pt.vy += 220 * dt;
+            }
+
+            for (let i = retiredButtons.length - 1; i >= 0; i--) {
+              const b = retiredButtons[i];
+              b.life -= dt;
+              if (b.life <= 0) {
+                retiredButtons.splice(i, 1);
+                continue;
+              }
+              b.vy += 460 * dt;
+              b.x += b.vx * dt;
+              b.y += b.vy * dt;
+              b.angle += b.vAngle * dt;
+            }
+
+            for (let i = floatTexts.length - 1; i >= 0; i--) {
+              const ft = floatTexts[i];
+              ft.life -= dt;
+              if (ft.life <= 0) {
+                floatTexts.splice(i, 1);
+                continue;
+              }
+              ft.y -= 42 * dt;
+            }
+
+            /* ---------------- RENDER FRAME ---------------- */
+            const dark = isDarkTheme();
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            if (shakeTimer > 0) {
+              const mag = shakeTimer * 18;
+              ctx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag);
+            }
+
+            drawWorkshopScene(ctx, timeSec, dark);
+
+            if (state === 'playing') {
+              items.forEach((it) => drawWorkshopItem(ctx, it, timeSec, dark));
+            } else {
+              drawWorkshopItem(ctx, demoItem, timeSec, dark);
+            }
+
+            // Draw flying pins
+            flyingPins.forEach((p) => {
+              drawKawaiiSafetyPin(ctx, p.x, p.y, p.angle, 0.96, p.mode === 'miss' || p.elapsed < p.duration * 0.8);
+            });
+
+            // Draw retired buttons flying away!
+            retiredButtons.forEach((b) => drawRetiredButton(ctx, b));
+
+            // Draw sparkle particles
+            particles.forEach((pt) => {
+              ctx.save();
+              ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+              ctx.fillStyle = pt.color;
+              ctx.translate(pt.x, pt.y);
+              if (pt.star) {
+                const r = pt.size * 1.45;
+                ctx.beginPath();
+                ctx.moveTo(0, -r);
+                ctx.lineTo(r * 0.3, -r * 0.3);
+                ctx.lineTo(r, 0);
+                ctx.lineTo(r * 0.3, r * 0.3);
+                ctx.lineTo(0, r);
+                ctx.lineTo(-r * 0.3, r * 0.3);
+                ctx.lineTo(-r, 0);
+                ctx.lineTo(-r * 0.3, -r * 0.3);
+                ctx.closePath();
+                ctx.fill();
+              } else {
+                ctx.beginPath();
+                ctx.arc(0, 0, pt.size, 0, Math.PI * 2);
+                ctx.fill();
+              }
+              ctx.restore();
+            });
+
+            // Draw floating callouts
+            floatTexts.forEach((ft) => {
+              ctx.save();
+              ctx.globalAlpha = Math.max(0, Math.min(1, (ft.life / ft.maxLife) * 1.4));
+              ctx.font = ft.big ? '700 15px Fredoka, sans-serif' : '700 13px Fredoka, sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.lineWidth = 4;
+              ctx.strokeStyle = dark ? '#1a0f2b' : '#ffffff';
+              ctx.strokeText(ft.text, ft.x, ft.y);
+              ctx.fillStyle = ft.color;
+              ctx.fillText(ft.text, ft.x, ft.y);
+              ctx.restore();
+            });
+
+            // Live In-Canvas Badge Unlock Celebration Banner!
+            if (bannerTimer > 0 && bannerText) {
+              const alpha = Math.min(1, bannerTimer * 2);
+              ctx.save();
+              ctx.globalAlpha = alpha;
+              const bGrad = ctx.createLinearGradient(12, 58, PW - 12, 92);
+              bGrad.addColorStop(0, '#f59e0b');
+              bGrad.addColorStop(0.5, '#ff4d8d');
+              bGrad.addColorStop(1, '#a855f7');
+              ctx.fillStyle = bGrad;
+              ctx.strokeStyle = '#ffffff';
+              ctx.lineWidth = 2.4;
+              roundRect(ctx, 12, 60, PW - 24, 30, 15);
+              ctx.fill();
+              ctx.stroke();
+              ctx.fillStyle = '#ffffff';
+              ctx.font = '700 11px Fredoka, sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(bannerText, CENTER_X, 75.5, PW - 44);
+              ctx.restore();
+            }
+          }
+
+          requestAnimationFrame(pinTick);
+        }
+
+        requestAnimationFrame(pinTick);
       })();
 
       /* ----------------------------------------------------------------------
